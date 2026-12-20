@@ -17,8 +17,8 @@ for(const cut of [.19,.32,.46,.59,.72,.87]){
 }
 for(const l of ['ka','en','ru']){
  const html=fs.readFileSync('dist/'+l+'/index.html','utf8');
- assert(html.includes('/assets/terminal-reel.js?v=59'));
- assert(html.includes('/assets/gg-editorial-finish.css?v=59'));
+ assert(html.includes('/assets/terminal-reel.js?v=60'));
+ assert(html.includes('/assets/gg-editorial-finish.css?v=60'));
 }
 console.log('Unified studio: seven ordered reversible scenes, closed air hatch before takeoff, three locales.');
 for(let i=0;i<=1000;i++){
