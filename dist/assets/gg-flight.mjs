@@ -47,7 +47,7 @@ export function exitSky(windowEl){
  #home.gg-terminal[data-rig] [data-reel-window]::before{opacity:var(--shade,1)!important}
  /* Keep the full scroll track, but reclaim the sticky window's footprint. */
  .gg-home-page #home.gg-terminal[data-rig]{
-   margin-bottom:calc(var(--bar) + env(safe-area-inset-top) - 100svh + 1px);
+   margin-bottom:calc(var(--bar) + env(safe-area-inset-top) - 100vh + 1px);margin-bottom:calc(var(--bar) + env(safe-area-inset-top) - 100lvh + 1px);
    z-index:2;
  }
  .gg-home-page[data-gg-reading] #home.gg-terminal[data-rig]{visibility:hidden;pointer-events:none}

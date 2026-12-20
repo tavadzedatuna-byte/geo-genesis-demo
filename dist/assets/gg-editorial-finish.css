@@ -334,3 +334,7 @@ html[lang=ka] .gg-home-page .gg-route-content .section-heading h2{letter-spacing
  font-weight:500!important;font-size:.9rem!important;min-height:38px!important;padding:0 16px!important;border-radius:6px!important}
 .gg-home-page .button.header-quote:is(:hover,:focus-visible),.gg-home-page #home .gg-intro a:last-child:is(:hover,:focus-visible),.gg-home-page #quote-form button[type=submit]:is(:hover,:focus-visible){background:#e4f0f9!important;border-color:#94bfdc!important;color:#1d5582!important}
 .gg-home-page #quote-form button[type=submit]{min-height:46px!important}
+/* v59: iPhone Safari. The film fills the large viewport (toolbar hidden), so no pale
+   band or floating menu is left under it; the toolbar simply covers its lower edge. */
+.gg-home-page .gg-terminal [data-reel-window]{height:100vh;height:100lvh}
+@media(prefers-reduced-motion:no-preference){.gg-home-page #home.gg-terminal:not([data-no3d]){height:calc(100lvh + clamp(4300px,565svh,6000px))}}
