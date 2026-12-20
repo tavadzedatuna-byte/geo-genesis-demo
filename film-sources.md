@@ -1,0 +1,13 @@
+# Homepage film source record
+
+All seven sequences are illustrative stock footage, not a record of one shipment or Geo Genesis vehicles. Edits: trims, local H.264 compression without audio, and a subdued grade. No stock media is resold or made available as standalone downloads from the UI.
+
+| Sequence | Source / permitted use |
+| --- | --- |
+| Arrival from air | [Plane landing on the track in the airport](https://mixkit.co/free-stock-video/plane-landing-on-the-track-in-the-airport-4007/), Mixkit Stock Video Free License |
+| Airport unloading | [People Unloading the Cargo on the Airplane](https://www.pexels.com/video/people-unloading-the-cargo-on-the-airplane-5696874/), Pexels license |
+| Freight rail | [A Cargo Train Passing by](https://www.pexels.com/video/a-cargo-train-passing-by-8780497/), Pexels license |
+| Port transfer | [Cargo ship full of containers](https://mixkit.co/free-stock-video/cargo-ship-full-of-containers-4011/), Mixkit Stock Video Free License |
+| Sea passage | [Aerial Footage Of A Cargo Ship At Sea Loaded With Containers](https://www.pexels.com/video/aerial-footage-of-a-cargo-ship-at-sea-loaded-with-containers-2943126/), Pexels license |
+| Truck loading | [Loading Cargo on Truck](https://www.pexels.com/video/loading-cargo-on-truck-10472290/), Pexels license |
+| Departure by road | [A semi truck is driving down the road](https://www.pexels.com/video/a-semi-truck-is-driving-down-the-road-17899033/), Pexels license |

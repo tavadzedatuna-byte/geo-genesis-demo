@@ -1,0 +1,145 @@
+/* One frame line and one restrained family of materials across the site. */
+:root{
+ --gg-ink:#112a3c;--gg-mid:#385269;--gg-muted:#4b6476;--gg-slate:#081d2b;--gg-white:#fbfdfe;
+ --gg-canvas:#f1f6f8;--gg-line:#d4e0e6;--gg-pale:#d7e8ee;--gg-aqua:#89c1cc;
+ --gg-edge:clamp(18px,4.6vw,76px);--gg-max:1304px;--gg-pad:clamp(52px,7.1vw,112px)
+}
+html{color-scheme:light}
+body{color:var(--gg-ink);background:var(--gg-white)}
+main .container,.site-header .container,footer .container{width:min(calc(100% - var(--gg-edge)*2),var(--gg-max));max-width:var(--gg-max)}
+.site-header{background:#f9fcfdf7;border-bottom:1px solid #d6e2e9;box-shadow:none}
+.site-header .header-quote,.hero .gg-hero-quote{
+ border:1px solid #215570;color:white;background:#153f57;
+ box-shadow:none;min-height:43px;border-radius:5px;letter-spacing:0
+}
+.site-header .header-quote:hover,.hero .gg-hero-quote:hover{background:#225a72}
+.site-header .brand img{max-height:43px;object-fit:contain}
+.site-header nav a:not(.header-quote){font-weight:620;font-size:clamp(.76rem,1.1vw,.91rem)}
+.site-header .languages{gap:7px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
+ outline:2px solid #007493;outline-offset:4px
+}
+
+.hero .film-title{display:flex;flex-direction:column;align-items:flex-start}
+.hero .film-title h1{
+ max-width:14ch;letter-spacing:-.052em;font-weight:740;
+ font-size:clamp(2.35rem,5.25vw,5.8rem);line-height:1.10;
+ text-shadow:0 2px 24px #09213372;color:#f9fdff
+}
+html[lang=ka] .hero .film-title h1{letter-spacing:-.041em}
+.hero .gg-hero-quote{
+ display:inline-flex;align-items:center;justify-content:center;
+ margin-top:clamp(22px,3.8vw,44px);padding:0 17px;text-decoration:none;
+ font-size:.92rem;font-weight:680;pointer-events:auto;
+ color:#f9fcfd;background:#13334cbb;border-color:#d0eaf285
+}
+.hero .gg-hero-quote:focus-visible,.hero .sim-restart:focus-visible{outline-color:#f2fdff}
+.hero .sim-rig:not([data-scene=road]) .gg-hero-quote,.hero .sim-rig[data-intro=off] .gg-hero-quote{visibility:hidden;pointer-events:none}
+.hero .film-caption{font-size:clamp(.98rem,1.5vw,1.23rem);min-height:1.48em;font-weight:650;color:#edf8fa;letter-spacing:0}
+.hero .film-caption>span{border-left:0;padding-left:0;line-height:1.35;text-wrap:initial}
+.hero .film-meter{display:none}
+.hero .sim-restart{
+ color:#ecf5f7;border:1px solid #e2f1f265;background:#102c3eb8;border-radius:4px;
+ min-height:40px;padding-inline:12px;font-weight:580;right:0;bottom:0
+}
+.hero .sim-rig[data-scene=road] .film-grading{
+ background:linear-gradient(90deg,#081e33bf,transparent 74%),linear-gradient(0deg,#061b2abd,transparent 29%)
+}
+.hero .sim-rig{background:#102b3d}
+.hero{overflow-anchor:none}
+main>.section,main>.tinted>.section{padding-block:var(--gg-pad)}
+main:not(.resource-wrap)>.section,main>.tinted>.section{scroll-margin-top:88px}
+main .section-heading h2{color:var(--gg-ink);font-size:clamp(1.8rem,3.15vw,3.35rem);line-height:1.16;font-weight:720;letter-spacing:-.039em}
+main .section-heading::before{background:var(--gg-aqua)!important;width:29px!important;height:2px!important;margin-bottom:12px}
+main p{color:var(--gg-muted);line-height:1.77}
+#about{gap:clamp(28px,7vw,114px);grid-template-columns:minmax(150px,.68fr) minmax(0,1.58fr)}
+#about .about-copy h3{font-size:clamp(1.34rem,2.68vw,2.92rem);line-height:1.28;font-weight:650;text-wrap:pretty;color:var(--gg-ink)}
+#about .about-copy p{font-size:clamp(1rem,1.29vw,1.12rem)}
+#services{background:#eaf1f4;border-color:#d8e4e9}
+#services::before{
+ background:linear-gradient(90deg,#eaf1f4 0%,#eaf1f4ef 20%,#eaf1f473 60%,#17354d14),linear-gradient(0deg,#eaf1f4,transparent 75%);
+}
+#services .brand-frame,#services .specialized{
+ background:#f9fcfd;border:1px solid #d5e2e8;border-radius:5px;padding:clamp(20px,3.5vw,44px)
+}
+#services .service-cards{gap:14px}
+#services .service-title .badge,#services .service-title span{color:#124865;background:#e1eef2;border-color:#cee0e7}
+#services .specialized li{background:transparent;border-bottom:1px solid var(--gg-line);border-radius:0;padding-left:0}
+#cargo-types .cargo-grid article{min-height:74px;gap:13px}
+#cargo-types .cargo-grid article h3{font-size:clamp(.92rem,1.16vw,1.018rem);font-weight:610}
+#cargo-types .cargo-grid article svg{color:#2c647d;stroke-width:1.45}
+#advantages{background:#eaf1f4;border-block:1px solid #d6e3e9}
+#advantages .consultation{
+ color:#f1f8fd;background:#102b40;border:1px solid #203b50;
+ padding:clamp(24px,4.5vw,58px);border-radius:5px
+}
+#advantages .consultation h3,#advantages .consultation p{color:#f0f8fc}
+#advantages .consultation p{opacity:.88}
+#advantages .benefits-grid{background:transparent;gap:0 clamp(16px,3vw,38px)}
+#advantages .benefits-grid article{padding:clamp(19px,2.6vw,33px) 0;border-color:#d2e0e6}
+#advantages .benefits-grid h3{font-size:clamp(.95rem,1.42vw,1.18rem);font-weight:650;line-height:1.35}
+#advantages .benefits-grid p{font-size:clamp(.88rem,1.27vw,1.02rem);line-height:1.65}
+.office-atlas{border-radius:5px;border-color:#cedce4;background:#ecf4f7}
+.atlas-stage{background:radial-gradient(ellipse at 39% 47%,#f7fcfe 0%,#e4eff4 72%,#dce9f0)}
+.atlas-modes,.atlas-bottom{background:#f7fbfd}
+.atlas-mode{min-height:42px}
+#offices .office-grid{gap:clamp(13px,2.5vw,27px)}
+#offices .office-grid article img{border-radius:4px;filter:saturate(.77)}
+#offices .office-grid article h3{font-size:clamp(.94rem,1.5vw,1.11rem);font-weight:650}
+#offices .office-grid article p{font-size:.9rem}
+#quote{background:#edf4f7;border-block:1px solid #dae5eb}
+#quote-form{border:1px solid #d3e1e9;border-radius:5px;box-shadow:none;max-width:none;padding:clamp(19px,3.9vw,50px)}
+#quote-form :is(input,select){border-radius:4px;min-height:46px;font-size:1rem;border-color:#bccedb}
+#quote-form label{font-weight:645}
+#quote-form button[type=submit]{border-radius:5px;min-height:44px;background:#153f57;box-shadow:none}
+#contact .contact-list>div{padding:clamp(15px,2vw,24px) 0;border:0;border-bottom:1px solid var(--gg-line);border-radius:0}
+footer{background:#102837;border:0;color:#e1edf3}
+footer .footer-inner{padding-block:clamp(23px,4vw,47px)}
+footer :is(a,nav,.foot){color:#e4f1f7}
+.resource-wrap{max-width:min(calc(100% - var(--gg-edge)*2),var(--gg-max));margin-inline:auto}
+.resource-wrap>h1{font-size:clamp(2rem,4.2vw,4.4rem);font-weight:730;letter-spacing:-.045em;line-height:1.14}
+.resource-wrap>h1::before{inset-inline:calc(-1 * var(--gg-edge));background:linear-gradient(90deg,#122739e3,#15354b4c 85%),url('/assets/valley-viaduct.webp') center 53%/cover #123246}
+@media(min-width:1510px){.resource-wrap>h1::before{inset-inline:calc((var(--gg-max) - 100vw)/2)}}
+@media(max-width:750px){
+ :root{--gg-edge:clamp(16px,5vw,30px);--gg-pad:clamp(43px,7.5vw,67px)}
+ .site-header .brand img{max-height:36px}
+ main>.section,main>.tinted>.section{scroll-margin-top:65px}
+ .hero .film-title h1{font-size:clamp(2.22rem,9.3vw,3.55rem);max-width:13ch}
+ .hero .gg-hero-quote{min-height:42px;font-size:.84rem;margin-top:23px}
+ .hero .film-caption{font-size:.98rem}
+ #about{display:block}
+ #about .about-copy h3{margin-bottom:14px;font-size:clamp(1.35rem,5vw,1.8rem)}
+ #cargo-types .cargo-grid article{min-height:67px;gap:7px}
+ #cargo-types .cargo-grid article h3{overflow-wrap:normal;font-size:clamp(.8rem,3.4vw,.94rem);line-height:1.37}
+ #services .brand-frame,#services .specialized{padding:19px}
+ #advantages .consultation{padding:23px 19px}
+ .atlas-mode{min-height:42px}
+ .atlas-bottom{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .sim-hero,.hero .film-title{transition:none}
+}
+
+/* Keep the image and live office network animated, not decorative marks
+   over the enquiry form or a second progress indicator under the header. */
+.site-header::after,#quote-form .motion-form-route{display:none}
+#quote-form{padding-top:clamp(19px,3.9vw,50px)}
+.hero .film-station{min-height:42px;display:flex;align-items:center}
+@media(max-width:680px){
+ .hero .gg-hero-quote{display:none}
+ .hero .sim-rig:not([data-scene=road]) .film-station{bottom:max(16px,calc((var(--sim-window) - 66.67vw)*.50 - 44px))}
+}
+.hero .sim-rig .film-caption :is(.sim-out,.sim-back){max-width:none}
+@media(max-width:680px){
+ .hero .sim-rig:is([data-scene=truckload],[data-scene=shipload],[data-scene=airport]) .film-station{
+  top:0;bottom:0
+ }
+ .hero .sim-rig:is([data-scene=truckload],[data-scene=shipload],[data-scene=airport]) .film-caption{
+  width:100%;max-width:none;position:absolute;left:0;top:max(23px,calc((var(--sim-window) - 66.67vw)*.425 - 34px));
+  font-weight:650;font-size:clamp(1.01rem,5.35vw,1.32rem);letter-spacing:-.022em
+ }
+ .hero .sim-rig:is([data-scene=truckload],[data-scene=shipload],[data-scene=airport]) .film-caption>span{max-width:none}
+ .hero .sim-rig:is([data-scene=truckload],[data-scene=shipload],[data-scene=airport]) .sim-restart{
+  bottom:max(16px,calc((var(--sim-window) - 66.67vw)*.50 - 40px))
+ }
+}

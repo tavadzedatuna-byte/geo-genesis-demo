@@ -1,0 +1,58 @@
+/* A common route language, with an individual composition for each chapter. */
+:root{--gg-course:#6593a8;--gg-course-bright:#9cd7e4;--gg-chapter-ease:cubic-bezier(.22,.77,.24,1)}
+.motion-service,.motion-cover-route,.motion-form-route,.motion-network-svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible;--draw:1;color:var(--gg-course)}
+.motion-trail,.motion-draw{fill:none;stroke:currentColor;stroke-width:1.35;vector-effect:non-scaling-stroke}
+.motion-trail{opacity:.27;stroke-dasharray:.004 .008}
+.motion-draw{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw));opacity:.88}
+.motion-node,.motion-tracer{fill:currentColor;stroke:#ffffff94;stroke-width:1;vector-effect:non-scaling-stroke}
+.motion-node{opacity:.82;transition:fill .22s,opacity .22s}
+.motion-tracer{filter:drop-shadow(0 0 4px currentColor)}
+.motion-node.is-inspected{fill:#194f66;opacity:1;stroke:#fff;stroke-width:2}
+#services .motion-service{position:absolute;top:7px;left:0;height:clamp(138px,24vw,275px);z-index:1;color:#70b1c7}
+#services>.container{position:relative;z-index:2}
+#services .section-heading h2{position:relative}
+#about .about-copy{position:relative;padding-inline-start:clamp(15px,2.3vw,30px)}
+#about .about-copy::before{content:"";position:absolute;inset:2px auto 3px 0;width:1px;background:#deeaef}
+#about .about-copy::after{content:"";position:absolute;inset:2px auto 3px 0;width:1px;background:var(--gg-course);transform:scaleY(var(--chapter-draw,0));transform-origin:top}
+#cargo-types .cargo-grid{position:relative}
+#cargo-types .cargo-grid::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--gg-course);transform:scaleX(var(--chapter-draw,0));transform-origin:left}
+#offices .motion-network{height:clamp(52px,8vw,105px);overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#dbe8ee80 calc(12.5% - 1px) 12.5%),linear-gradient(180deg,#f6fafc,#fff);border-block:1px solid #e5edf1;margin:-4px 0 clamp(12px,2vw,24px)}
+.motion-network-svg{width:calc(100% - 18px);margin-inline:9px}
+#offices .office-grid article>div.motion-office-window{overflow:hidden;border-radius:var(--editorial-shape);background:#eaf1f4;padding:0}
+#offices .motion-office-window img{display:block;width:100%;margin:0;transition:transform .65s var(--gg-chapter-ease),filter .45s}
+#offices article.is-inspected .office-photo{transform:scale(1.037);filter:saturate(.94)}
+#offices .office-grid article{transition:border-color .25s}
+#offices article.is-inspected{border-bottom-color:#79a3b2}
+#quote-form{position:relative;padding-top:clamp(41px,5vw,60px);transition:box-shadow .28s,border-color .28s}
+#quote-form:focus-within{border-color:#8cb0c1;box-shadow:0 9px 26px #0c3b5410}
+#quote-form .motion-form-route{position:absolute;inset:7px 15px auto;width:calc(100% - 30px);height:clamp(23px,3.5vw,38px)}
+#quote-form :is(input,select,textarea){transition:border-color .23s,background-color .23s,box-shadow .23s}
+#quote-form .field:focus-within :is(input,select,textarea){background:#f5fafc;border-color:#76a4b7}
+.site-header::after{content:"";position:absolute;width:100%;inset:auto 0 -1px;height:2px;background:#6994a7;transform:scaleX(var(--site-travel,0));transform-origin:left;pointer-events:none}
+.resource-wrap>h1[data-motion-cover]{--gg-cover:url('/geo-genesis-demo/assets/valley-viaduct.webp');--gg-focus:51%;min-height:clamp(170px,25vw,320px)}
+.resource-wrap>h1[data-motion-cover=contact]{--gg-cover:url('/geo-genesis-demo/assets/transport-road-film.webp');--gg-focus:54%}
+.resource-wrap>h1[data-motion-cover=privacy]{--gg-cover:url('/geo-genesis-demo/assets/transport-sea-film.webp');--gg-focus:53%}
+.resource-wrap>h1[data-motion-cover=terms]{--gg-cover:url('/geo-genesis-demo/assets/transport-rail-film.webp');--gg-focus:60%}
+.resource-wrap>h1[data-motion-cover]::before{background:linear-gradient(90deg,#0a2134dd 0%,#102b4284 48%,#102b4253 88%),linear-gradient(0deg,#102437b8,transparent 72%),var(--gg-cover) center var(--gg-focus)/cover no-repeat #20364a}
+.motion-cover-route{position:absolute;inset:0;z-index:-1;color:#a1d7e5;opacity:.7}
+.motion-cover-route .motion-tracer{display:none}
+:focus-visible{outline:2px solid #468197;outline-offset:4px}
+@keyframes chapter-arrival{from{opacity:.32;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes course-entrance{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nav-ink{from{opacity:.5;transform:scaleX(.09)}to{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .chapter-arrival{animation:chapter-arrival .61s var(--gg-chapter-ease) var(--chapter-delay,0ms) both}
+ .chapter-arrival:focus-within,.chapter-arrival:target{animation:none}
+ .motion-cover-ready .motion-cover-route .motion-draw{animation:course-entrance 1.2s var(--gg-chapter-ease) both}
+ .section-heading.chapter-arrival::before{animation:nav-ink .72s var(--gg-chapter-ease) both}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-tracer,.site-header::after,#about .about-copy::after,#cargo-types .cargo-grid::before{display:none}
+ .motion-draw{stroke-dashoffset:0}
+ #offices .motion-office-window img,.motion-node,#quote-form,#quote-form :is(input,select,textarea){transition:none}
+ #offices article.is-inspected .office-photo{transform:none}
+}
+@media(max-width:680px){
+ .resource-wrap>h1[data-motion-cover]{min-height:175px}
+ #about .about-copy{padding-inline-start:14px}
+}

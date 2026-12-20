@@ -1,0 +1,9 @@
+# Geo Genesis · Editorial cut
+No interim link. Keep the approved information architecture, source copy, logo, KA/EN/RU, and the public production site unchanged. Use a quiet navy / steel / white palette; avoid chrome, gradients on buttons, fake stats and dashboard card grids.
+- Use one alignment grid from header through office network and quote. Keep readable Georgia typography, restrained display size, and space based on reading length.
+- Opening is part of a company website, not a standalone presentation: original title, a clear get-a-quote action and a scroll-driven cargo journey. No voice, subtitles, explanations of handoffs, or simulated metrics on the opening; only the transport modes and the existing restart control.
+- Road / sea / rail / air, and the same cargo coming back up without backward-facing vehicles or requiring refresh. Transfers are always wide, with close framing reserved for travel; physical contact, real cargo pallet and a believable sense of depth.
+- Visual gate: first screen, transfer wide shots, office atlas and quote at phone and desktop sizes; keyboard navigation and reduced-motion; textual content parity outside hero. Keep work private pending QA.
+
+## Brand foundation
+Use the exact existing GeoGenesis twin-arrow lockup. The established workspace primary is #133c61, its text blue #21415e, low-emphasis text #536e86, dividers #e0eaf2, thin canvas blue #f0f6fb. The logo itself gives the navy and cyan direction. Translate the approved work surface and approved document logic: white space, one left alignment line, high legibility and very thin divisions. The public site may be cinematic without borrowing employee UI or financial status colors. Accent angles are derived from the lockup, not an added mark. No introduction of gold, purple, black UI elements, faux metrics, generic seals, or duplicate logos.

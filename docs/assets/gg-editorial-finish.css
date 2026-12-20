@@ -1,0 +1,336 @@
+/* Compositional finish, applied only to the image site. No content or section order changes. */
+:root{--gg-ink:#10263b;--gg-body:#283f53;--gg-muted:#55728a;--gg-blue:#215c86;--gg-rule:#cfdee8;--gg-paper:#fff;--gg-pale:#f3f7fa}
+.gg-home-page{background:#fcfdfe;color:var(--gg-body)}
+.gg-home-page .gg-inner-journey,.gg-home-page .gg-world-copy{font-family:GGFira, "FiraGO",system-ui,sans-serif}
+@font-face{font-family:GGFira;src:url('/geo-genesis-demo/assets/type/FiraGO-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:GGFira;src:url('/geo-genesis-demo/assets/type/FiraGO-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:GGFira;src:url('/geo-genesis-demo/assets/type/FiraGO-SemiBold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+.gg-home-page .gg-inner-journey{--journey-gap:clamp(104px,13vw,142px);--journey-pad:clamp(1rem,4.1vw,3.7rem);background:var(--gg-paper)}
+.gg-home-page .gg-inner-journey .gg-route-content{max-width:1200px}
+.gg-home-page .gg-route-ready .gg-route-section>section{padding-block:clamp(34px,5.8vw,86px)}
+.gg-home-page .gg-route-ready .gg-route-content .container.section{padding-block:0}
+.gg-home-page .gg-route-content .section-heading{margin:0 0 clamp(23px,4vw,51px);padding:0;display:block}
+.gg-home-page .gg-route-content .section-heading h2{color:var(--gg-ink);font-weight:650;font-size:clamp(2rem,4.8vw,5rem);line-height:1.08;letter-spacing:-.044em;text-wrap:balance}
+html[lang=ka] .gg-home-page .gg-route-content .section-heading h2{letter-spacing:-.032em}
+.gg-home-page .gg-route-content h3{color:var(--gg-ink);font-weight:650;letter-spacing:-.022em;line-height:1.21}
+.gg-home-page .gg-route-ready .gg-route-content p,.gg-home-page .gg-route-ready .gg-route-content li{color:var(--gg-body);line-height:1.60;font-weight:400;font-size:clamp(1rem,1.4vw,1.20rem)}
+.gg-home-page .gg-route-ready .gg-route-content :is(a,button,input,select):focus-visible{outline:2px solid #347fa9;outline-offset:3px}
+.gg-home-page .gg-route-content .brand-frame{border-radius:0}
+/* The approved section wraps title and copy in a single content lane. */
+.gg-home-page .gg-route-ready #about{display:block}
+.gg-home-page .gg-route-ready #about .about-copy{display:grid;gap:clamp(15px,2vw,24px);max-width:min(100%,44rem);padding:0!important;border:0!important}
+.gg-home-page .gg-route-ready #about .about-copy::before,.gg-home-page .gg-route-ready #about .about-copy::after{display:none}
+.gg-home-page .gg-route-ready #about .about-copy h3{font-size:clamp(1.22rem,2.55vw,2.62rem);text-wrap:pretty;max-width:41rem;overflow-wrap:normal;word-break:normal}
+.gg-home-page .gg-route-ready #about .about-copy>div{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);max-width:41rem}
+.gg-home-page .gg-route-ready #about .about-copy p{margin:0}
+.gg-home-page .gg-route-ready #services::before,.gg-home-page .gg-route-ready #advantages::before{display:none!important}
+.gg-home-page .gg-route-ready #services .gg-availability{font-size:.85rem;letter-spacing:.07em}
+.gg-home-page .gg-route-ready #services .service-cards{row-gap:0;column-gap:clamp(19px,5vw,78px)}
+.gg-home-page .gg-route-ready #services .service-cards article{padding-block:15px!important}
+.gg-home-page .gg-route-ready #services .service-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.48rem 1rem}
+.gg-home-page .gg-route-ready #services .service-title h3{font-size:clamp(1.1rem,2.05vw,2.05rem);margin:.05em 0 .18em}
+.gg-home-page .gg-route-ready #services .service-title strong{color:#416b89;font-weight:600;margin:0;line-height:1;font-size:.83rem;letter-spacing:.065em}
+.gg-home-page .gg-route-ready #services .specialized{background:none!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--gg-rule)!important;border-radius:0;padding:18px 0 0;margin-top:24px}
+.gg-home-page .gg-route-ready #services .specialized ul{display:flex;flex-wrap:wrap;gap:.25rem .90rem;padding:0;margin:.55rem 0}
+.gg-home-page .gg-route-ready #services .specialized li{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;list-style:none}
+.gg-home-page .gg-route-ready #services .specialized li:not(:last-child)::after{content:" ·";color:#7494aa}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid{column-gap:clamp(16px,4vw,66px);row-gap:0}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid article{display:flex;align-items:center;min-height:46px;padding:10px 0!important}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid article h3{font-size:clamp(.92rem,1.55vw,1.4rem);line-height:1.33;overflow-wrap:break-word}
+.gg-home-page .gg-route-ready #cargo-types .cargo-more{color:var(--gg-blue);margin:16px 0 0}
+.gg-home-page .gg-route-ready #advantages .consultation{background:#edf4f9;box-shadow:none;border:0;border-radius:5px;padding:clamp(16px,3.2vw,35px);margin:0 0 clamp(23px,4.4vw,45px)}
+.gg-home-page .gg-route-ready #advantages .consultation h3{margin:0 0 10px;color:#10273d}
+.gg-home-page .gg-route-ready #advantages .consultation h3 span{display:inline;color:var(--gg-blue);font-size:1.25em;white-space:nowrap;letter-spacing:-.06em}
+.gg-home-page .gg-route-ready #advantages .consultation p{margin:0!important;color:#30485d;opacity:1}
+.gg-home-page .gg-route-ready #advantages .benefits-grid{gap:0 clamp(19px,5vw,78px)}
+.gg-home-page .gg-route-ready #advantages .benefits-grid h3{margin:0 0 .42em}
+.gg-home-page .gg-route-ready #advantages .benefits-grid p{margin:0}
+.gg-home-page .gg-route-ready .gg-route-section[data-section=offices]{min-height:98svh;background:radial-gradient(ellipse at 18% 20%,#1e445d 0%,#10283c 55%,#091a29 100%)}
+.gg-home-page .gg-route-ready #offices .gg-route-content{max-width:1340px}
+.gg-home-page .gg-route-ready #offices .section-heading h2{color:#f2f8ff;max-width:16ch}
+.gg-home-page .gg-route-ready #offices .office-atlas{background:transparent;box-shadow:none;border:1px solid #49728b75;border-radius:5px;margin-bottom:0}
+.gg-home-page .gg-route-ready #offices .atlas-stage{height:clamp(405px,56svh,600px);background:radial-gradient(ellipse at 34% 55%,#234961,#112b3e 65%,#10283b)}
+.gg-home-page .gg-route-ready #offices .atlas-stage::after{box-shadow:inset 0 0 72px #091f39a3;z-index:1}
+.gg-home-page .gg-route-ready #offices .atlas-modes,.gg-home-page .gg-route-ready #offices .atlas-bottom{background:#122c40;border-color:#39596b}
+.gg-home-page .gg-route-ready #offices .atlas-modes{padding:7px 10px;overflow-x:auto;scrollbar-width:thin}
+.gg-home-page .gg-route-ready #offices .atlas-mode{flex-shrink:0;border-radius:3px}
+.gg-home-page .gg-route-ready #offices .atlas-mode[aria-pressed=true]{background:#20475e;color:#f2f7fa}
+.gg-home-page .gg-route-ready #offices .atlas-geography{opacity:1}
+.gg-home-page .gg-route-ready #offices .atlas-location{padding:0;gap:0;border:1px solid #7096ad;background:#122e40f5;overflow:hidden;border-radius:4px;max-width:min(385px,calc(100% - 26px));align-items:stretch;box-shadow:0 7px 20px #071d3270}
+.gg-home-page .gg-route-ready #offices .atlas-location .atlas-city-photo{width:min(168px,39vw);min-height:96px;height:auto;max-width:unset;align-self:stretch;border-radius:0;object-fit:cover;background:#152f42}
+.gg-home-page .gg-route-ready #offices .atlas-location-text{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:9px 13px;overflow-wrap:anywhere}
+.gg-home-page .gg-route-ready #offices .atlas-location strong{font-size:1.05rem}
+.gg-home-page .gg-route-ready #offices .atlas-location .atlas-mode-chip{background:#25445b;color:#e1edf6;line-height:1.5}
+.gg-home-page .gg-route-ready #offices .atlas-pin-label,.gg-home-page .gg-route-ready #offices .atlas-home-label{font-size:.81rem;letter-spacing:.005em}
+.gg-home-page .gg-route-ready #quote-form{background:none!important;border:0!important;box-shadow:none!important;padding-inline:0!important}
+.gg-home-page .gg-route-ready #quote-form .form-grid{gap:12px 19px}
+.gg-home-page .gg-route-ready #quote-form :is(input:not([type=hidden]),select){border-radius:3px;min-height:47px;border-color:#c8dce8;background:#fff;color:var(--gg-ink)}
+.gg-home-page .gg-route-ready #contact .contact-list{border-top:1px solid var(--gg-rule);margin-top:0}
+.gg-home-page .gg-world-copy .gg-world-quote{border-radius:3px;box-shadow:none}
+.gg-home-page .gg-studies-link{display:none!important}
+.gg-home-page .gg-terminal [data-reel-window]::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(0deg,#081e351c,transparent 35%),radial-gradient(120% 86% at 51% 42%,transparent 65%,#0b24351e 100%)}
+@media(max-width:530px){
+ .gg-home-page .gg-inner-journey{--journey-pad:16px;--journey-gap:110px}
+ .gg-home-page .gg-route-ready .gg-route-section>section{padding-block:38px 36px}
+ .gg-home-page .gg-route-content .section-heading{margin-bottom:21px}
+ .gg-home-page .gg-route-content .section-heading h2{font-size:clamp(1.92rem,7.2vw,2.34rem);line-height:1.14}
+ .gg-home-page .gg-route-ready .gg-route-content p,.gg-home-page .gg-route-ready .gg-route-content li{line-height:1.49}
+ .gg-home-page .gg-route-ready #services .service-cards{grid-template-columns:minmax(0,1fr)}
+ .gg-home-page .gg-route-ready #services .service-cards article{padding-block:11px!important}
+ .gg-home-page .gg-route-ready #services .specialized{margin-top:14px;padding-top:14px}
+ .gg-home-page .gg-route-ready #advantages .benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px}
+ .gg-home-page .gg-route-ready #advantages .benefits-grid h3{overflow-wrap:break-word}
+ .gg-home-page .gg-route-ready #offices .atlas-stage{height:clamp(365px,54svh,455px)}
+ .gg-home-page .gg-route-ready #offices .atlas-modes{margin-block-start:0}
+ .gg-home-page .gg-route-ready #offices .atlas-location .atlas-city-photo{min-height:83px;width:clamp(88px,35vw,132px)}
+ .gg-home-page .gg-route-ready #offices .atlas-location-text{padding:8px 10px}
+}
+@media(max-width:370px){
+ .gg-home-page .gg-route-ready #advantages .benefits-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ .gg-home-page .gg-route-ready .gg-route-section:not(:first-child){margin-top:44px}
+}
+
+/* Keep the right-hand lane clear beyond the contact block. */
+
+.gg-continuous-route :is(#privacy,#motion-studies,footer .footer-inner,footer .footer-resource-links){
+ padding-right:clamp(72px,13vw,115px);
+}
+
+/* Full-height opening for WebGL and the canvas alternative. */
+.gg-home-page #home.sim-hero:not(.sim-static){height:calc(100svh + var(--reel-span))}
+.gg-home-page #home:not(.sim-static) .film-rig.sim-rig{top:0;height:100svh}
+#home .gg-intro{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:max(3.8svh,env(safe-area-inset-top)) 4.6vw 12svh;z-index:6;background:linear-gradient(180deg,#061d37a6,transparent);pointer-events:none;font:500 clamp(14px,1.1vw,18px)/1.3 GGFira,sans-serif}
+#home .gg-intro img{width:clamp(132px,13vw,220px);height:auto;filter:url(#gg-white)}
+#home .gg-intro>div{display:flex;align-items:center;gap:2.3vw}
+#home .gg-intro a{display:inline-flex;align-items:center;justify-content:center;color:white;gap:.45em;text-decoration:none;pointer-events:auto;min-height:46px;text-shadow:0 1px 6px #09213988}
+#home .gg-intro a:last-child{background:white;color:#113752;padding:0 1.55em;border-radius:50px;text-shadow:none;font-weight:600;transition:background .2s,color .2s}
+#home .gg-intro a:last-child:is(:hover,:focus-visible){background:#113752;color:white}
+#home .gg-intro a:first-child:hover{text-decoration:underline;text-underline-offset:5px}
+.gg-home-page .gg-route-nav.site-header .header-inner{border-radius:28px;padding-inline:20px;background:#fffffff2;box-shadow:0 6px 30px #04172b26}
+.gg-home-page .gg-route-nav nav#main-nav::before,.gg-home-page .gg-route-nav nav#main-nav a::before{display:none}
+@media(min-width:901px){
+ .gg-home-page .gg-route-nav nav#main-nav a{display:flex;align-items:center;padding:0 5px;font:500 14px/1.2 GGFira,sans-serif}
+ .gg-home-page .gg-route-nav nav#main-nav a:hover{color:#2073a2}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ #home{view-timeline:--film block}
+ #home .gg-distance{position:absolute;inset:auto 0 0;z-index:7;height:3px;transform-origin:left;background:#a3ddff;animation:gg-distance linear both;animation-timeline:--film;animation-range:contain 0% contain 100%}
+ @keyframes gg-distance{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+}
+@media(max-width:760px){
+ #home .gg-intro{font-size:12px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:12svh}
+ #home .gg-intro img{width:min(36vw,142px);margin-top:4px}
+ #home .gg-intro>div{flex-direction:column-reverse;gap:0;align-items:flex-end}
+ #home .gg-intro a:last-child{min-height:40px;padding:0 1.15em}
+ #home .gg-intro a:first-child{min-height:40px}
+ .gg-home-page .gg-route-nav.site-header .header-inner{padding-inline:12px}
+ .gg-home-page .gg-route-nav.site-header:has([aria-expanded=true]) .header-inner{border-radius:10px}
+}
+.gg-home-page #home.gg-terminal[data-no3d] [data-reel-window]{height:100svh}
+.gg-home-page .gg-world-copy:has(.gg-title-reader){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.gg-home-page .gg-world-copy .gg-world-quote{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .gg-home-page #home.sim-hero:not(.sim-static){--reel-span:clamp(4100px,535svh,5700px)}
+ .gg-home-page #home.gg-terminal:not([data-no3d]){height:calc(100svh + clamp(4300px,565svh,6000px))}
+}
+.gg-home-page #home canvas.gg-profile-shot{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
+.gg-home-page #home canvas.gg-profile-shot[hidden]{display:none}
+.gg-home-page #home :is(.film-station,.gg-world-controls){opacity:var(--gg-shot-label,1)}
+
+/* Geo Genesis: marine ink, pale steel, and the two angled cuts of the wordmark. */
+.gg-home-page{--gg-ink:#081e34;--gg-body:#30485d;--gg-blue:#175a90;--gg-paper:#fff}
+.gg-home-page #home [data-gg-studio] .gg-intro{background:transparent}
+.gg-home-page #home [data-gg-studio] .gg-intro img{filter:none;mix-blend-mode:multiply}
+.gg-home-page #home [data-gg-studio] .gg-intro a:first-child{color:#0d2b43;text-shadow:none}
+.gg-home-page #home [data-gg-studio] .gg-intro a:last-child{background:#0c2941;color:#fff}
+.gg-home-page #home .gg-intro a:last-child{border-radius:4px}
+.gg-home-page .gg-route-nav.site-header .header-inner.container{background:#fafdffed;border:1px solid #d7e2ec;border-radius:7px;box-shadow:0 5px 22px #102c4317;backdrop-filter:blur(16px)}
+.gg-home-page .gg-route-nav nav#main-nav a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:6px}
+.gg-home-page .gg-inner-journey{counter-reset:chapter;--journey-gap:clamp(110px,10vw,152px)}
+.gg-home-page .gg-route-ready .gg-route-section{counter-increment:chapter}
+.gg-home-page .gg-route-ready .gg-route-section>section{padding-block:clamp(36px,4vw,66px)}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading h2{font:600 clamp(2rem,3.55vw,4rem)/1.13 GGFira,sans-serif;letter-spacing:-.038em;max-width:100%;overflow-wrap:break-word;margin:0}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading:before{content:counter(chapter,decimal-leading-zero)!important;display:flex!important;align-items:center;position:static!important;width:106px!important;height:21px!important;margin:0 0 24px!important;background:linear-gradient(#81a4c0,#81a4c0) right center/70px 1px no-repeat!important;color:#427496;font:500 13px/1 GGFira,sans-serif;letter-spacing:.06em;transform:none!important}
+.gg-home-page .gg-route-ready #about .about-copy{max-width:100%;gap:clamp(26px,4vw,75px)}
+.gg-home-page .gg-route-ready #about .about-copy h3{font-weight:400;line-height:1.31;letter-spacing:-.025em}
+.gg-home-page .gg-route-ready #about .about-copy>div{gap:18px}
+.gg-home-page .gg-route-ready #about .about-copy p{font-size:clamp(1rem,1.24vw,1.24rem)}
+.gg-home-page .gg-route-ready #services .gg-availability{font:300 clamp(1.7rem,4.6vw,5rem)/1 GGFira,sans-serif;color:#296d9b;letter-spacing:-.055em}
+.gg-home-page .gg-route-ready #services .service-title{display:grid;gap:15px}
+.gg-home-page .gg-route-ready #services .service-title strong{font:300 clamp(2rem,3.55vw,4rem)/1 GGFira,sans-serif;letter-spacing:-.055em;color:#20699d}
+.gg-home-page .gg-route-ready #services .service-cards article{padding-block:17px!important}
+.gg-home-page .gg-route-ready #services .service-cards p{max-width:44ch}
+.gg-home-page .gg-route-ready #cargo-types{background:#edf4f8}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid article{padding:16px 0!important;border-color:#b8cedc!important}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid article h3{font-weight:500;line-height:1.36}
+.gg-home-page .gg-route-ready #advantages .consultation{background:linear-gradient(90deg,#091f34 2%,#09243bde 50%,#061d3230),url('/geo-genesis-demo/assets/handoff-port.webp') center 58%/cover;border-radius:0;padding:clamp(24px,4.3vw,75px);min-height:clamp(260px,26vw,430px);display:flex;flex-direction:column;justify-content:center}
+.gg-home-page .gg-route-ready #advantages .consultation h3{color:white;font-size:clamp(1.42rem,2.4vw,2.85rem);line-height:1.35}
+.gg-home-page .gg-route-ready #advantages .consultation h3 span{color:#94d5ff}
+.gg-home-page .gg-route-ready #advantages .consultation p{color:#edf7ff;max-width:47ch}
+.gg-home-page .gg-route-ready #advantages .benefits-grid article{padding-block:15px!important}
+.gg-home-page .gg-route-ready [data-section=offices]{background:#071d30;min-height:0}
+.gg-home-page .gg-route-ready #offices .section-heading:before{color:#a3d5f3}
+.gg-home-page .gg-route-ready #offices .office-atlas{border:0;border-radius:0}
+.gg-home-page .gg-route-ready #offices :is(.atlas-modes,.atlas-bottom){background:transparent;padding-inline:0}
+.gg-home-page .gg-route-ready #offices .atlas-stage{background:radial-gradient(ellipse at 38% 46%,#184466,#071d30 72%)}
+.gg-home-page .gg-route-ready #offices .atlas-stage::after{box-shadow:inset 0 0 52px #071d30}
+.gg-home-page .gg-route-ready #quote-form .form-grid{gap:24px 32px}
+.gg-home-page .gg-route-ready #quote-form :is(input:not([type=hidden]),select){background:#f4f8fa;border:0;border-bottom:1px solid #aac1d1;border-radius:0;min-height:54px;box-shadow:none}
+.gg-home-page .gg-route-ready #quote-form :is(input,select):focus{background:white;border-color:#1d6ea0}
+.gg-home-page .gg-route-ready #contact .contact-list>div{padding-block:20px}
+.gg-home-page .gg-route-ready #contact .contact-list dd{font:400 clamp(1.15rem,2.05vw,2.2rem)/1.45 GGFira,sans-serif;letter-spacing:-.02em}
+@media(min-width:980px){
+.gg-home-page .gg-route-ready #about .about-copy{grid-template-columns:1.15fr 1fr}
+.gg-home-page .gg-route-ready #about .about-copy h3{font-size:clamp(1.8rem,2.6vw,3.3rem)}
+.gg-home-page .gg-route-ready #cargo-types .gg-route-content{display:grid;grid-template-columns: .78fr 1.22fr;column-gap:5%}
+.gg-home-page .gg-route-ready #cargo-types .section-heading{grid-row:span 2}
+.gg-home-page .gg-route-ready #cargo-types .cargo-grid article h3{font-size:clamp(1rem,1.26vw,1.35rem)}
+}
+@media(max-width:730px){
+.gg-home-page .gg-route-ready .gg-route-content .section-heading h2{font-size:clamp(1.55rem,6.45vw,2.75rem);line-height:1.2}
+.gg-home-page .gg-route-ready #advantages .benefits-grid,.gg-home-page .gg-route-ready #cargo-types .cargo-grid{grid-template-columns:1fr}
+.gg-home-page .gg-route-ready #advantages .consultation{background-image:linear-gradient(#071e32de,#071e32bf),url('/geo-genesis-demo/assets/handoff-port-960.webp')}
+.gg-home-page .gg-route-ready #services .gg-availability{font-size:1.35rem}
+.gg-home-page .gg-route-ready #contact .contact-list dd{font-size:clamp(.93rem,4vw,1.45rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ .gg-home-page .gg-route-ready .gg-route-content :is(.section-heading h2,.about-copy h3,.service-title strong,.consultation h3){animation:gg-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 96px}
+ @keyframes gg-reveal{from{opacity:.18;translate:0 18px}to{opacity:1;translate:0 0}}
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .gg-home-page #home.gg-terminal[data-no3d]{height:calc(100svh + clamp(4100px,535svh,5700px))}
+ .gg-home-page #home.gg-terminal[data-no3d] [data-reel-window]{position:sticky;top:0}
+}
+.gg-home-page #home [data-gg-studio] .gg-intro a:last-child{background:#09263e!important;color:#fff!important}
+.gg-home-page .gg-route-section>section[id]{scroll-margin-top:0}
+.gg-home-page .gg-route-ready #about .about-copy{align-items:start}
+
+/* A single studio scene follows the scroll; no photo inserts on the home reel. */
+.gg-home-page #home[data-gg-unified] .gg-unified-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.gg-home-page #home[data-gg-unified] [data-reel-window]>canvas:not(.gg-unified-canvas){visibility:hidden}
+.gg-home-page #home[data-gg-unified] .gg-world-controls{z-index:5}
+.gg-home-page #home[data-gg-unified] .gg-world-controls [data-reel-label]{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+
+.gg-home-page #home[data-gg-unified] .gg-intro b{font-weight:600;color:#126194;letter-spacing:-.02em}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading{margin-bottom:clamp(22px,2.5vw,40px)}
+.gg-home-page .gg-route-ready #services .gg-availability{font-weight:500;letter-spacing:-.025em}
+@media(max-width:600px){
+ .gg-home-page #home[data-gg-unified] .gg-intro{padding-top:max(16px,env(safe-area-inset-top))}
+ .gg-home-page #home[data-gg-unified] .gg-intro a:first-child{font-size:13px}
+ .gg-home-page #home[data-gg-unified] .gg-intro b{font-size:16px}
+}
+.gg-home-page #home[data-gg-unified] .gg-world-controls{border:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0}
+.gg-home-page #home[data-gg-unified] .gg-world-controls button{background:transparent;color:#d6ebfb;border:0;font:400 14px GGFira,sans-serif}
+.gg-home-page .gg-route-ready [data-section=offices] .gg-route-content{padding-right:var(--journey-lane)}
+.gg-home-page .gg-route-ready #offices .atlas-location{pointer-events:none;max-height:45%;right:8px;bottom:8px}
+.gg-home-page .gg-route-ready #offices .atlas-location.atlas-above{top:8px;bottom:auto}
+.gg-home-page .gg-route-ready #offices .atlas-location .atlas-city-photo{height:clamp(110px,16svh,174px);max-width:48%;object-fit:cover}
+.gg-home-page footer .footer-inner,.gg-home-page footer .footer-inner span{color:#d4e6f2;font-size:14px;line-height:1.5}
+@media(max-width:600px){
+ .gg-home-page .gg-route-ready #offices .atlas-modes{gap:4px}
+ .gg-home-page .gg-route-ready #offices .atlas-mode{min-height:41px;padding:5px 2px}
+ .gg-home-page .gg-route-ready #offices .atlas-stage{height:clamp(312px,48svh,404px)}
+ .gg-home-page .gg-route-ready #offices .atlas-location .atlas-city-photo{width:32vw;height:112px}
+ .gg-home-page .gg-route-ready #offices .atlas-location strong{font-size:.95rem}
+ .gg-home-page .gg-route-ready #offices .atlas-location-text{padding:6px}
+ .gg-home-page .gg-route-ready #offices .atlas-pin{min-width:30px;min-height:30px}
+ .gg-home-page .gg-route-ready #services .service-title{display:flex;align-items:center}
+ .gg-home-page .gg-route-ready #services .service-title strong{margin:0}
+}
+/* The original continuous terminal scene uses one canvas and one camera. */
+.gg-home-page #home[data-rig] .gg-world-controls{bottom:max(82px,11svh);padding:0;border:0;color:#fff;font:600 clamp(16px,1.5vw,23px)/1.25 GGFira,sans-serif;text-shadow:0 1px 7px #081d36}
+.gg-home-page #home[data-rig] .gg-world-controls button{background:none;color:white;font:400 14px GGFira,sans-serif;text-shadow:0 1px 6px #071b31;border:0}
+.gg-home-page #home[data-rig] [data-reel-window]::after{opacity:1;background:linear-gradient(0deg,rgba(6,23,40,.65),transparent 26%)}
+.gg-home-page #home[data-rig] .gg-intro{background:linear-gradient(180deg,#ffffffea,transparent)}
+.gg-home-page #home[data-rig] .gg-intro img{filter:none;mix-blend-mode:multiply}
+.gg-home-page #home[data-rig] .gg-intro a:first-child{color:#102c44;text-shadow:none}
+.gg-home-page #home[data-rig] .gg-intro a:last-child{color:white;background:#09263e}
+
+/* The same navigation becomes the top bar once the pinned sequence releases. */
+.gg-home-page{--bar:clamp(66px,5.6vw,80px);--paper-edge:clamp(18px,4.6vw,96px)}
+.gg-home-page #home[data-rig] .gg-intro img{height:auto;mix-blend-mode:normal;object-fit:contain}
+.gg-home-page #home[data-rig] .gg-intro a:first-child b{font-size:1.16em;color:#0c5783;font-weight:650}
+.gg-home-page #home[data-rig] .gg-intro a:last-child{background:#0b2942!important;color:#fff!important;box-shadow:none}
+.gg-home-page[data-gg-reading] #home .gg-intro{visibility:hidden;pointer-events:none}
+.gg-home-page[data-gg-reading] .gg-route-nav.site-header{
+ position:fixed!important;inset:0 0 auto!important;width:100%;max-width:100%;height:auto;margin:0;
+ padding:env(safe-area-inset-top) 0 0;background:#fff;border:0;border-bottom:1px solid #dae6ed;
+ border-radius:0;opacity:1;transform:none;transition:none;z-index:80}
+.gg-home-page[data-gg-reading] .gg-route-nav.site-header .header-inner.container{
+ box-sizing:border-box;margin:auto;width:100%;max-width:1760px;padding:0 var(--paper-edge);min-height:var(--bar);
+ border:none;border-radius:0;box-shadow:none;backdrop-filter:none;background:transparent;align-items:center}
+.gg-home-page[data-gg-reading] .gg-route-nav .header-inner a.brand{
+ display:flex!important;align-items:center;justify-content:flex-start;margin:0 auto 0 0;width:clamp(110px,11vw,154px);
+ height:auto;min-width:0;flex:0 1 auto;padding:0;background:none;box-shadow:none}
+.gg-home-page[data-gg-reading] .gg-route-nav .brand img{display:block;width:100%!important;height:auto!important;max-height:none;object-fit:contain;filter:none}
+.gg-home-page[data-gg-reading] .gg-route-nav nav#main-nav.is-open{top:calc(100% + 1px);bottom:auto;right:12px;background:#fff;max-height:72svh;overflow:auto}
+.gg-home-page[data-gg-reading] #home .gg-world-controls{visibility:hidden}
+.gg-home-page .gg-route-ready .gg-route-section>section[id]{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top))}
+.gg-home-page .gg-route-ready .gg-route-section>section:not(#offices){background:#fff}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading h2{line-height:1.17;letter-spacing:-.03em;color:#0b2942;font-size:clamp(1.85rem,3.25vw,3.5rem)}
+.gg-home-page .gg-route-ready #offices .section-heading h2{color:#f4faff}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading:before{margin-bottom:16px!important}
+.gg-home-page .gg-route-ready .gg-route-content :is(p,li){line-height:1.62;font-size:clamp(1rem,1.12vw,1.15rem);text-wrap:pretty}
+.gg-home-page .gg-route-ready #services .gg-availability{font-weight:500;font-size:clamp(1.55rem,3vw,3.1rem)}
+.gg-home-page .gg-route-ready #services .service-title strong{font-size:clamp(1.75rem,2.75vw,3rem);font-weight:400}
+.gg-home-page .gg-route-ready #advantages .consultation{min-height:0;padding:clamp(24px,3.6vw,54px)}
+.gg-home-page .gg-route-ready #advantages .consultation h3 span{font-weight:600;letter-spacing:-.015em}
+.gg-home-page .gg-route-ready #offices .atlas-pin-label{font-size:clamp(13px,1vw,16px);color:white;text-shadow:0 1px 4px #021e37}
+.gg-home-page .gg-route-ready #offices .atlas-pin:before{background:#8fcef2;border:1.5px solid #f4fcff;box-shadow:0 0 0 4px #82caef29}
+.gg-home-page .gg-route-ready #offices .atlas-pin:is(:hover,[aria-pressed=true]):before{background:white;box-shadow:0 0 0 6px #66cdf044}
+.gg-home-page .gg-route-ready #offices .atlas-route-base{opacity:.52;stroke-width:1.2}
+.gg-home-page .gg-route-ready #offices .atlas-route-travel{opacity:.95}
+.gg-home-page .gg-route-ready #offices .atlas-location{border-radius:3px;background:#0a273e;border-color:#4d7891}
+.gg-home-page .gg-route-ready #quote-form .form-grid{gap:20px clamp(20px,2.7vw,42px)}
+.gg-home-page .gg-route-ready #quote-form .field label,.gg-home-page .gg-route-ready #contact .contact-list dt{font:500 .94rem/1.45 GGFira,sans-serif;letter-spacing:0;color:#45637b}
+.gg-home-page .gg-route-ready #quote-form .field :is(input:not([type=hidden]),select){
+ width:100%;min-height:52px;padding:11px 14px;font:400 1rem/1.4 GGFira,sans-serif;
+ color:#102e45;border:1px solid #cedde7;border-radius:4px;background:#fff;box-shadow:none}
+.gg-home-page .gg-route-ready #quote-form .field :is(input,select):focus{outline:2px solid #8fc8e560;outline-offset:1px;border-color:#237da7}
+.gg-home-page .gg-route-ready #quote-form button[type=submit]{min-height:50px;border-radius:4px;background:#0b2942;color:white;font:600 1rem/1.35 GGFira,sans-serif;padding:12px 24px;box-shadow:none}
+.gg-home-page .gg-route-ready #quote-form button[type=submit]:hover{background:#18547b}
+.gg-home-page .gg-route-ready #contact .contact-list dd{font-size:clamp(1.05rem,1.78vw,1.7rem);overflow-wrap:anywhere;color:#0b2942}
+.gg-home-page .gg-route-ready #contact .contact-list a:hover{text-decoration:underline;text-underline-offset:5px}
+.gg-home-page .gg-route-ready #contact .contact-list>div{padding-block:22px;border-color:#cfdee8}
+@media(max-width:950px){
+ .gg-home-page{--bar:62px}
+ .gg-home-page[data-gg-reading] .gg-route-nav.site-header .header-inner.container{gap:8px;padding-inline:clamp(12px,3.8vw,32px)}
+ .gg-home-page[data-gg-reading] .gg-route-nav .languages{padding-left:4px;gap:1px}
+ .gg-home-page[data-gg-reading] .gg-route-nav .languages a{min-width:28px;min-height:42px;font-size:12px}
+ .gg-home-page[data-gg-reading] .gg-route-nav .header-inner a.brand{width:min(33vw,126px)}
+ .gg-home-page .gg-route-ready #contact .contact-list>div{display:grid;grid-template-columns:1fr;gap:4px;padding-block:15px}
+ .gg-home-page .gg-route-ready #quote-form button[type=submit]{width:100%}
+ .gg-home-page .gg-route-ready #offices .atlas-stage{height:clamp(340px,48svh,435px)}
+ .gg-home-page .gg-route-ready .gg-route-content .section-heading h2{font-size:clamp(1.5rem,6.1vw,2rem)}
+ .gg-home-page .gg-route-ready #offices .atlas-mode{font-size:clamp(11px,3vw,14px);white-space:normal}
+ .gg-home-page .gg-route-ready #advantages .consultation{padding:20px 16px}
+}
+
+/* v59: offices map shows cities and links in one brand blue */
+.gg-home-page .office-atlas{--atlas-road:#63b4e6;--atlas-rail:#63b4e6;--atlas-sea:#63b4e6;--atlas-air:#63b4e6}
+.office-atlas .atlas-location-modes{display:none}
+/* v59: side-route vehicles keep a fine navy edge, so white aircraft stay legible on white sections */
+.gg-route-canvas{filter:drop-shadow(0 0 .7px rgba(15,45,74,.75)) drop-shadow(0 1px 1.5px rgba(15,45,74,.2))}
+
+/* v59: one calm type scale; no chapter numbers or rules */
+.gg-home-page .gg-route-ready .gg-route-content .section-heading:before{content:none!important;display:none!important}
+.gg-home-page .gg-route-ready .gg-route-content .section-heading h2{font:500 clamp(1.7rem,2.5vw,2.6rem)/1.18 GGFira,sans-serif!important;letter-spacing:-.02em!important;color:#0f2c45;margin:0 0 clamp(18px,2vw,28px)!important}
+.gg-home-page .gg-route-ready #offices .section-heading h2{color:#f2f8ff}
+.gg-home-page .gg-route-ready #about .about-copy h3{font-size:clamp(1.2rem,1.65vw,1.6rem)!important;font-weight:400;line-height:1.38}
+.gg-home-page .gg-route-ready #about .about-copy p,.gg-home-page .gg-route-ready .gg-route-content p{font-size:clamp(1rem,1.05vw,1.08rem)}
+.gg-home-page .gg-route-ready #services .gg-availability{font-size:clamp(1.3rem,2vw,2rem)!important}
+.gg-home-page .gg-route-ready #services .service-title strong{font-size:clamp(1.35rem,1.9vw,1.9rem)!important}
+.gg-home-page .gg-route-ready :is(#advantages .consultation h3,.benefits-grid h3,#contact h3){font-weight:500}
+@media(max-width:600px){.gg-home-page .gg-route-ready .gg-route-content .section-heading h2{font-size:1.55rem!important}}
+/* v59: quiet quote actions: same text and target, no dark block */
+.gg-home-page .button.header-quote,.gg-home-page #home .gg-intro a[href="#quote"],.gg-home-page #home .gg-intro a:last-child,.gg-home-page #home[data-rig] .gg-intro a:last-child,.gg-home-page #home [data-gg-studio] .gg-intro a:last-child,.gg-home-page #quote-form button[type=submit]{
+ background:#f2f8fc!important;color:#245f8c!important;border:1px solid #c4dbeb!important;box-shadow:none!important;text-shadow:none!important;
+ font-weight:500!important;font-size:.9rem!important;min-height:38px!important;padding:0 16px!important;border-radius:6px!important}
+.gg-home-page .button.header-quote:is(:hover,:focus-visible),.gg-home-page #home .gg-intro a:last-child:is(:hover,:focus-visible),.gg-home-page #quote-form button[type=submit]:is(:hover,:focus-visible){background:#e4f0f9!important;border-color:#94bfdc!important;color:#1d5582!important}
+.gg-home-page #quote-form button[type=submit]{min-height:46px!important}

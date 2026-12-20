@@ -1,0 +1,59 @@
+/* Seven photographed scenes. Scroll picks the shot; the footage
+   keeps its original direction and cadence, never scrubs backwards. */
+.hero.film-hero,.hero.film-hero.gg-ready{position:relative;display:block;min-height:0;max-height:none;overflow:visible;height:calc(100svh - 72px + clamp(1480px,235svh,2360px));background:#0c2030}
+.hero.film-hero::before{display:none}
+.film-rig{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;isolation:isolate;display:grid;align-items:center;background:#102738}
+.film-images,.film-shot,.film-grading{position:absolute;inset:0;pointer-events:none}
+.film-shot{visibility:hidden;opacity:0;transition:opacity 260ms ease-out,visibility 0s 260ms;--subject:50%}
+.film-shot.is-showing{opacity:1;visibility:visible;transition:opacity 260ms ease-out}
+.film-shot img,.film-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--subject) center}
+.film-shot video{opacity:0}
+.film-shot.film-media-present video{opacity:1}
+.film-grading{z-index:2;background:linear-gradient(0deg,#061727d4,transparent 32%),linear-gradient(90deg,#092033ad,transparent 72%);opacity:.95}
+.film-rig:not([data-scene=air]) .film-grading{background:linear-gradient(0deg,#061727c2,transparent 30%),linear-gradient(0deg,transparent 66%,#081b272b)}
+.hero .film-title{position:relative;z-index:3;transform:translateY(calc(-15px * (1 - var(--film-intro,1))));opacity:var(--film-intro,1);pointer-events:none;margin-block:0}
+.hero .film-title h1{max-width:15ch;font-size:clamp(2.4rem,4.7vw,5.15rem);line-height:1.1;color:#f8fcff;text-shadow:0 4px 34px #081d29a8;margin:0}
+.film-station{position:absolute;left:50%;bottom:clamp(28px,6vw,58px);transform:translateX(-50%);z-index:4;pointer-events:none}
+.film-caption{display:grid;min-height:1.5em;font-weight:650;font-size:clamp(1.03rem,1.7vw,1.38rem);letter-spacing:-.01em;color:#f3f9ff;text-shadow:0 1px 12px #061d27b5}
+.film-caption span{grid-area:1/1;justify-self:start;opacity:0;visibility:hidden;padding-left:11px;border-left:2px solid #a1d0df}
+.film-caption span.is-current{opacity:1;visibility:visible}
+.film-meter{display:flex;width:124px;gap:5px;margin-top:15px}
+.film-meter i{position:relative;flex:1;overflow:hidden;height:2px;background:#e2f3fb5e}
+.film-meter i::before{content:"";position:absolute;height:100%;width:var(--mark,0%);background:#dff6ff}
+.film-shot[data-film=air]{--subject:55%}.film-shot[data-film=airport]{--subject:57%}.film-shot[data-film=rail]{--subject:48%}
+.film-shot[data-film=sea]{--subject:51%}.film-shot[data-film=loading]{--subject:52%}.film-shot[data-film=road]{--subject:61%}
+@media(max-width:680px){
+ .hero.film-hero,.hero.film-hero.gg-ready{height:calc(100svh - 55px + clamp(1280px,210svh,1900px))}
+ .film-rig{top:55px;height:calc(100svh - 55px);align-items:start}
+ .hero .film-title{padding-top:clamp(52px,14svh,130px);padding-bottom:0}
+ .hero .film-title h1{font-size:clamp(2.05rem,9.5vw,3.15rem)}
+ .film-rig[data-scene=air] .film-grading{background:linear-gradient(0deg,#061727ce,transparent 32%),linear-gradient(180deg,#0a213a80,transparent 56%)}
+ .film-meter{width:100px;margin-top:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .film-shot,.film-shot.is-showing{transition:none}
+ .film-shot video{display:none}
+ .hero .film-title{transform:none}
+ .hero.film-hero,.hero.film-hero.gg-ready{height:calc(100svh - 72px + 1000px)}
+}
+.hero .film-station{left:0;right:0;margin-inline:auto;transform:none}
+@media(max-width:680px){.film-shot[data-film=air]{--subject:42%}}
+.hero .film-station{position:absolute;z-index:5;opacity:1;margin-block:0;padding:0}
+
+/* Mobile is framed as a camera shot, not a widescreen clip blown up to
+   an entire tall phone. The shorter frame preserves surrounding context. */
+.film-shot[data-film=ground]{--subject:54%}
+.film-caption span{max-width:100%;text-wrap:balance;line-height:1.32}
+@media(max-width:680px){
+ .hero.film-hero,.hero.film-hero.gg-ready{--film-window:min(calc(100svh - 55px),149vw);height:calc(var(--film-window) + clamp(1110px,177svh,1690px))}
+ .film-rig{height:var(--film-window)}
+ .hero .film-title{padding-top:clamp(30px,9svh,76px)}
+ .hero .film-title h1{font-size:clamp(1.95rem,8.4vw,2.95rem);max-width:13ch}
+ .hero .film-station{bottom:23px}
+ .film-shot[data-film=airport]{--subject:53%}
+ .film-shot[data-film=rail]{--subject:53%}
+ .film-shot[data-film=sea]{--subject:53%}
+ .film-shot[data-film=loading]{--subject:52%}
+ .film-shot[data-film=road]{--subject:65%}
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.hero.film-hero,.hero.film-hero.gg-ready{height:calc(var(--film-window) + 850px)}}

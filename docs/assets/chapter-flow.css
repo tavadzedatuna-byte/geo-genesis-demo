@@ -1,0 +1,85 @@
+/* Each chapter has an intentional shot, but the site remains one continuous
+   scroll and its business copy stays in the original structure. */
+.gg-chapter-image{margin:0;display:block;position:relative;overflow:hidden;isolation:isolate;
+ border-radius:4px;background:#cbdce8;aspect-ratio:2.4/1;--gg-pan:0px}
+.gg-chapter-image::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,#153b6136,transparent 60%),linear-gradient(0deg,#14375332,transparent 44%);
+}
+.gg-chapter-image img{
+ display:block;position:absolute;inline-size:100%;block-size:115%;inset:-7.5% 0 auto;object-fit:cover;
+ transform:translateY(var(--gg-pan));filter:saturate(.78);object-position:center 51%;
+}
+#about .gg-chapter-image{margin-top:clamp(15px,2vw,26px);max-width:372px;aspect-ratio:1.88}
+#about .gg-chapter-image img{object-position:center 59%}
+#cargo-types .section-heading:has(.gg-chapter-image){
+ display:grid;grid-template-columns:minmax(119px,.65fr) minmax(0,1.4fr);column-gap:clamp(15px,4vw,76px);
+ align-items:start
+}
+#cargo-types .section-heading:has(.gg-chapter-image) h2{grid-area:1/1}
+#cargo-types .gg-chapter-image{grid-area:1/2;aspect-ratio:3.23/1}
+#cargo-types .gg-chapter-image img{object-position:center 48%}
+#quote .gg-chapter-image{margin-top:clamp(14px,2.4vw,29px);aspect-ratio:2.13/1}
+#quote .gg-chapter-image img{object-position:center 42%;filter:saturate(.53)}
+#offices .office-atlas{
+ scroll-margin-top:calc(72px + 12px);
+ border-radius:5px;
+ background:#fff;
+}
+.atlas-stage{isolation:isolate}
+.atlas-geography{opacity:1}
+.atlas-route-base{opacity:.34}
+.atlas-route-travel{opacity:.86}
+.atlas-route-dot{filter:drop-shadow(0 0 3px currentColor)}
+.atlas-terminal-ring{
+ fill:#e6f6ff71;stroke:#1f6491;stroke-width:1.55;vector-effect:non-scaling-stroke;pointer-events:none;
+}
+.atlas-terminal-ring[hidden]{display:none}
+.office-atlas.atlas-focused .atlas-lane:not(.atlas-focus-route){opacity:.13}
+.office-atlas.atlas-focused .atlas-focus-route .atlas-route-travel{stroke-width:2.45;opacity:1}
+.office-atlas.atlas-focused .atlas-focus-route .atlas-route-base{stroke-width:1.45;opacity:.43}
+.office-atlas.atlas-city-selected .atlas-pin:not([aria-pressed=true]){opacity:.69}
+.office-atlas.atlas-city-selected .atlas-pin:not([aria-pressed=true]):hover{opacity:1}
+.atlas-pin:focus-visible{z-index:4;outline-offset:0;outline-width:1.5px;border-radius:50%}
+.atlas-pin[aria-pressed=true] .atlas-pin-label{font-weight:780;color:#143c61}
+.atlas-location{
+ border-color:#c9dce9;border-radius:4px;
+ background:#fff;box-shadow:0 8px 29px #173d6120;
+ min-height:57px;
+}
+.atlas-location strong,.atlas-location span{color:#21415e}
+#offices .office-grid article{position:relative;padding-bottom:1px}
+#offices .office-grid article>div:not(.motion-office-window){padding-inline-end:38px}
+#offices .office-grid article .atlas-card-link{
+ position:absolute;right:0;bottom:7px;
+ display:grid;place-items:center;width:38px;height:39px;
+ color:#2b6d94;background:transparent;border:1px solid transparent;border-radius:4px;cursor:pointer;
+}
+#offices .office-grid article .atlas-card-link:hover,#offices .office-grid article .atlas-card-link[aria-pressed=true]{
+ border-color:#d2e4ef;background:#edf6fb;
+}
+.atlas-card-link svg{
+ width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;
+}
+@media(max-width:899px){
+ #quote .gg-chapter-image{aspect-ratio:3.45/1;width:100%}
+}
+@media(max-width:680px){
+ #about .gg-chapter-image{width:100%;max-width:none;aspect-ratio:2.44/1}
+ #cargo-types .section-heading:has(.gg-chapter-image){display:block}
+ #cargo-types .gg-chapter-image{aspect-ratio:2.91/1;margin-top:12px}
+ #quote .gg-chapter-image{aspect-ratio:3.10/1;margin-top:13px}
+ #offices .office-atlas{scroll-margin-top:65px}
+ #offices .office-grid article>div:not(.motion-office-window){padding-inline-end:34px}
+ #offices .office-grid article .atlas-card-link{bottom:6px;width:32px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.gg-chapter-image img{transform:none}.atlas-terminal-ring{transition:none}}
+
+
+/* Keep the destination visible below the sticky site header. */
+#offices .office-atlas{scroll-margin-top:92px}
+.atlas-mode:focus-visible,.atlas-picker:focus-visible{outline-offset:0}
+@media(max-width:680px){
+ #offices .office-atlas{scroll-margin-top:70px}
+ .atlas-picker{min-height:44px}
+}
