@@ -3,7 +3,7 @@
 (() => {
   const ROOT = '/geo-genesis-demo/assets/film/';
   const SCENES = [
-    {name: 'ep1', frames: 192}, {name: 'ship', frames: 96},
+    {name: 'ep1', frames: 192, v: 2}, {name: 'ship', frames: 96},
     {name: 'train', frames: 96}, {name: 'plane', frames: 96}
   ];
   const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
@@ -12,7 +12,7 @@
   const pad = n => String(n).padStart(3, '0');
   const ready = im => im && im.complete && im.naturalWidth;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
-  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp`, onload: queue}));
+  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp?v=${s.v || 1}`, onload: queue}));
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
   const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
