@@ -106,6 +106,13 @@
  .sheet .service-title strong{font:500 30px/1 "GG Serif",serif;color:#9a6b2f}
  .sheet .service-title h3{margin:0}
  .docstamp{transition:none}
+ /* special services: same quiet form rows as the cargo list */
+ .sheet .specialized{margin-top:22px}
+ .sheet .specialized h3{font:500 19px/1.3 "GG Serif",Georgia,serif;margin:0 0 6px;color:#13283f}
+ .sheet .specialized ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ .sheet .specialized li{all:unset;display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(19,40,63,.1);font:600 13.5px/1.35 "GG Sans",sans-serif;color:#13283f;text-align:left}
+ .sheet .specialized li::before{content:"";flex:none;width:13px;height:13px;margin-top:2px;border:1.5px solid #13283f;border-radius:2px;background:linear-gradient(45deg,transparent 45%,#13283f 46% 56%,transparent 57%),linear-gradient(-45deg,transparent 45%,#13283f 46% 56%,transparent 57%)}
+ .sheet .specialized p{margin:12px 0 0;font-size:13.5px;color:#5b6876;line-height:1.55}
  /* shipment tracker: a faint, small route line under the top bar */
  .track{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:6;width:min(26vw,150px);height:12px;pointer-events:none;opacity:.42}
  .track .line{position:absolute;left:4px;right:4px;top:5.5px;height:1px;background:rgba(255,255,255,.55);overflow:hidden}
@@ -127,7 +134,7 @@
 </div>
 <div class="ep" data-k="1" aria-hidden="true"></div>
 <div class="docs" data-code="B/L" data-name="Bill of Lading">
-<section class="tinted" id="services"><div class="gg-route-content"><div class="container section"><a class="gg-availability" href="/geo-genesis-demo/ka/contact.html" aria-label="მუშაობა და კონსულტაცია 24/7" title="მუშაობა და კონსულტაცია 24/7"><span aria-hidden="true">24/7</span></a><div class="section-heading"><h2>მომსახურება</h2></div><div class="service-cards"><article class="brand-frame"><div class="service-title"><strong>FTL</strong><h3>სრული დატვირთვა</h3></div><p>ტრანსპორტი მთლიანად ეთმობა ერთი კლიენტის ტვირთს. პირდაპირი მარშრუტი და დატვირთვა-გადმოტვირთვის ნაკლები ეტაპი — ხელსაყრელი გადაწყვეტა დიდი მოცულობის ტვირთისთვის.</p></article><article class="brand-frame"><div class="service-title"><strong>LTL</strong><h3>ნაწილობრივი დატვირთვა</h3></div><p>ერთ ავტომობილში რამდენიმე მომხმარებლის ტვირთი გადაიზიდება. იხდით მხოლოდ დაკავებული სივრცისთვის — ეკონომიური არჩევანი მცირე და საშუალო პარტიებისთვის.</p></article></div><div class="specialized"><h3>სპეციალური მომსახურებები</h3><ul><li class="brand-frame">არაგაბარიტული ტვირთი</li><li class="brand-frame">ტანკერი / ცისტერნა</li><li class="brand-frame">სახიფათო ტვირთი (ADR)</li><li class="brand-frame">მალფუჭებადი ტვირთი</li><li class="brand-frame">ტემპერატურის კონტროლი</li></ul><p>მოგვწერეთ ტვირთის სპეციალური მოთხოვნები, რათა შევარჩიოთ შესაბამისი ტრანსპორტი.</p></div></div></div></section>
+<section class="tinted" id="services"><div class="gg-route-content"><div class="container section"><a class="gg-availability" href="/geo-genesis-demo/ka/contact.html" aria-label="მუშაობა და კონსულტაცია 24/7" title="მუშაობა და კონსულტაცია 24/7"><span aria-hidden="true">24/7</span></a><div class="section-heading"><h2>მომსახურება</h2></div><div class="service-cards"><article class="brand-frame"><div class="service-title"><strong>FTL</strong><h3>სრული დატვირთვა</h3></div><p>ტრანსპორტი მთლიანად ეთმობა ერთი კლიენტის ტვირთს. პირდაპირი მარშრუტი და დატვირთვა-გადმოტვირთვის ნაკლები ეტაპი — ხელსაყრელი გადაწყვეტა დიდი მოცულობის ტვირთისთვის.</p></article><article class="brand-frame"><div class="service-title"><strong>LTL</strong><h3>ნაწილობრივი დატვირთვა</h3></div><p>ერთ ავტომობილში რამდენიმე მომხმარებლის ტვირთი გადაიზიდება. იხდით მხოლოდ დაკავებული სივრცისთვის — ეკონომიური არჩევანი მცირე და საშუალო პარტიებისთვის.</p></article></div><div class="specialized"><h3>სპეციალური მომსახურებები</h3><ul><li class="brand-frame">არაგაბარიტული ტვირთი</li><li class="brand-frame">სახიფათო ტვირთი (ADR)</li><li class="brand-frame">მალფუჭებადი ტვირთი</li><li class="brand-frame">ტემპერატურის კონტროლი</li></ul><p>მოგვწერეთ ტვირთის სპეციალური მოთხოვნები, რათა შევარჩიოთ შესაბამისი ტრანსპორტი.</p></div></div></div></section>
 <section class="container section" id="cargo-types"><div class="gg-route-content"><div class="section-heading"><h2>ტვირთის სახეები</h2></div><div class="cargo-grid"><article><h3>მანქანა-დანადგარები</h3></article><article><h3>ავტონაწილები</h3></article><article><h3>სამშენებლო მასალები</h3></article><article><h3>ქსოვილი</h3></article><article><h3>ტექნიკა</h3></article><article><h3>სასოფლო-სამეურნეო პროდუქცია</h3></article><article><h3>ხის მასალები</h3></article><article><h3>ლითონის მასალები</h3></article><article><h3>ალკოჰოლური / უალკოჰოლო სასმელები</h3></article><article><h3>საკვები პროდუქტები</h3></article><article><h3>მედიკამენტები</h3></article><article><h3>საკონდიტრო ნაწარმი</h3></article></div><p class="cargo-more">და სხვა კომერციული ტვირთები</p></div></section>
 </div>
 <div class="ep" data-k="2" aria-hidden="true"></div>
@@ -146,6 +153,6 @@
 </div>
 <footer><div class="container footer-inner"><span>© <span class="year">2026</span> GeoGenesis. ყველა უფლება დაცულია.</span><a href="#home">↑ მთავარი</a></div><nav class="footer-resource-links" aria-label="Company information"><a href="/geo-genesis-demo/ka/about.html">ჩვენ შესახებ</a> · <a href="/geo-genesis-demo/ka/contact.html">კონტაქტი</a> · <a href="/geo-genesis-demo/ka/privacy.html">კონფიდენციალურობა</a> · <a href="/geo-genesis-demo/ka/terms.html">პირობები</a></nav></footer>
 </main>
-<script src="/geo-genesis-demo/assets/film-episodes.js?v=15"></script>
+<script src="/geo-genesis-demo/assets/film-episodes.js?v=16"></script>
 </body>
 </html>

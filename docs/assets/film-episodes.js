@@ -93,14 +93,13 @@
       <feComposite in="d" in2="grain" operator="in"/></filter>
     <linearGradient id="press${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
     <mask id="pm${id}"><rect width="120" height="120" fill="url(#press${id})"/></mask>
-    <mask id="sym${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><image href="/geo-genesis-demo/assets/film/stamp-symbol.png" x="43" y="44" width="34" height="21"/></mask>
+    <mask id="sym${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><image href="/geo-genesis-demo/assets/film/stamp-symbol.png" x="38" y="46.5" width="44" height="27.3"/></mask>
     <path id="top${id}" d="M60 60 m-42 0 a42 42 0 1 1 84 0"/><path id="bot${id}" d="M60 60 m-47.5 0 a47.5 47.5 0 0 0 95 0"/></defs>
     <g mask="url(#pm${id})"><g filter="url(#ink${id})" fill="currentColor" stroke="currentColor">
       <circle cx="60" cy="60" r="56" fill="none" stroke-width="3"/><circle cx="60" cy="60" r="51.5" fill="none" stroke-width=".9"/><circle cx="60" cy="60" r="30" fill="none" stroke-width="1"/>
       <text font-family="GG Sans, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="2.2" stroke="none" text-anchor="middle"><textPath href="#top${id}" startOffset="50%">GEO GENESIS LLC</textPath></text>
       <text font-family="GG Sans, Arial, sans-serif" font-size="7.4" font-weight="700" letter-spacing="2" stroke="none" text-anchor="middle"><textPath href="#bot${id}" startOffset="50%">★ TBILISI · GEORGIA ★</textPath></text>
-      <rect x="40" y="42" width="40" height="25" stroke="none" mask="url(#sym${id})"/>
-      <text x="60" y="76" font-family="GG Sans, Arial, sans-serif" font-size="5.6" font-weight="700" letter-spacing="1.6" stroke="none" text-anchor="middle">LOGISTICS</text>
+      <rect x="36" y="44" width="48" height="32" stroke="none" mask="url(#sym${id})"/>
     </g></g></svg>`;
   // each section is a page of its episode's document: short sheets, numbered, stamped on the last page
   docs.forEach((d, di) => {
