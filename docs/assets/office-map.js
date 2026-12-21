@@ -65,7 +65,7 @@ export function mount(box, onSelect = () => {}) {
         {id: 'routes', type: 'line', source: 'routes', layout: {'line-cap': 'round'}, paint: {'line-color': '#ffd08a', 'line-width': 1.8, 'line-dasharray': [2, 1.6]}}
       ]
     },
-    bounds: BOUNDS, fitBoundsOptions: {padding: 24}, attributionControl: {compact: true}, cooperativeGestures: true, maxPitch: 70,
+    bounds: BOUNDS, fitBoundsOptions: {padding: 24}, attributionControl: {compact: true}, cooperativeGestures: false, maxPitch: 70,
     locale: {
       'CooperativeGesturesHandler.WindowsHelpText': 'რუკის გასადიდებლად გამოიყენეთ Ctrl + სქროლი',
       'CooperativeGesturesHandler.MacHelpText': 'რუკის გასადიდებლად გამოიყენეთ ⌘ + სქროლი',
