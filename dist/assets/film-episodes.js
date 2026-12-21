@@ -41,10 +41,23 @@
   // offices: a live, interactive map sits on the manifest (loaded only when the document comes near)
   function buildMap(sheet) {
     const box = document.createElement('div'); box.className = 'docmap';
-    sheet.querySelector('.docbar').after(box);
+    const head = sheet.querySelector('#offices .section-heading') || sheet.querySelector('.docbar'); head.after(box);
+    sheet.classList.add('has-map');
+    // the office list becomes the card under the map: pick a city on the map, its card appears on the document
+    const offices = {};
+    sheet.querySelectorAll('.office-grid > article').forEach(a => {
+      const name = a.querySelector('h3')?.textContent.trim(), tpl = a.querySelector('template'), img = tpl && tpl.content.querySelector('img');
+      offices[name] = {name, country: a.querySelector('p')?.textContent.trim(), img: img && img.getAttribute('src'), alt: img && img.getAttribute('alt'), credit: img && (img.getAttribute('title') || '').split(' — ')[1]};
+    });
+    const card = document.createElement('div'); card.className = 'officecard'; box.after(card);
+    const select = name => { const o = offices[name]; if (!o) return;
+      card.classList.remove('in'); void card.offsetWidth;
+      card.innerHTML = `${o.img ? `<figure><img src="${o.img}" alt="${o.alt || ''}" loading="lazy" decoding="async">${o.credit ? `<figcaption>${o.credit}</figcaption>` : ''}</figure>` : ''}<div class="oc-t"><h3>${o.name}</h3><p>${o.country || ''}</p></div>`;
+      card.classList.add('in'); };
+    select(Object.keys(offices)[0]);
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/geo-genesis-demo/assets/vendor/maplibre/maplibre-gl.css'; document.head.append(css);
-      import('/geo-genesis-demo/assets/office-map.js?v=5').then(m => m.mount(box)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
+      import('/geo-genesis-demo/assets/office-map.js?v=6').then(m => m.mount(box, select)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
     io.observe(box);
   }
   function drawMap() {}

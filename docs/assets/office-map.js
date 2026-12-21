@@ -30,7 +30,7 @@ function arc(a, b, n = 96) {
   return out;
 }
 
-export function mount(box) {
+export function mount(box, onSelect = () => {}) {
   box.innerHTML = '<div class="om-map"></div><div class="om-tip" hidden></div><button class="om-back" type="button" hidden aria-label="უკან">← ყველა ოფისი</button>';
   const tip = box.querySelector('.om-tip'), back = box.querySelector('.om-back');
   const map = new maplibregl.Map({
@@ -46,7 +46,7 @@ export function mount(box) {
         routes: {type: 'geojson', data: {type: 'FeatureCollection', features: CITIES.map(c => ({type: 'Feature', properties: {k: c.k}, geometry: {type: 'LineString', coordinates: arc(HOME.ll, c.ll)}}))}}
       },
       layers: [
-        {id: 'sat', type: 'raster', source: 'sat', paint: {'raster-saturation': -0.05, 'raster-contrast': 0.08}},
+        {id: 'sat', type: 'raster', source: 'sat', paint: {'raster-saturation': -0.25, 'raster-contrast': 0.12, 'raster-brightness-max': 0.92}},
         {id: 'country-fill', type: 'fill', source: 'countries', paint: {'fill-color': '#ffd08a', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.22, 0.0]}},
         {id: 'country-line', type: 'line', source: 'countries', paint: {'line-color': '#ffd08a', 'line-width': 1, 'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.9, 0.28]}},
         {id: 'water', type: 'fill', source: 'osm', 'source-layer': 'water', minzoom: 9, paint: {'fill-color': '#0e3550', 'fill-opacity': 0.25}},
@@ -86,7 +86,7 @@ export function mount(box) {
     const m = new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat(c.ll).addTo(map);
     el.addEventListener('mouseenter', () => { const p = map.project(c.ll); show(`${c.name} · ${c.country}`, p.x, p.y - 36); });
     el.addEventListener('mouseleave', hide);
-    el.addEventListener('click', e => { e.stopPropagation(); hide(); inCity = true; back.hidden = false;
+    el.addEventListener('click', e => { e.stopPropagation(); hide(); inCity = true; back.hidden = false; onSelect(c.name);
       box.classList.add('in-city');
       map.flyTo({center: c.ll, zoom: 14.6, pitch: 58, bearing: -20, speed: 0.9, curve: 1.5, essential: true}); });
     c.marker = m;
