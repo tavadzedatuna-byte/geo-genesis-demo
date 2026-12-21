@@ -18,10 +18,12 @@
 </style>
 </head>
 <body>
-<div class="bar"><img src="/geo-genesis-demo/assets/logo.webp" alt="Geo Genesis"><span>სატესტო გვერდი · სახმელეთო და საზღვაო სცენები</span></div>
+<div class="bar"><img src="/geo-genesis-demo/assets/logo.webp" alt="Geo Genesis"><span>სატესტო გვერდი · ფილმის სცენები</span></div>
 <section class="film" data-scene="truck" data-frames="96"><canvas></canvas></section>
 <section class="film" data-scene="ship" data-frames="96"><canvas></canvas></section>
-<section class="after"><h2>საზღვაო გადაზიდვა</h2><p>ეს გვერდი მხოლოდ ფოტორეალისტური სცენის შესამოწმებლადაა. მთავარი საიტი არ შეცვლილა.</p></section>
+<section class="film" data-scene="train" data-frames="96"><canvas></canvas></section>
+<section class="film" data-scene="plane" data-frames="96"><canvas></canvas></section>
+<section class="after"><h2>ჩვენს შესახებ</h2><p>ეს გვერდი მხოლოდ ფოტორეალისტური სცენების შესამოწმებლადაა. მთავარი საიტი არ შეცვლილა.</p></section>
 <script>
 (() => {
  // Only the phone (portrait) frames exist so far; wide screens show them contained.
@@ -36,7 +38,7 @@
    const im=f.frames[i];if(!im||!im.naturalWidth||(!force&&i===f.shown))return;f.shown=i;
    const dpr=Math.min(2,devicePixelRatio||1),w=canvas.clientWidth*dpr,h=canvas.clientHeight*dpr;
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   const wide=w/h>im.naturalWidth/im.naturalHeight*1.25,s=(wide?Math.min:Math.max)(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;if(wide){ctx.fillStyle=f.scene==='ship'?'#0a2f78':'#e4e1da';ctx.fillRect(0,0,w,h)}ctx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)};
+   const wide=w/h>im.naturalWidth/im.naturalHeight*1.25,s=(wide?Math.min:Math.max)(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;if(wide){ctx.fillStyle=({ship:'#0a2f78',plane:'#5f86b5'})[f.scene]||'#e9e6df';ctx.fillRect(0,0,w,h)}ctx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)};
   f.load();return f;});
  let raf=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;films.forEach(f=>f.draw(false))})};
  addEventListener('scroll',queue,{passive:true});
