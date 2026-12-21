@@ -29,6 +29,25 @@
  body[data-theme=c] .pagesflow>section,body[data-theme=c] .pagesflow>footer{background:rgba(255,255,255,.8)}
  body[data-theme] .pagesflow{background:none!important}
  @media (min-width:900px){.pagesflow{padding-left:52%;padding-right:4%}.pagesflow>section,.pagesflow>footer{margin-left:0}}
+ /* cargo documents: paper, perforated top edge, document number, barcode, stamp; each one drops onto the film */
+ .pagesflow>section,.pagesflow>footer{background:
+   radial-gradient(circle at 50% 0,transparent 5px,rgba(250,247,240,.93) 5.5px) 0 0/16px 12px repeat-x,
+   linear-gradient(rgba(250,247,240,.93),rgba(246,242,233,.93)) 0 12px/100% calc(100% - 12px) no-repeat;
+   border-radius:4px 4px 10px 10px;transform-origin:50% 100%;will-change:transform;transition:none}
+ .pagesflow>section::before{top:24px;border-top:1px dashed rgba(19,40,63,.22)}
+ .pagesflow>section::after{display:none}
+ .docbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 0;font:700 11px/1 "GG Sans",sans-serif;letter-spacing:.18em;color:#9a6b2f}
+ .docbar svg{height:22px;width:auto;opacity:.75}
+ .docstamp{position:absolute;right:16px;bottom:16px;width:86px;height:86px;border:2px solid rgba(154,107,47,.5);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);opacity:.55;pointer-events:none}
+ .docstamp::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(154,107,47,.5);border-radius:50%}
+ .docstamp img{width:58px;height:auto;filter:sepia(1) saturate(2) hue-rotate(-12deg) brightness(.85);opacity:.8}
+ body[data-theme=b] .pagesflow>section,body[data-theme=b] .pagesflow>footer{background:
+   radial-gradient(circle at 50% 0,transparent 5px,rgba(8,24,44,.72) 5.5px) 0 0/16px 12px repeat-x,
+   linear-gradient(rgba(8,24,44,.72),rgba(8,24,44,.72)) 0 12px/100% calc(100% - 12px) no-repeat}
+ body[data-theme=c] .pagesflow>section,body[data-theme=c] .pagesflow>footer{background:
+   radial-gradient(circle at 50% 0,transparent 5px,rgba(255,255,255,.86) 5.5px) 0 0/16px 12px repeat-x,
+   linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)) 0 12px/100% calc(100% - 12px) no-repeat}
+ body[data-theme=b] .docbar{color:#6fb0ff} body[data-theme=c] .docbar{color:#1f5fd6}
 </style>
 </head>
 <body data-theme="a">
@@ -106,6 +125,17 @@
    ctx.globalAlpha = Math.max(0, (c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
   }
  }
+
+ // dress each page as a cargo document and let it settle onto the film as it scrolls in
+ const bars = n => { let x = 0, out = ''; for (let k = 0; k < 34; k++) { const w = 1 + ((n * 7 + k * 13) % 3); if ((n + k * 5) % 4) out += `<rect x="${x}" y="0" width="${w}" height="22"/>`; x += w + 1.5; } return `<svg viewBox="0 0 ${x} 22" fill="currentColor" aria-hidden="true">${out}</svg>`; };
+ document.querySelectorAll('.pagesflow > section').forEach((sec, i) => {
+  const bar = document.createElement('div'); bar.className = 'docbar'; bar.innerHTML = `<span>GG-${String(i + 1).padStart(2, '0')}</span>${bars(i + 1)}`; sec.prepend(bar);
+  const st = document.createElement('div'); st.className = 'docstamp'; st.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sec.append(st);
+ });
+ const docs = [...document.querySelectorAll('.pagesflow > section, .pagesflow > footer')];
+ const settle = () => { const vh = innerHeight; docs.forEach((d, i) => { const r = d.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.55)));
+   const e = 1 - (1 - t) ** 3, side = i % 2 ? 1 : -1; d.style.transform = `translate3d(${side * (1 - e) * 26}px, ${(1 - e) * 60}px, 0) rotate(${side * (1 - e) * 5}deg)`; d.style.opacity = String(0.35 + 0.65 * e); }); };
+ addEventListener('scroll', settle, {passive: true}); addEventListener('resize', settle); settle();
  let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
  addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
 })();
