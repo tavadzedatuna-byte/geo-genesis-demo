@@ -39,10 +39,12 @@ export function bindHeader(){
  function fade(){
   fadeFrame=0;
   const h=film.getBoundingClientRect().height,left=home.getBoundingClientRect().bottom-h;
-  const span=Math.max(240,h*.72),t=reduced.matches?1:Math.max(0,Math.min(1,left/span));
+  const t=reduced.matches?1:Math.max(0,Math.min(1,(left-h*.3)/Math.max(160,h*.6)));
   const o=t*t*(3-2*t);
-  if(o>=.999){film.style.removeProperty('opacity');home.style.removeProperty('background-color');}
-  else{film.style.opacity=o.toFixed(3);home.style.backgroundColor='transparent';}
+  // The scene, shading and captions dissolve; the logo bar stays until the
+  // page header takes over, so the top of the screen is never empty.
+  if(o>=.999){home.removeAttribute('data-gg-fading');home.style.removeProperty('--gg-fade');home.style.removeProperty('--gg-fade-ui');}
+  else{home.setAttribute('data-gg-fading','');home.style.setProperty('--gg-fade',o.toFixed(3));home.style.setProperty('--gg-fade-ui',Math.max(0,(o-.82)/.18).toFixed(3));}
  }
  const queueFade=()=>{if(!fadeFrame)fadeFrame=requestAnimationFrame(fade);};
  addEventListener('scroll',position,{passive:true});addEventListener('resize',position);

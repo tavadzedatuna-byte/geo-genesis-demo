@@ -341,3 +341,10 @@ html[lang=ka] .gg-home-page .gg-route-content .section-heading h2{letter-spacing
 
 /* Takeoff and climb get their own scroll length (matched in terminal-reel.js). */
 :root{--gg-air-extra:1400px}@media(max-width:680px){:root{--gg-air-extra:1200px}}
+/* Film to page: the scene dissolves under a steady logo bar; captions leave first. */
+.gg-home-page #home.gg-terminal[data-gg-fading]{background:transparent}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]{background:transparent}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]>canvas{opacity:var(--gg-fade,1)}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::before,.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::after{opacity:var(--gg-fade,1)!important}
+.gg-home-page #home.gg-terminal[data-gg-fading] :is(.gg-world-controls,.gg-distance){opacity:var(--gg-fade-ui,1)!important}
+.gg-home-page #home.gg-terminal[data-gg-fading] .gg-intro{background:linear-gradient(180deg,#fffffff2 70%,#ffffff00)}
