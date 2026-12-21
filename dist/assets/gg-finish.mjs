@@ -34,6 +34,25 @@ export function bindHeader(){
  }
  addEventListener('scroll',position,{passive:true});addEventListener('resize',position);
  addEventListener('pageshow',position);
+ // An in-page link to a section after the film must not stop while the
+ // pinned film still covers it: land no earlier than the release boundary.
+ let landing=0,timers=[];
+ function land(){
+  if(!landing)return;
+  const id=location.hash.slice(1),target=id&&id!=='home'&&id!=='main'&&document.getElementById(id);
+  if(!target||home.contains(target)||!(home.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING))return;
+  const homeEnd=home.getBoundingClientRect().bottom+scrollY;
+  const boundary=Math.ceil(homeEnd-film.getBoundingClientRect().height+1);
+  const margin=parseFloat(getComputedStyle(target).scrollMarginTop)||0;
+  const top=Math.max(boundary,Math.round(target.getBoundingClientRect().top+scrollY-margin));
+  if(Math.abs(scrollY-top)>2)scrollTo({top,behavior:'instant'});
+ }
+ const stop=()=>{landing=0;timers.forEach(clearTimeout);timers=[];};
+ const settleLanding=(waits)=>{stop();landing=1;requestAnimationFrame(()=>requestAnimationFrame(land));timers=waits.map(t=>setTimeout(land,t));timers.push(setTimeout(stop,waits.at(-1)+50));};
+ for(const type of ['wheel','touchstart','keydown'])addEventListener(type,stop,{passive:true});
+ addEventListener('hashchange',()=>settleLanding([350,900]));
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href*="#"]');if(a&&a.hash&&a.pathname===location.pathname)setTimeout(()=>settleLanding([350,900]),0);});
+ if(location.hash)settleLanding([900,2200,4300]);
  new ResizeObserver(position).observe(home);position();
  const artwork=home.querySelector('.gg-intro img');
  function ready(){
