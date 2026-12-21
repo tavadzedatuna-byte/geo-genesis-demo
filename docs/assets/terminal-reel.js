@@ -1,5 +1,5 @@
-import {fitAir,exitSky} from "./gg-flight.mjs?v=59";
-import {bindHeader,frameFreight,mark} from "./gg-finish.mjs?v=64";
+import {fitAir,exitSky} from "./gg-flight.mjs?v=67";
+import {bindHeader,frameFreight,mark} from "./gg-finish.mjs?v=72";
 import {depthRenderer} from "./gg-depth-render.mjs?v=57";
 import {roadShot,overhead} from "./gg-director.mjs?v=50";
 import {follower,canvasTime,reelTime} from "./gg-motion.mjs?v=59";
@@ -4242,7 +4242,8 @@ function Yt(Y){if(W=0,!ct||document.hidden||!i.isConnected||i.hasAttribute("data
  const span=Math.max(1,i.clientHeight-Q.h);
  Q.p=reelTime(track(Q.raw,Y,span,Nt,a.matches||Q.raw>=.954));
 }
-let ggY=Q.p*1e5;Math.abs(ggY-ggLastScroll)>1&&(i.dataset.direction=ggY>ggLastScroll?"down":"up",ggLastScroll=ggY);let{raw:vt,w:St,h:bt}=Q,{p:Wt,door:C,orbit:tt}=ggReelPlayhead(Q.p,!!o);const ggBack=!o&&!a.matches&&i.dataset.direction==="up";
+let ggY=Q.p*1e5;Math.abs(ggY-ggLastScroll)>1&&(i.dataset.direction=ggY>ggLastScroll?"down":"up",ggLastScroll=ggY);let{raw:vt,w:St,h:bt}=Q,{p:Wt,door:C,orbit:tt}=ggReelPlayhead(Q.p,!!o);// Airborne, scrolling up rewinds the flight (nose stays forward); on the ground vehicles face their travel.
+const ggBack=!o&&!a.matches&&i.dataset.direction==="up"&&Wt<.93;
 ggYawStrength=advanceFacing(ggYawStrength,ggBack,ggLastAt?Math.min(52,Math.max(5,Y-ggLastAt))*.78:12);
 ggLastAt=Y;
 if(Math.abs(ggYawStrength-Number(ggBack))>.001)Nt();

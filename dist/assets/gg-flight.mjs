@@ -34,7 +34,7 @@ export function fitAir(lens,plane,p,aspect){
   const t=Math.min(1,(p-.973)/.023);
   const fly=t*t*(2-t);
   const side=distance*tan*aspect*2.14*fly;
-  const lift=distance*tan*1.18*fly;
+  const lift=distance*tan*.22*fly;
   plane.position.x+=right[0]*side+up[0]*lift;
   plane.position.y+=up[1]*lift;
   plane.position.z+=right[2]*side+up[2]*lift;

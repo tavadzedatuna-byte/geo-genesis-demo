@@ -341,10 +341,17 @@ html[lang=ka] .gg-home-page .gg-route-content .section-heading h2{letter-spacing
 
 /* Takeoff and climb get their own scroll length (matched in terminal-reel.js). */
 :root{--gg-air-extra:1400px}@media(max-width:680px){:root{--gg-air-extra:1200px}}
-/* Film to page: the scene dissolves under a steady logo bar; captions leave first. */
+/* Film to page: the last frame slides up with the scroll and About follows under it. */
 .gg-home-page #home.gg-terminal[data-gg-fading]{background:transparent}
-.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]{background:transparent}
-.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]>canvas{opacity:var(--gg-fade,1)}
-.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::before,.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::after{opacity:var(--gg-fade,1)!important}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::before,.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]::after{opacity:var(--gg-fade-ui,1)!important}
 .gg-home-page #home.gg-terminal[data-gg-fading] :is(.gg-world-controls,.gg-distance){opacity:var(--gg-fade-ui,1)!important}
-.gg-home-page #home.gg-terminal[data-gg-fading] .gg-intro{background:linear-gradient(180deg,#fffffff2 70%,#ffffff00)}
+.gg-home-page #home.gg-terminal[data-gg-fading] .gg-intro{z-index:8}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]{background:transparent}
+.gg-home-page #home.gg-terminal[data-gg-fading] [data-reel-window]>.gg-seam{display:block}
+.gg-home-page #home.gg-terminal [data-reel-window]>.gg-seam{display:none;position:absolute;inset:auto 0 0;height:clamp(90px,18%,190px);z-index:3;pointer-events:none;background:linear-gradient(0deg,#fff,#ffffffd9 32%,#fff0);opacity:var(--gg-seam,0)}
+/* Header handover during the final stretch of the slide. */
+.gg-home-page[data-gg-reading] #home.gg-terminal[data-rig][data-gg-late]{visibility:visible!important}
+.gg-home-page[data-gg-reading] #home.gg-terminal[data-gg-late] [data-reel-window]>canvas{visibility:visible!important}
+.gg-home-page[data-gg-reading] #home.gg-terminal[data-gg-late] .gg-intro{visibility:visible!important;opacity:calc(1 - var(--gg-intro-out,0))}
+.gg-home-page[data-gg-reading] .gg-route-nav.site-header{opacity:var(--gg-dock,1)!important}
+.gg-home-page:not([data-gg-reading]) .gg-route-nav.site-header{opacity:var(--gg-nav-out,1)}

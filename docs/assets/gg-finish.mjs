@@ -32,19 +32,35 @@ export function bindHeader(){
   if(button?.getAttribute('aria-expanded')==='true')button.click();
   document.body.toggleAttribute('data-gg-reading',inside);
  }
- // Cross-dissolve the last part of the film into the page: About rises from
- // below while the sky fades, instead of a hard cut on the release frame.
+ // Film to page in one scroll motion: the last frame slides up and About
+ // follows directly under its lower edge (no cut, no empty frame, no jump).
+ // The logo bar stays in place; shading and captions leave first.
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const next=document.querySelector('.gg-inner-journey')||home.nextElementSibling;
+ const intro=home.querySelector('.gg-intro');
+ const canvas=film.querySelector(':scope>canvas');
+ if(!film.querySelector('.gg-seam')){const seam=document.createElement('div');seam.className='gg-seam';seam.setAttribute('aria-hidden','true');film.append(seam);}
  let fadeFrame=0;
  function fade(){
   fadeFrame=0;
-  const h=film.getBoundingClientRect().height,left=home.getBoundingClientRect().bottom-h;
-  const t=reduced.matches?1:Math.max(0,Math.min(1,(left-h*.3)/Math.max(160,h*.6)));
-  const o=t*t*(3-2*t);
-  // The scene, shading and captions dissolve; the logo bar stays until the
-  // page header takes over, so the top of the screen is never empty.
-  if(o>=.999){home.removeAttribute('data-gg-fading');home.style.removeProperty('--gg-fade');home.style.removeProperty('--gg-fade-ui');}
-  else{home.setAttribute('data-gg-fading','');home.style.setProperty('--gg-fade',o.toFixed(3));home.style.setProperty('--gg-fade-ui',Math.max(0,(o-.82)/.18).toFixed(3));}
+  const h=film.offsetHeight;
+  const top=next?next.getBoundingClientRect().top:h;
+  const shift=reduced.matches?0:Math.max(0,Math.min(h,h-top));
+  // The last ~110px hand the logo bar over to the compact page header.
+  const bar=parseFloat(getComputedStyle(document.body).getPropertyValue('--bar'))||62;
+  const lateFrom=h-bar-110,late=!reduced.matches&&shift>lateFrom&&home.getBoundingClientRect().bottom>h+.5;
+  if(late){const a=Math.min(1,(shift-lateFrom)/110);home.setAttribute('data-gg-late','');const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};document.body.style.setProperty('--gg-dock',sm((a-.4)/.6).toFixed(3));document.body.style.setProperty('--gg-intro-out',sm(a/.45).toFixed(3));document.body.toggleAttribute('data-gg-reading',true);}
+  else if(home.hasAttribute('data-gg-late')){home.removeAttribute('data-gg-late');document.body.style.removeProperty('--gg-dock');document.body.style.removeProperty('--gg-intro-out');document.body.toggleAttribute('data-gg-reading',home.getBoundingClientRect().bottom<=h+.5);}
+  if(shift<=0){home.removeAttribute('data-gg-fading');film.style.removeProperty('translate');intro?.style.removeProperty('translate');canvas&&canvas.style.removeProperty('translate');home.style.removeProperty('--gg-fade-ui');home.style.removeProperty('--gg-seam');document.body.style.removeProperty('--gg-nav-out');return;}
+  home.setAttribute('data-gg-fading','');
+  film.style.translate='0 '+(-shift).toFixed(1)+'px';
+  intro&&(intro.style.translate='0 '+shift.toFixed(1)+'px');
+  // Half-speed parallax keeps the aircraft inside the shrinking frame.
+  canvas&&(canvas.style.translate='0 '+(shift*.62).toFixed(1)+'px');
+  const u=Math.min(1,shift/Math.max(80,h*.28));
+  home.style.setProperty('--gg-fade-ui',(1-u*u*(3-2*u)).toFixed(3));
+  document.body.style.setProperty('--gg-nav-out',(1-u*u*(3-2*u)).toFixed(3));
+  home.style.setProperty('--gg-seam',Math.min(1,shift/Math.max(60,h*.12)).toFixed(3));
  }
  const queueFade=()=>{if(!fadeFrame)fadeFrame=requestAnimationFrame(fade);};
  addEventListener('scroll',position,{passive:true});addEventListener('resize',position);
