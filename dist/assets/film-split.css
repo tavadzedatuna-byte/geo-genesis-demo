@@ -1,0 +1,70 @@
+/* Lower half of the split-screen site: three design directions for the site's own pages under the film.
+   Text and section order are the approved ones; only the look changes. */
+@font-face{font-family:"GG Sans";src:url(fonts/noto-sans-georgian-georgian-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:"GG Sans";src:url(fonts/noto-sans-georgian-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"GG Serif";src:url(fonts/noto-serif-georgian-georgian-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"GG Serif";src:url(fonts/noto-serif-georgian-georgian-500-normal.woff2) format("woff2");font-weight:500}
+
+.pagesflow{counter-reset:sec;font-family:"GG Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.pagesflow .container{max-width:none;width:auto;margin:0;padding-left:22px;padding-right:22px}
+.pagesflow section,.pagesflow .tinted{background:none!important;border:0}
+.pagesflow .section{padding-top:44px;padding-bottom:44px}
+.pagesflow .gg-route-content{all:unset;display:block}
+.pagesflow .section-heading{margin:0 0 22px}
+.pagesflow .section-heading h2{counter-increment:sec;margin:0;font-weight:600;letter-spacing:-.01em}
+.pagesflow .section-heading h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 11px/1 "GG Sans",sans-serif;letter-spacing:.18em;margin-bottom:10px;opacity:.6}
+.pagesflow .brand-frame{box-shadow:none;border-radius:0}
+.pagesflow .gg-availability{display:none}
+.pagesflow .office-photo{border-radius:10px;overflow:hidden}
+.pagesflow footer{padding:22px;font-size:12px}
+.pagesflow #privacy{padding-top:0;padding-bottom:24px;font-size:13px}
+
+/* A · Atelier: warm paper, serif headlines, hairlines instead of boxes */
+body[data-theme=a]{background:#f3efe7}
+body[data-theme=a] .pagesflow{color:#13283f;background:#f3efe7}
+body[data-theme=a] .pagesflow .section-heading h2{font:500 30px/1.15 "GG Serif",Georgia,serif}
+body[data-theme=a] .pagesflow .section-heading h2::before{color:#9a6b2f}
+body[data-theme=a] .pagesflow h3{font:500 20px/1.35 "GG Serif",Georgia,serif;color:#13283f}
+body[data-theme=a] .pagesflow p{font-size:15.5px;line-height:1.7;color:#3b4c5e}
+body[data-theme=a] .pagesflow section+section,body[data-theme=a] .pagesflow section+.tinted,body[data-theme=a] .pagesflow .tinted+section{border-top:1px solid rgba(19,40,63,.14)}
+body[data-theme=a] .pagesflow .brand-frame,body[data-theme=a] .pagesflow .cargo-grid>*,body[data-theme=a] .pagesflow .benefits-grid>*{background:none;border:0;border-top:1px solid rgba(19,40,63,.16);padding:16px 0;margin:0}
+body[data-theme=a] .pagesflow .service-title strong{font:500 34px/1 "GG Serif",serif;color:#9a6b2f}
+body[data-theme=a] .pagesflow .cargo-grid,body[data-theme=a] .pagesflow .benefits-grid{gap:0 18px}
+body[data-theme=a] .pagesflow input,body[data-theme=a] .pagesflow select,body[data-theme=a] .pagesflow textarea{background:transparent;border:0;border-bottom:1px solid rgba(19,40,63,.35);border-radius:0;padding:10px 0;font:inherit}
+body[data-theme=a] .pagesflow .button,body[data-theme=a] .pagesflow button[type=submit]{background:#13283f;color:#f3efe7;border-radius:0;padding:14px 22px;border:0}
+body[data-theme=a] .filmtop .cta{background:#13283f;color:#f3efe7;border-radius:0}
+
+/* B · Harbour night: deep navy under the film, soft glass cards, cool blue accent */
+body[data-theme=b]{background:#0a1a2f}
+body[data-theme=b] .pagesflow{color:#e8eef6;background:linear-gradient(#0d2240,#0a1a2f 30%)}
+body[data-theme=b] .pagesflow .section-heading h2{font-size:28px;line-height:1.15;color:#fff}
+body[data-theme=b] .pagesflow .section-heading h2::before{color:#6fb0ff}
+body[data-theme=b] .pagesflow h3{color:#fff;font-weight:600;font-size:18px;line-height:1.4}
+body[data-theme=b] .pagesflow p,body[data-theme=b] .pagesflow li,body[data-theme=b] .pagesflow span{color:#b9c8da}
+body[data-theme=b] .pagesflow .brand-frame,body[data-theme=b] .pagesflow .cargo-grid>*,body[data-theme=b] .pagesflow .benefits-grid>*,body[data-theme=b] .pagesflow .office-grid>*{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#e8eef6}
+body[data-theme=b] .pagesflow .service-title strong{color:#6fb0ff;font-size:28px}
+body[data-theme=b] .pagesflow a{color:#9fcbff}
+body[data-theme=b] .pagesflow input,body[data-theme=b] .pagesflow select,body[data-theme=b] .pagesflow textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px}
+body[data-theme=b] .pagesflow label{color:#b9c8da}
+body[data-theme=b] .pagesflow .button,body[data-theme=b] .pagesflow button[type=submit]{background:#6fb0ff;color:#06162b;border:0;border-radius:999px;font-weight:700}
+body[data-theme=b] .pagesflow footer{color:#7f93ab}
+
+/* C · Signal white: bright, bold type, blue accent, pill tags for cargo types */
+body[data-theme=c]{background:#fff}
+body[data-theme=c] .pagesflow{color:#0c1b2c;background:#fff}
+body[data-theme=c] .pagesflow .section-heading h2{font-size:32px;line-height:1.08;font-weight:750;letter-spacing:-.02em}
+body[data-theme=c] .pagesflow .section-heading h2::before{color:#1f5fd6}
+body[data-theme=c] .pagesflow h3{font-weight:650;font-size:18px}
+body[data-theme=c] .pagesflow p{color:#4a5a6c;line-height:1.65}
+body[data-theme=c] .pagesflow .tinted{background:#f4f7fb!important}
+body[data-theme=c] .pagesflow .brand-frame,body[data-theme=c] .pagesflow .benefits-grid>*{background:#fff;border:1px solid #e3e9f1;border-radius:18px}
+body[data-theme=c] .pagesflow .cargo-grid{display:flex;flex-wrap:wrap;gap:8px}
+body[data-theme=c] .pagesflow .cargo-grid>*{background:#eef3fb;border:0;border-radius:999px;padding:9px 14px;min-height:0;font-size:13.5px}
+body[data-theme=c] .pagesflow .service-title strong{color:#1f5fd6;font-size:30px;font-weight:800}
+body[data-theme=c] .pagesflow input,body[data-theme=c] .pagesflow select,body[data-theme=c] .pagesflow textarea{background:#f4f7fb;border:1px solid #e3e9f1;border-radius:12px}
+body[data-theme=c] .pagesflow .button,body[data-theme=c] .pagesflow button[type=submit]{background:#1f5fd6;color:#fff;border:0;border-radius:14px;font-weight:700}
+
+/* theme switcher shown only on the preview page */
+.themebar{position:fixed;right:12px;bottom:12px;left:auto!important;width:auto!important;margin:0!important;z-index:9;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.themebar a{font:600 13px/1 "GG Sans",sans-serif;color:#0b2f7a;text-decoration:none;padding:8px 12px;border-radius:999px}
+.themebar a[aria-current]{background:#0b2f7a;color:#fff}

@@ -7,6 +7,7 @@
 <title>Geo Genesis · ფილმის სატესტო გვერდი</title>
 <link rel="icon" href="/geo-genesis-demo/assets/geo-genesis-icon.png" type="image/png">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="/geo-genesis-demo/assets/film-split.css?v=2">
 <style>
  /* split screen: the film holds the top half, the site's own pages scroll underneath */
  :root{--film-h:50svh}
@@ -24,7 +25,8 @@
  }
 </style>
 </head>
-<body>
+<body data-theme="a">
+<nav class="themebar" aria-label="დიზაინის ვარიანტები"><a href="?t=a">A</a><a href="?t=b">B</a><a href="?t=c">C</a></nav>
 <div class="filmtop"><canvas></canvas><img class="logo" src="/geo-genesis-demo/assets/film/logo-clear.png" alt="Geo Genesis"><a class="cta" href="#quote">მიიღე ფასი</a></div>
 <main class="pagesflow">
 <section class="container section about-section" id="about"><div class="gg-route-content"><div class="section-heading"><h2>ჩვენს შესახებ</h2></div><div class="about-copy"><h3>ჩვენ ვაკავშირებთ თქვენს ბიზნესს მსოფლიოსთან ხმელეთით, ზღვით, რკინიგზითა და ცით.</h3><div><p>ჯეო ჯენეზისი თბილისიდან მუშაობს და ადგილობრივ თუ საერთაშორისო გადაზიდვებს ერთ სივრცეში აერთიანებს. თითოეული ტვირთისთვის ვარჩევთ შესაბამის მარშრუტს — სისწრაფის, უსაფრთხოებისა და ფასის გათვალისწინებით.</p><p>ჩვენთვის გადაზიდვა მხოლოდ A წერტილიდან B წერტილამდე ტვირთის მიტანა არ არის. ვაკონტროლებთ პროცესის თითოეულ ეტაპს და გაწვდით ინფორმაციას, რათა თქვენ საკუთარ ბიზნესზე კონცენტრირდეთ.</p></div></div></div></section>
@@ -39,6 +41,9 @@
 </main>
 <script>
 (() => {
+ const t = (new URLSearchParams(location.search).get('t') || 'a').toLowerCase();
+ if ('abc'.includes(t)) document.body.dataset.theme = t;
+ document.querySelectorAll('.themebar a').forEach(a => { if (a.getAttribute('href') === '?t=' + document.body.dataset.theme) a.setAttribute('aria-current', 'true'); });
  // One continuous film: four pre-rendered scenes played by scroll, joined by cloud wipes, ending in white.
  const ROOT = '/geo-genesis-demo/assets/film/';
  const SCENES = [
