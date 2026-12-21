@@ -4283,7 +4283,8 @@ if(!o){
 if(!o)frameFreight($,z,ggFlight.position,St/bt,ggTurn.rail);
 if(!o)ggFlight.position[1]+=92*Et(.949,.998,Wt);A.position.set(...ggFlight.position),A.rotation.set(ggFlight.rotation[0],ggFlight.rotation[1]+ggTurn.air,ggFlight.rotation[2],"YXZ"),A.userData.airHatch(Wt,ggYawStrength>=.5);if(!l.software){A.userData.ggBlobs||ggContactShadows(c,A);A.userData.ggBlobs()}
 const stow=Et(.939,.96,Wt),gear=A.userData.gear;
-gear.visible=stow<.999;gear.rotation.z=-1.52*stow;gear.position.y=2.6+stow;
+// Gear folds straight up into the belly wells (rotating the whole set swung the main wheels over the fuselage).
+ gear.visible=stow<.97;gear.rotation.z=0;gear.position.y=2.6+2.45*stow;
 if(!o)fitAir($,A,Wt,St/bt);
 const climb=Et(.932,.977,Wt);
 f.material.uniforms.clearSky.value=o?0:Et(.972,1,Wt);c.fog.density=(.0042-.0028*climb)*(1-.38*(1-Et(.44,1.35,St/bt)));
