@@ -69,7 +69,7 @@
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     }
-    if (st.dim > 0) { ctx.fillStyle = `rgba(6,14,26,${0.62 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
+    if (st.dim > 0) { ctx.fillStyle = `rgba(16,10,5,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {
       const size = Math.max(w, h) * 0.75;
       for (const q of puffs) {

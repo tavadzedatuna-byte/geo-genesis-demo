@@ -1,0 +1,69 @@
+/* LOFT: industrial loft finish for the episode site. Kraft-paper documents held by black steel clips,
+   stencil codes, warm Edison-amber light, raw concrete and old brick. Film and text stay the same. */
+@font-face{font-family:"GG Stencil";src:url(fonts/allerta-stencil-latin-400-normal.woff2) format("woff2");font-weight:400}
+:root{--amber:#e8a44a;--amber-soft:#f3c27a;--steel:#17171a;--steel-2:#26262b;--kraft:#cfb48a;--kraft-dark:#b8996c;--ink:#1d1812;--ink-2:#3b3126}
+
+/* top bar: a strip of blackened steel with rivets */
+.chrome{background:linear-gradient(180deg,rgba(18,18,20,.78),rgba(18,18,20,.0));padding-bottom:22px}
+.chrome .logo{filter:brightness(0) invert(1) sepia(.3) drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+.chrome .cta{background:linear-gradient(#2a2a2f,#151518);color:var(--amber-soft);border-radius:4px;border:1px solid #3a3a40;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35);font-family:"GG Sans",sans-serif;letter-spacing:.02em;position:relative;padding-left:20px;padding-right:20px}
+.chrome .cta::before,.chrome .cta::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a8a92,#2b2b30)}
+.chrome .cta::before{left:7px}.chrome .cta::after{right:7px}
+.track{opacity:.5}
+.track .line{background:rgba(232,164,74,.35)}
+.track .line i{background:var(--amber)}
+.track b{border-color:rgba(232,164,74,.8);background:rgba(232,164,74,.25)}
+.track b.on{background:var(--amber)}
+
+/* documents: kraft paper with fibres, darker worn edges, a black binder clip on top */
+.docs>.sheet{color:var(--ink);border-radius:2px!important;
+  background:
+    radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(90,60,25,.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.55'/%3E%3C/svg%3E"),
+    linear-gradient(175deg,#d6bc92,#c9ab7c 60%,#c2a173)!important;
+  box-shadow:0 2px 0 rgba(255,255,255,.12) inset,0 30px 60px rgba(8,5,2,.55),0 8px 16px rgba(8,5,2,.35)!important;
+  margin-top:26px!important}
+.docs>.sheet::before{content:"";position:absolute;left:50%;top:-16px;width:74px;height:30px;transform:translateX(-50%);z-index:3;border-radius:4px 4px 3px 3px;
+  background:linear-gradient(180deg,#3a3a40,#141416 55%,#0c0c0e);box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.docs>.sheet::after{content:"";position:absolute;left:50%;top:-30px;width:46px;height:22px;transform:translateX(-50%);z-index:2;border:3px solid #6f6f78;border-bottom:0;border-radius:14px 14px 0 0;box-sizing:border-box}
+.docbar{border-bottom:1px solid rgba(29,24,18,.22)!important}
+.docbar .code{font:400 14px/1 "GG Stencil",sans-serif!important;letter-spacing:.24em!important;color:#2a2219!important;opacity:.78}
+.docbar .no{font-family:"GG Stencil",sans-serif!important;color:#5a4a36!important}
+.docbar svg{color:var(--ink)!important;opacity:.55!important}
+.pageno{color:#6b5940}
+.pagesflow .section-heading h2,.officecard h3{color:var(--ink)!important}
+.pagesflow h3{color:var(--ink)}
+.pagesflow p,.sheet .benefits-grid p,.sheet .specialized p{color:var(--ink-2)!important}
+.pagesflow .about-copy h3{color:#5a3a12!important}
+.sheet .service-title strong{font-family:"GG Stencil",sans-serif!important;font-size:30px!important;letter-spacing:.06em;color:#7a4a14!important}
+.sheet .cargo-grid>article,.sheet .specialized li,.sheet .benefits-grid>article,.sheet .service-cards>article,.sheet .office-grid>article{border-color:rgba(29,24,18,.16)!important}
+.sheet .cargo-grid>article::before,.sheet .specialized li::before{border-color:var(--ink);background:linear-gradient(45deg,transparent 45%,#1d1812 46% 56%,transparent 57%),linear-gradient(-45deg,transparent 45%,#1d1812 46% 56%,transparent 57%)}
+.sheet .benefits-grid>article::before{font-family:"GG Stencil",sans-serif!important;color:#7a4a14!important}
+.docstamp{color:#24379a}
+
+/* office card: photo in a black steel frame */
+.officecard img{border:5px solid #18181b;border-radius:2px;box-shadow:0 10px 24px rgba(20,12,4,.45)}
+.officecard figcaption{color:#6b5940}
+.officecard p{font-family:"GG Stencil",sans-serif!important;color:#7a4a14!important}
+.docmap{background:#141416}
+.docmap::after{box-shadow:inset 0 0 0 6px #18181b,inset 0 0 70px rgba(10,6,2,.6)!important}
+
+/* quote form on kraft: stencil labels, ruled lines, black steel button with amber type */
+.sheet input,.sheet select,.sheet textarea{background:rgba(255,248,235,.35)!important;border:0!important;border-bottom:1.5px solid rgba(29,24,18,.45)!important;border-radius:0!important;color:var(--ink)!important;font-family:"GG Sans",sans-serif}
+.sheet label{color:#4a3c2c!important}
+.sheet button,.sheet .button{background:linear-gradient(#2a2a2f,#121214)!important;color:var(--amber-soft)!important;border:1px solid #3a3a40!important;border-radius:3px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.3)!important}
+.sheet a{color:#7a4a14}
+
+/* footer: old brick under a warm lamp */
+footer{background:
+  radial-gradient(70% 120% at 50% -10%,rgba(255,196,110,.38),transparent 60%),
+  linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.82)),
+  url(loft/brick.webp) center/360px!important;color:#e9d7b8!important;padding:34px 22px 40px!important;border-top:6px solid #141416}
+footer a{color:var(--amber-soft)!important}
+/* the site's quote form brings its own white card: let it sit on the kraft instead */
+.sheet form,.sheet .form-grid,.sheet .simple-quote,.sheet .simple-quote>*{background:none!important;box-shadow:none!important;border:0!important}
+.sheet .simple-quote{padding-left:0!important;padding-right:0!important}
+.docs>.sheet>section.simple-quote,.docs>.sheet>section#quote{padding-left:22px!important;padding-right:22px!important}
+.sheet .email-fallback,.sheet .fallback-note{color:#5a4a36!important}
+.docs .sheet>section,.docs .sheet>section *:not(input):not(select):not(textarea):not(button):not(img):not(.docmap):not(.docmap *){background-color:transparent!important}
