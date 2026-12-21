@@ -110,7 +110,7 @@ export function frameFreight(lens,z,flight,aspect,yaw){
  const loading=weight(.782,.825,.91,.953);
  const center=[flight[0],flight[1]+4.2,flight[2]];
  for(let i=0;i<3;i++)aim[i]=lerp(aim[i],center[i],air*.85);
- aim[0]-=loading*2.7;
+ aim[0]+=loading*4.6;
  const vec=eyes.map((x,i)=>x-target[i]);
  vec[0]*=1-.96*track;
  vec[1]=lerp(vec[1],7.2,gantry*.78);

@@ -1,7 +1,7 @@
 // Fit the rotated airframe against all four sides of the camera frustum.
 // Coordinates are relative to the fuselage axis, in model metres.
 const points=[];
-for(const [x,y,z] of [[-20,4,1],[-17.5,11.5,.3],[-19,5.3,7.4],[-6.6,5.4,20.2],[-8,3,2],[3,3,2],[6.6,1.2,7.3],[20,4,1],[14,0,1],[-4,0,2],[10,6,2]])
+for(const [x,y,z] of [[-22.2,4,1],[-19.43,11.5,0.3],[-21.09,5.3,7.4],[-7.33,5.4,20.2],[-8.88,3,2],[3.33,3,2],[7.33,1.2,7.3],[22.2,4,1],[15.54,0,1],[-4.44,0,2],[11.1,6,2]])
  for(const sign of [-1,1])points.push([x,y,z*sign]);
 export function fitAir(lens,plane,p,aspect){
  // The apron is revealed only once the entire parked aircraft is in shot.

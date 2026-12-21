@@ -11,3 +11,9 @@ All seven sequences are illustrative stock footage, not a record of one shipment
 | Sea passage | [Aerial Footage Of A Cargo Ship At Sea Loaded With Containers](https://www.pexels.com/video/aerial-footage-of-a-cargo-ship-at-sea-loaded-with-containers-2943126/), Pexels license |
 | Truck loading | [Loading Cargo on Truck](https://www.pexels.com/video/loading-cargo-on-truck-10472290/), Pexels license |
 | Departure by road | [A semi truck is driving down the road](https://www.pexels.com/video/a-semi-truck-is-driving-down-the-road-17899033/), Pexels license |
+
+## 3D models
+
+| Model | Source | License | Changes |
+| --- | --- | --- | --- |
+| Cargo aircraft (assets/models/cargo-747.glb) | Boeing 747-8 from github.com/kalmykov/fr24-3d-models (models/b748.glb) | GPL-2.0, full text in assets/models/cargo-747.LICENSE.txt | Converted to glTF 2.0, baked to the scene's scale and axis, landing gear and duplicate faces removed, forward cargo-door opening cut, textures to WebP |

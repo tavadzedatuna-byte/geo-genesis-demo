@@ -17,7 +17,7 @@ for(const cut of [.19,.32,.46,.59,.72,.87]){
 }
 for(const l of ['ka','en','ru']){
  const html=fs.readFileSync('dist/'+l+'/index.html','utf8');
- assert(html.includes('/assets/terminal-reel.js?v=73'));
+ assert(html.includes('/assets/terminal-reel.js?v=81'));
  assert(html.includes('/assets/gg-editorial-finish.css?v=72'));
 }
 console.log('Unified studio: seven ordered reversible scenes, closed air hatch before takeoff, three locales.');

@@ -34,6 +34,8 @@ assert.deepEqual([-reverse.x,-reverse.z],[front.x,front.z],'reverse bay aligns w
 assert.ok(advanceFacing(0,true,16)>0 && advanceFacing(0,true,16)<1);
 assert.equal(advanceFacing(1,true,16),1);
 const terminal=readFileSync('dist/assets/terminal-reel.js','utf8');
-assert.match(terminal,/A\.userData\.airHatch\(Wt,ggYawStrength>=\.5\)/);
+// The 747 never turns round: rewinding pushes it back nose-forward and the single forward door stays on the loader side.
+assert.match(terminal,/A\.userData\.airHatch\(Wt,!1\)/);
+assert.doesNotMatch(terminal,/ggFlight\.rotation\[1\]\+ggTurn\.air/);
 assert.match(terminal,/insideAt:airDoorTiming\.loaded,rollAt:airDoorTiming\.roll/);
 console.log('Facing follows transport direction without flipping the shot. Door closure is preserved.');

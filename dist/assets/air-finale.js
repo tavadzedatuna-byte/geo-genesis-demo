@@ -63,7 +63,8 @@ export function facingTurn(p, backwards, strength=1){
 // Opposite loading bays face the same loader when the stopped jet is reversed.
 // Offset is measured in the aircraft's local X/Z plane about its load point.
 export function bayDock(side){
-  return {x:-5*side,z:1.976*side};
+  // Forward main-deck door on the 747-8 body, clear of the wing root.
+  return {x:8.5*side,z:1.976*side};
 }
 export function advanceFacing(current, backwards, milliseconds){
   const want=backwards?1:0,step=clamp(milliseconds/185);
