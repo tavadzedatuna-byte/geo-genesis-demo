@@ -6,35 +6,37 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Geo Genesis · ფილმის სატესტო გვერდი</title>
 <link rel="icon" href="/geo-genesis-demo/assets/geo-genesis-icon.png" type="image/png">
+<link rel="stylesheet" href="../assets/styles.css">
 <style>
- html,body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
- .film{position:relative;height:calc(100lvh + 9600px)}
- .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:52% 48%;overflow:hidden}
- .stage canvas{display:block;width:100%;height:100%}
- .pages{position:relative;overflow:hidden;background:#fff;color:#0f2c45}
- .track{position:absolute;inset:0 0 auto;will-change:transform}
- .page{height:48svh;box-sizing:border-box;padding:22px 22px 0;display:flex;flex-direction:column;gap:10px}
- .page .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2a6fb8}
- .page h2{margin:0;font-weight:500;font-size:26px;line-height:1.15}
- .page p{margin:0;font-size:15.5px;line-height:1.55;color:#33506a}
- .page ul{margin:0;padding-left:18px;font-size:15px;line-height:1.6;color:#33506a}
- @media (min-width:900px){.stage{grid-template-rows:none;grid-template-columns:58% 42%}.page{height:100svh;justify-content:center;padding:0 48px}}
- .bar{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:14px 18px;pointer-events:none;mix-blend-mode:multiply}
- .bar img{width:128px;height:auto}
- .after{background:#fff;color:#0f2c45;padding:72px 22px 420px;font-size:18px;line-height:1.6}
- .after h2{font-weight:500;font-size:28px;margin:0 0 12px}
+ /* split screen: the film holds the top half, the site's own pages scroll underneath */
+ :root{--film-h:50svh}
+ body{margin:0;background:#fff}
+ .filmtop{position:fixed;inset:0 0 auto;height:var(--film-h);z-index:5;background:#dcd8d1;overflow:hidden}
+ .filmtop canvas{display:block;width:100%;height:100%}
+ .filmtop .logo{position:absolute;left:16px;top:12px;width:118px;height:auto;filter:drop-shadow(0 1px 6px rgba(255,255,255,.55))}
+ .filmtop .cta{position:absolute;right:14px;top:12px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#0b2f7a;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none}
+ .pagesflow{padding-top:var(--film-h)}
+ .pagesflow section:first-child{padding-top:28px}
+ @media (min-width:900px){
+  :root{--film-h:100svh}
+  .filmtop{right:auto;width:56%}
+  .pagesflow{padding-top:0;margin-left:56%}
+ }
 </style>
 </head>
 <body>
-<div class="bar"><img src="/geo-genesis-demo/assets/logo.webp" alt="Geo Genesis"></div>
-<section class="film"><div class="stage"><canvas></canvas><div class="pages"><div class="track">
- <article class="page"><span class="k">01</span><h2>სახმელეთო გადაზიდვა</h2><p><b>FTL · სრული დატვირთვა.</b> ტრანსპორტი მთლიანად ეთმობა ერთი კლიენტის ტვირთს. პირდაპირი მარშრუტი და დატვირთვა-გადმოტვირთვის ნაკლები ეტაპი — ხელსაყრელი გადაწყვეტა დიდი მოცულობის ტვირთისთვის.</p><p><b>LTL · ნაწილობრივი დატვირთვა.</b> ერთ ავტომობილში რამდენიმე მომხმარებლის ტვირთი გადაიზიდება. იხდით მხოლოდ დაკავებული სივრცისთვის — ეკონომიური არჩევანი მცირე და საშუალო პარტიებისთვის.</p></article>
- <article class="page"><span class="k">02</span><h2>საზღვაო გადაზიდვა</h2><p>ჯეო ჯენეზისი თბილისიდან მუშაობს და ადგილობრივ თუ საერთაშორისო გადაზიდვებს ერთ სივრცეში აერთიანებს. თითოეული ტვირთისთვის ვარჩევთ შესაბამის მარშრუტს — სისწრაფის, უსაფრთხოებისა და ფასის გათვალისწინებით.</p></article>
- <article class="page"><span class="k">03</span><h2>სარკინიგზო გადაზიდვა</h2><p>სპეციალური მომსახურებები</p><ul><li>არაგაბარიტული ტვირთი</li><li>ტანკერი / ცისტერნა</li><li>სახიფათო ტვირთი (ADR)</li><li>მალფუჭებადი ტვირთი</li><li>ტემპერატურის კონტროლი</li></ul></article>
- <article class="page"><span class="k">04</span><h2>საჰაერო გადაზიდვა</h2><p>ჩვენთვის გადაზიდვა მხოლოდ A წერტილიდან B წერტილამდე ტვირთის მიტანა არ არის. ვაკონტროლებთ პროცესის თითოეულ ეტაპს და გაწვდით ინფორმაციას, რათა თქვენ საკუთარ ბიზნესზე კონცენტრირდეთ.</p></article>
- <article class="page"><span class="k">Geo Genesis</span><h2>ჩვენს შესახებ</h2><p>ჩვენ ვაკავშირებთ თქვენს ბიზნესს მსოფლიოსთან ხმელეთით, ზღვით, რკინიგზითა და ცით.</p></article>
-</div></div></div></section>
-<section class="after"><h2>ჩვენს შესახებ</h2><p>სატესტო გვერდი: ერთი უწყვეტი ფილმი (სატვირთო → გემი → მატარებელი → თვითფრინავი). მთავარი საიტი არ შეცვლილა.</p></section>
+<div class="filmtop"><canvas></canvas><img class="logo" src="/geo-genesis-demo/assets/film/logo-clear.png" alt="Geo Genesis"><a class="cta" href="#quote">მიიღე ფასი</a></div>
+<main class="pagesflow">
+<section class="container section about-section" id="about"><div class="gg-route-content"><div class="section-heading"><h2>ჩვენს შესახებ</h2></div><div class="about-copy"><h3>ჩვენ ვაკავშირებთ თქვენს ბიზნესს მსოფლიოსთან ხმელეთით, ზღვით, რკინიგზითა და ცით.</h3><div><p>ჯეო ჯენეზისი თბილისიდან მუშაობს და ადგილობრივ თუ საერთაშორისო გადაზიდვებს ერთ სივრცეში აერთიანებს. თითოეული ტვირთისთვის ვარჩევთ შესაბამის მარშრუტს — სისწრაფის, უსაფრთხოებისა და ფასის გათვალისწინებით.</p><p>ჩვენთვის გადაზიდვა მხოლოდ A წერტილიდან B წერტილამდე ტვირთის მიტანა არ არის. ვაკონტროლებთ პროცესის თითოეულ ეტაპს და გაწვდით ინფორმაციას, რათა თქვენ საკუთარ ბიზნესზე კონცენტრირდეთ.</p></div></div></div></section>
+<section class="tinted" id="services"><div class="gg-route-content"><div class="container section"><a class="gg-availability" href="/geo-genesis-demo/ka/contact.html" aria-label="მუშაობა და კონსულტაცია 24/7" title="მუშაობა და კონსულტაცია 24/7"><span aria-hidden="true">24/7</span></a><div class="section-heading"><h2>მომსახურება</h2></div><div class="service-cards"><article class="brand-frame"><div class="service-title"><strong>FTL</strong><h3>სრული დატვირთვა</h3></div><p>ტრანსპორტი მთლიანად ეთმობა ერთი კლიენტის ტვირთს. პირდაპირი მარშრუტი და დატვირთვა-გადმოტვირთვის ნაკლები ეტაპი — ხელსაყრელი გადაწყვეტა დიდი მოცულობის ტვირთისთვის.</p></article><article class="brand-frame"><div class="service-title"><strong>LTL</strong><h3>ნაწილობრივი დატვირთვა</h3></div><p>ერთ ავტომობილში რამდენიმე მომხმარებლის ტვირთი გადაიზიდება. იხდით მხოლოდ დაკავებული სივრცისთვის — ეკონომიური არჩევანი მცირე და საშუალო პარტიებისთვის.</p></article></div><div class="specialized"><h3>სპეციალური მომსახურებები</h3><ul><li class="brand-frame">არაგაბარიტული ტვირთი</li><li class="brand-frame">ტანკერი / ცისტერნა</li><li class="brand-frame">სახიფათო ტვირთი (ADR)</li><li class="brand-frame">მალფუჭებადი ტვირთი</li><li class="brand-frame">ტემპერატურის კონტროლი</li></ul><p>მოგვწერეთ ტვირთის სპეციალური მოთხოვნები, რათა შევარჩიოთ შესაბამისი ტრანსპორტი.</p></div></div></div></section>
+<section class="container section" id="cargo-types"><div class="gg-route-content"><div class="section-heading"><h2>ტვირთის სახეები</h2></div><div class="cargo-grid"><article><h3>მანქანა-დანადგარები</h3></article><article><h3>ავტონაწილები</h3></article><article><h3>სამშენებლო მასალები</h3></article><article><h3>ქსოვილი</h3></article><article><h3>ტექნიკა</h3></article><article><h3>სასოფლო-სამეურნეო პროდუქცია</h3></article><article><h3>ხის მასალები</h3></article><article><h3>ლითონის მასალები</h3></article><article><h3>ალკოჰოლური / უალკოჰოლო სასმელები</h3></article><article><h3>საკვები პროდუქტები</h3></article><article><h3>მედიკამენტები</h3></article><article><h3>საკონდიტრო ნაწარმი</h3></article></div><p class="cargo-more">და სხვა კომერციული ტვირთები</p></div></section>
+<section class="tinted" id="advantages"><div class="gg-route-content"><div class="container section"><div class="section-heading"><h2>უპირატესობები</h2></div><div class="consultation"><h3>ლოგისტიკური კონსულტაცია <span>24/7</span></h3><p>ჯეო ჯენეზისი არა მხოლოდ გადამზიდი კომპანიაა. ჩვენ მზად ვართ 24/7 გაგიწიოთ ნებისმიერი სახის კონსულტაცია ნებისმიერ ლოგისტიკურ საკითხზე.</p></div><div class="benefits-grid"><article><h3>სანდოობა და უსაფრთხოება</h3><p>ტვირთის დაცულობა და გამჭვირვალე პროცესი ყველა ეტაპზე.</p></article><article><h3>მოქნილობა და პერსონალიზაცია</h3><p>გადაწყვეტა თითოეული ტვირთისა და მიზნის მიხედვით.</p></article><article><h3>ეფექტურობა და ვადები</h3><p>ოპტიმალური მარშრუტი და მიწოდების კოორდინაცია.</p></article><article><h3>კონკურენტული ფასები</h3><p>ხელსაყრელი ტარიფები მომსახურების ხარისხზე კომპრომისის გარეშე.</p></article><article><h3>ტექნოლოგიები და კონტროლი</h3><p>ინსტრუმენტები და ინფორმაცია თქვენი ტვირთის გადაადგილების შესახებ.</p></article><article><h3>პერსონალური მხარდაჭერა</h3><p>ერთი საკონტაქტო პირი გადაზიდვის ყველა ეტაპზე.</p></article></div></div></div></section>
+<section class="container section" id="offices"><div class="gg-route-content"><div class="section-heading"><h2>კონტრაქტორი ოფისები</h2></div><div class="office-grid"><article><template data-atlas-photo><img class="office-photo show-whole-photo" src="/geo-genesis-demo/assets/photo-1785608149688-71208d6a586d.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ბაქო, აზერბაიჯანი, Flame Towers and the Caspian Sea" title="Flame Towers and the Caspian Sea — Photo by Zulfugar Karimov on Unsplash" loading="lazy" decoding="async"></template><div><h3>ბაქო</h3><p>აზერბაიჯანი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1658109751022-a460d050478a.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ერევანი, სომხეთი, Cascade Complex" title="Cascade Complex — Photo by Alexander Popovkin on Unsplash" loading="lazy" decoding="async"></template><div><h3>ერევანი</h3><p>სომხეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1772517915406-e28ed8b6387c.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="მოსკოვი, რუსეთი, Red Square and Saint Basil’s Cathedral" title="Red Square and Saint Basil’s Cathedral — Photo by Murat Ts. on Unsplash" loading="lazy" decoding="async"></template><div><h3>მოსკოვი</h3><p>რუსეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1770112080102-4d2952f32481.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="კიევი, უკრაინა, Saint Sophia Cathedral" title="Saint Sophia Cathedral — Photo by Eugenia Pan&#x27;kiv on Unsplash" loading="lazy" decoding="async"></template><div><h3>კიევი</h3><p>უკრაინა</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1765394945627-3a29d0dc5c2c.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="სტამბოლი, თურქეთი, Hagia Sophia" title="Hagia Sophia — Photo by Silviya Nenova on Unsplash" loading="lazy" decoding="async"></template><div><h3>სტამბოლი</h3><p>თურქეთი</p></div></article><article><template data-atlas-photo><img class="office-photo show-whole-photo" src="/geo-genesis-demo/assets/photo-1644010086309-a2f02fcfe27d.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="პეკინი, ჩინეთი, Temple of Heaven" title="Temple of Heaven — Photo by Alexander Schimmeck on Unsplash" loading="lazy" decoding="async"></template><div><h3>პეკინი</h3><p>ჩინეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1686833828874-ab2a0ab22dfb.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ალმათი, ყაზახეთი, Ascension Cathedral" title="Ascension Cathedral — Photo by ezz sharaby on Unsplash" loading="lazy" decoding="async"></template><div><h3>ალმათი</h3><p>ყაზახეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/minsk-red-church.webp" loading="lazy" decoding="async" alt="Minsk Red Church — Church of Saints Simon and Helena"/></template><div><h3>მინსკი</h3><p>ბელარუსი</p></div></article></div></div></section>
+<section class="tinted" id="quote"><div class="gg-route-content"><div class="container section simple-quote"><div class="section-heading"><h2>მიიღე ფასი</h2><p>მიუთითეთ მარშრუტი და საკონტაქტო ინფორმაცია.</p></div><form id="quote-form" data-preview-form="" method="post"><input type="hidden" name="language" value="ka"><div class="honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-grid"><div class="field"><label for="origin">საიდან *</label><input id="origin" name="origin" type="text" required maxlength="200" placeholder="ქალაქი, ქვეყანა" autocomplete="off"></div><div class="field"><label for="destination">სად *</label><input id="destination" name="destination" type="text" required maxlength="200" placeholder="ქალაქი, ქვეყანა" autocomplete="off"></div><div class="field wide"><label for="temperature">ტემპერატურული რეჟიმი *</label><select id="temperature" name="temperature" required><option value="">აირჩიეთ</option><option value="standard">ურეჟიმო</option><option value="controlled">რეჟიმიანი</option></select></div><div class="field"><label for="name">სახელი *</label><input id="name" name="name" type="text" required maxlength="200" placeholder="" autocomplete="name"></div><div class="field"><label for="phone">ტელეფონის ნომერი *</label><input id="phone" name="phone" type="tel" required minlength="7" maxlength="30" placeholder="+995 ..." autocomplete="tel"></div></div><p class="privacy"><a href="#privacy">მონაცემების გამოყენება</a></p><button class="button" type="submit">მოთხოვნის გაგზავნა</button><div id="form-status" role="status" aria-live="polite"></div><button class="email-fallback" id="email-fallback" type="button">მოთხოვნის გახსნა ელფოსტის აპში</button><p class="privacy fallback-note">გაიხსნება წერილის მონახაზი; გასაგზავნად დააჭირეთ გაგზავნის ღილაკს თქვენს ელფოსტაში.</p></form></div></div></section>
+<section class="container section contact-section" id="contact"><div class="gg-route-content"><div class="section-heading"><h2>დაგვიკავშირდით</h2></div><dl class="contact-list"><div><dt>ტელეფონი</dt><dd><a href="tel:+995599883340">+995 599 88 33 40</a></dd></div><div><dt>ელფოსტა</dt><dd><a href="mailto:info@geogenesis.ge">info@geogenesis.ge</a></dd></div><div><dt>მდებარეობა</dt><dd>თბილისი, საქართველო</dd></div></dl></div></section>
+<section class="container privacy-section" id="privacy"><details><summary>მონაცემების გამოყენება</summary><p>GeoGenesis იყენებს თქვენ მიერ მითითებულ სახელს, საკონტაქტო ინფორმაციასა და ტვირთის დეტალებს მოთხოვნაზე საპასუხოდ და შეთავაზების მოსამზადებლად. ინფორმაცია იგზავნება info@geogenesis.ge-ზე, კონფიგურირებული ელფოსტის სერვისით. საიტი არ იყენებს ანალიტიკურ ან სარეკლამო ქუქი-ფაილებს. მონაცემების შესახებ კითხვით ან წაშლის მოთხოვნით მოგვწერეთ info@geogenesis.ge-ზე.</p></details></section>
+<footer><div class="container footer-inner"><span>© <span class="year">2026</span> GeoGenesis. ყველა უფლება დაცულია.</span><a href="#home">↑ მთავარი</a></div><nav class="footer-resource-links" aria-label="Company information"><a href="/geo-genesis-demo/ka/about.html">ჩვენ შესახებ</a> · <a href="/geo-genesis-demo/ka/contact.html">კონტაქტი</a> · <a href="/geo-genesis-demo/ka/privacy.html">კონფიდენციალურობა</a> · <a href="/geo-genesis-demo/ka/terms.html">პირობები</a></nav></footer>
+</main>
 <script>
 (() => {
  // One continuous film: four pre-rendered scenes played by scroll, joined by cloud wipes, ending in white.
@@ -47,7 +49,7 @@
  ];
  const WIPE = 0.13;           // half width of a cloud wipe, in scene units
  const END = 0.2;             // last part of the film fades into white
- const film = document.querySelector('.film'), canvas = film.querySelector('canvas'), ctx = canvas.getContext('2d'), track = film.querySelector('.track'), pagesBox = film.querySelector('.pages');
+ const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
  const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
  const pad = n => String(n).padStart(3, '0');
  SCENES.forEach(s => { s.img = new Array(s.frames); });
@@ -56,7 +58,8 @@
  let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
  const pump = () => { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); }; pump();
 
- const progress = () => { const r = film.getBoundingClientRect(), span = Math.max(1, film.offsetHeight - innerHeight); return Math.max(0, Math.min(1, -r.top / span)) * SCENES.length; };
+ // the film follows the page: top of the page = first frame, bottom of the page = the aircraft climbing into white
+ const progress = () => { const span = Math.max(1, document.documentElement.scrollHeight - innerHeight); return Math.max(0, Math.min(1, scrollY / span)) * SCENES.length; };
  const ready = im => im && im.complete && im.naturalWidth;
  const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
  // cloud puffs: fixed layout so the wipe looks the same scrolling down and up
@@ -66,11 +69,7 @@
   const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   const p = progress(), n = SCENES.length;
-  const ph = track.firstElementChild.offsetHeight;
-  let idx = 0;
-  for (let b = 1; b < n; b++) { const d = (p - b) / WIPE; idx += Math.max(0, Math.min(1, (d + 1) / 2)); }
-  if (p > n - END) idx = Math.max(idx, (n - 1) + Math.min(1, (p - (n - END)) / END));
-  track.style.transform = `translate3d(0, ${-idx * ph}px, 0)`;
+
   const k = Math.min(n - 1, Math.floor(p)), s = SCENES[k], im = frameOf(s, p - k);
   ctx.fillStyle = s.fill; ctx.fillRect(0, 0, w, h);
   if (ready(im)) {
