@@ -1,0 +1,109 @@
+// Interactive office map for the cargo manifest: satellite imagery (Sentinel-2 cloudless 2016, CC BY 4.0, EOX),
+// OpenStreetMap roads and buildings (OpenFreeMap), gold routes from Tbilisi, hover names, click to fly into a city.
+import maplibregl from './vendor/maplibre/maplibre-gl.mjs';
+
+const ROOT = '/geo-genesis-demo/assets/';
+const HOME = {k: 'tbilisi', name: 'თბილისი', country: 'საქართველო', ll: [44.793, 41.715]};
+const CITIES = [
+  {k: 'baku', name: 'ბაქო', country: 'აზერბაიჯანი', ll: [49.867, 40.409]},
+  {k: 'yerevan', name: 'ერევანი', country: 'სომხეთი', ll: [44.513, 40.177]},
+  {k: 'istanbul', name: 'სტამბოლი', country: 'თურქეთი', ll: [28.979, 41.008]},
+  {k: 'moscow', name: 'მოსკოვი', country: 'რუსეთი', ll: [37.618, 55.751]},
+  {k: 'kyiv', name: 'კიევი', country: 'უკრაინა', ll: [30.524, 50.450]},
+  {k: 'minsk', name: 'მინსკი', country: 'ბელარუსი', ll: [27.559, 53.900]},
+  {k: 'almaty', name: 'ალმათი', country: 'ყაზახეთი', ll: [76.886, 43.238]},
+  {k: 'beijing', name: 'პეკინი', country: 'ჩინეთი', ll: [116.407, 39.904]}
+];
+const OVERVIEW = {center: [62, 47], zoom: 2.6, pitch: 0, bearing: 0};
+
+// great-circle arc between two points, as a list of [lon, lat]
+function arc(a, b, n = 96) {
+  const r = Math.PI / 180, [l1, p1] = [a[0] * r, a[1] * r], [l2, p2] = [b[0] * r, b[1] * r];
+  const v1 = [Math.cos(p1) * Math.cos(l1), Math.cos(p1) * Math.sin(l1), Math.sin(p1)], v2 = [Math.cos(p2) * Math.cos(l2), Math.cos(p2) * Math.sin(l2), Math.sin(p2)];
+  const d = Math.acos(Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2])), out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, A = Math.sin((1 - t) * d) / Math.sin(d), B = Math.sin(t * d) / Math.sin(d);
+    const x = A * v1[0] + B * v2[0], y = A * v1[1] + B * v2[1], z = A * v1[2] + B * v2[2];
+    out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]);
+  }
+  return out;
+}
+
+export function mount(box) {
+  box.innerHTML = '<div class="om-map"></div><div class="om-tip" hidden></div><button class="om-back" type="button" hidden aria-label="უკან">← ყველა ოფისი</button>';
+  const tip = box.querySelector('.om-tip'), back = box.querySelector('.om-back');
+  const map = new maplibregl.Map({
+    container: box.querySelector('.om-map'),
+    style: {
+      version: 8,
+      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources: {
+        sat: {type: 'raster', tileSize: 256, maxzoom: 15, tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+              attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)'},
+        osm: {type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
+        countries: {type: 'geojson', data: ROOT + 'film/office-countries.geojson', promoteId: 'en'},
+        routes: {type: 'geojson', data: {type: 'FeatureCollection', features: CITIES.map(c => ({type: 'Feature', properties: {k: c.k}, geometry: {type: 'LineString', coordinates: arc(HOME.ll, c.ll)}}))}}
+      },
+      layers: [
+        {id: 'sat', type: 'raster', source: 'sat', paint: {'raster-saturation': -0.05, 'raster-contrast': 0.08}},
+        {id: 'country-fill', type: 'fill', source: 'countries', paint: {'fill-color': '#ffd08a', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.22, 0.0]}},
+        {id: 'country-line', type: 'line', source: 'countries', paint: {'line-color': '#ffd08a', 'line-width': 1, 'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.9, 0.28]}},
+        {id: 'water', type: 'fill', source: 'osm', 'source-layer': 'water', minzoom: 9, paint: {'fill-color': '#0e3550', 'fill-opacity': 0.25}},
+        {id: 'roads-minor', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 11, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]],
+         paint: {'line-color': '#f6f1e6', 'line-opacity': 0.55, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.4, 16, 3]}},
+        {id: 'roads-major', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 7, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
+         paint: {'line-color': '#ffe2b0', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0.35, 12, 0.85], 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.6, 16, 6]}},
+        {id: 'rail', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 10, filter: ['==', ['get', 'class'], 'rail'],
+         paint: {'line-color': '#c9d6e6', 'line-opacity': 0.7, 'line-width': 1.2, 'line-dasharray': [3, 2]}},
+        {id: 'buildings', type: 'fill-extrusion', source: 'osm', 'source-layer': 'building', minzoom: 14,
+         paint: {'fill-extrusion-color': '#e9e2d4', 'fill-extrusion-opacity': 0.85, 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0]}},
+        {id: 'place-labels', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 10, filter: ['in', ['get', 'class'], ['literal', ['suburb', 'quarter', 'neighbourhood']]],
+         layout: {'text-field': ['coalesce', ['get', 'name:ka'], ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': 12},
+         paint: {'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,.6)', 'text-halo-width': 1.4}},
+        {id: 'routes-glow', type: 'line', source: 'routes', paint: {'line-color': '#ffb44d', 'line-width': 6, 'line-blur': 6, 'line-opacity': 0.35}},
+        {id: 'routes', type: 'line', source: 'routes', layout: {'line-cap': 'round'}, paint: {'line-color': '#ffd08a', 'line-width': 1.8, 'line-dasharray': [2, 1.6]}}
+      ]
+    },
+    ...OVERVIEW, attributionControl: {compact: true}, cooperativeGestures: true, maxPitch: 70,
+    locale: {
+      'CooperativeGesturesHandler.WindowsHelpText': 'რუკის გასადიდებლად გამოიყენეთ Ctrl + სქროლი',
+      'CooperativeGesturesHandler.MacHelpText': 'რუკის გასადიდებლად გამოიყენეთ ⌘ + სქროლი',
+      'CooperativeGesturesHandler.MobileHelpText': 'რუკის გადასაადგილებლად გამოიყენეთ ორი თითი'
+    }
+  });
+  map.addControl(new maplibregl.NavigationControl({showCompass: true, visualizePitch: true}), 'top-right');
+
+  // city markers: hover or tap shows "city · country", click flies into the streets
+  const show = (txt, x, y) => { tip.textContent = txt; tip.hidden = false; tip.style.left = `${x}px`; tip.style.top = `${y}px`; };
+  const hide = () => { tip.hidden = true; };
+  let inCity = false;
+  [HOME, ...CITIES].forEach(c => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'om-pin' + (c === HOME ? ' home' : '');
+    el.innerHTML = `<i></i><span>${c.name}</span>`; el.setAttribute('aria-label', `${c.name}, ${c.country}`);
+    const m = new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat(c.ll).addTo(map);
+    el.addEventListener('mouseenter', () => { const p = map.project(c.ll); show(`${c.name} · ${c.country}`, p.x, p.y - 36); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('click', e => { e.stopPropagation(); hide(); inCity = true; back.hidden = false;
+      box.classList.add('in-city');
+      map.flyTo({center: c.ll, zoom: 14.6, pitch: 58, bearing: -20, speed: 0.9, curve: 1.5, essential: true}); });
+    c.marker = m;
+  });
+  back.addEventListener('click', () => { inCity = false; back.hidden = true; box.classList.remove('in-city'); map.flyTo({...OVERVIEW, speed: 1.1, essential: true}); });
+
+  // countries: soft gold highlight and name on hover
+  let hovered = null;
+  map.on('mousemove', 'country-fill', e => {
+    const f = e.features && e.features[0]; if (!f) return;
+    if (hovered !== f.id) { if (hovered !== null) map.setFeatureState({source: 'countries', id: hovered}, {hover: false}); hovered = f.id; map.setFeatureState({source: 'countries', id: hovered}, {hover: true}); }
+    if (!inCity) show(f.properties.name, e.point.x, e.point.y - 18);
+  });
+  map.on('mouseleave', 'country-fill', () => { if (hovered !== null) map.setFeatureState({source: 'countries', id: hovered}, {hover: false}); hovered = null; hide(); });
+  map.on('click', 'country-fill', e => { const f = e.features && e.features[0]; if (f && !inCity) show(f.properties.name, e.point.x, e.point.y - 18); });
+
+  // the routes march gently outward from Tbilisi
+  let t0 = performance.now();
+  const dash = [[0, 2, 1.6], [0.5, 2, 1.1], [1, 2, 0.6], [1.5, 2, 0.1]];
+  let last = -1;
+  (function tick(now) { const s = Math.floor(((now - t0) / 140) % 4); if (s !== last && map.isStyleLoaded()) { last = s; map.setPaintProperty('routes', 'line-dasharray', dash[s].slice(1)); } requestAnimationFrame(tick); })(t0);
+  return map;
+}

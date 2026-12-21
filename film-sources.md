@@ -28,3 +28,12 @@ All seven sequences are illustrative stock footage, not a record of one shipment
 | Sky and studio lighting (kloofendal_48d_partly_cloudy_puresky, studio_small_09) | polyhaven.com | CC0 |
 | Surface textures (asphalt_02, aerial_grass_rock, leafy_grass, rocky_trail, concrete_floor_02, rusty_painted_metal) | polyhaven.com | CC0 |
 | Cloud sprite (assets/film/cloud.webp) and fallback studio light | npm @pmndrs/assets | CC0 |
+
+## Office map
+
+| Asset | Source | License |
+| --- | --- | --- |
+| Map library (assets/vendor/maplibre) | MapLibre GL JS 6.23.0 | BSD-3-Clause |
+| Satellite imagery (loaded live) | Sentinel-2 cloudless 2016 by EOX IT Services GmbH, s2maps.eu | CC BY 4.0, attribution shown on the map |
+| Roads, buildings, place names (loaded live) | OpenFreeMap, data © OpenStreetMap contributors | ODbL, attribution shown on the map |
+| Country outlines (assets/film/office-countries.geojson) | Natural Earth via npm world-atlas | Public domain |

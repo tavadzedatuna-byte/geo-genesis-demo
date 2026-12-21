@@ -38,6 +38,16 @@
     return {...film, c, dim};
   }
 
+  // offices: a live, interactive map sits on the manifest (loaded only when the document comes near)
+  function buildMap(sheet) {
+    const box = document.createElement('div'); box.className = 'docmap';
+    sheet.querySelector('.docbar').after(box);
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/geo-genesis-demo/assets/vendor/maplibre/maplibre-gl.css'; document.head.append(css);
+      import('/geo-genesis-demo/assets/office-map.js?v=1').then(m => m.mount(box)).catch(err => { console.warn('office map', err); box.remove(); }); } }, {rootMargin: '600px'});
+    io.observe(box);
+  }
+  function drawMap() {}
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -60,20 +70,29 @@
 
   // dress each document: name of the real transport document for its episode, number, barcode, company stamp
   const bars = n => { let x = 0, out = ''; for (let k = 0; k < 34; k++) { const bw = 1 + ((n * 7 + k * 13) % 3); if ((n + k * 5) % 4) out += `<rect x="${x}" y="0" width="${bw}" height="26"/>`; x += bw + 1.5; } return `<svg viewBox="0 0 ${x} 26" fill="currentColor" aria-hidden="true">${out}</svg>`; };
-  let no = 0;
-  docs.forEach(d => d.querySelectorAll(':scope > section').forEach(sec => {
-    no++;
+  // each episode's sections become the pages of one document; one header, page numbers, one stamp
+  docs.forEach((d, di) => {
+    const secs = [...d.querySelectorAll(':scope > section')];
+    const sheet = document.createElement('div'); sheet.className = 'sheet'; d.prepend(sheet);
     const bar = document.createElement('div'); bar.className = 'docbar';
-    bar.innerHTML = `<div class="t"><span class="code">${d.dataset.code}</span><span class="name">${d.dataset.name}</span><span class="no">GG-${String(no).padStart(4, '0')}</span></div>${bars(no)}`;
-    sec.prepend(bar);
-    const stamp = document.createElement('div'); stamp.className = 'docstamp'; stamp.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sec.append(stamp);
-  }));
-  const sheets = [...document.querySelectorAll('.docs > section')];
+    bar.innerHTML = `<div class="t"><span class="code">${d.dataset.code}</span><span class="name">${d.dataset.name}</span><span class="no">GG-${String(di + 1).padStart(4, '0')}</span></div>${bars(di + 1)}`;
+    sheet.append(bar);
+    secs.forEach((sec, i) => { if (secs.length > 1) { const pn = document.createElement('span'); pn.className = 'pageno'; pn.textContent = `${i + 1} / ${secs.length}`; sec.prepend(pn); } sheet.append(sec); });
+    const stamp = document.createElement('div'); stamp.className = 'docstamp'; stamp.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sheet.append(stamp);
+    if (d.dataset.code === 'MANIFEST') buildMap(sheet);
+  });
+  const sheets = [...document.querySelectorAll('.docs > .sheet')];
   function settle() {
     const vh = innerHeight;
     sheets.forEach((d, i) => { const r = d.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.5)));
-      const e = 1 - (1 - t) ** 3, side = i % 2 ? 1 : -1; d.style.transform = `translate3d(${side * (1 - e) * 24}px, ${(1 - e) * 70}px, 0) rotate(${side * (1 - e) * 5}deg)`; });
+      const e = 1 - (1 - t) ** 3, side = i % 2 ? 1 : -1; d.style.transform = `translate3d(${side * (1 - e) * 24}px, ${(1 - e) * 70}px, 0) rotate(${side * (1 - e) * 5}deg)`;
+      // the company stamp lands once the document has settled
+      const st = d.querySelector('.docstamp'); if (st) { const k = Math.max(0, Math.min(1, (t - 0.85) / 0.15)); st.style.opacity = String(0.7 * k); st.style.transform = `rotate(-14deg) scale(${1.6 - 0.6 * k})`; } });
+    // shipment tracker: fills along the route; each stop lights up when its episode starts
+    const bars_ = document.querySelector('.track .line i'), stops = [...document.querySelectorAll('.track b')];
+    if (bars_) { const end = Math.max(1, document.documentElement.scrollHeight - innerHeight); const g = Math.min(1, scrollY / end); bars_.style.transform = `scaleX(${g})`;
+      stops.forEach((b, i) => b.classList.toggle('on', eps[i] && eps[i].getBoundingClientRect().top < innerHeight)); }
   }
-  let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); }); }
+  let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); drawMap(); }); }
   addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
 })();
