@@ -1,6 +1,6 @@
 // Interactive office map for the cargo manifest: satellite imagery (Sentinel-2 cloudless 2016, CC BY 4.0, EOX),
 // OpenStreetMap roads and buildings (OpenFreeMap), gold routes from Tbilisi, hover names, click to fly into a city.
-import maplibregl from './vendor/maplibre/maplibre-gl.mjs';
+import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
 
 const ROOT = '/geo-genesis-demo/assets/';
 const HOME = {k: 'tbilisi', name: 'თბილისი', country: 'საქართველო', ll: [44.793, 41.715]};
