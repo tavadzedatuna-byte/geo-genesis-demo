@@ -69,7 +69,7 @@
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     }
-    if (st.dim > 0) { ctx.fillStyle = `rgba(16,10,5,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
+    if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {
       const size = Math.max(w, h) * 0.75;
       for (const q of puffs) {
@@ -106,6 +106,7 @@
     const secs = [...d.querySelectorAll(':scope > section')];
     secs.forEach((sec, i) => {
       const sheet = document.createElement('div'); sheet.className = 'sheet'; d.insertBefore(sheet, sec);
+      const crease = document.createElement('i'); crease.className = 'crease'; crease.setAttribute('aria-hidden', 'true'); crease.style.backgroundPosition = `${(di * 137 + i * 61) % 600}px ${(di * 89 + i * 173) % 600}px, ${(i * 97) % 420}px ${(di * 53) % 420}px`; sheet.append(crease);
       const bar = document.createElement('div'); bar.className = 'docbar';
       const page = secs.length > 1 ? ` · ${i + 1}/${secs.length}` : '';
       bar.innerHTML = `<span class="code">${d.dataset.code}</span><span class="no">GG-${String(di + 1).padStart(4, '0')}${page}</span>${bars(di + 1)}`;
