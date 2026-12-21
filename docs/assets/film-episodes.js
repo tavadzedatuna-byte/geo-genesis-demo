@@ -83,16 +83,28 @@
 
   // dress each document: name of the real transport document for its episode, number, barcode, company stamp
   const bars = n => { let x = 0, out = ''; for (let k = 0; k < 34; k++) { const bw = 1 + ((n * 7 + k * 13) % 3); if ((n + k * 5) % 4) out += `<rect x="${x}" y="0" width="${bw}" height="26"/>`; x += bw + 1.5; } return `<svg viewBox="0 0 ${x} 26" fill="currentColor" aria-hidden="true">${out}</svg>`; };
-  // each episode's sections become the pages of one document; one header, page numbers, one stamp
+  // a realistic rubber stamp: double ring, company name around the edge, logo in the middle, uneven ink
+  const STAMP = (id) => `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
+    <filter id="ink${id}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${id * 7}" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+    <path id="ring${id}" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs>
+    <g filter="url(#ink${id})" fill="none" stroke="currentColor">
+      <circle cx="60" cy="60" r="55" stroke-width="3.2"/><circle cx="60" cy="60" r="49.5" stroke-width="1.1"/><circle cx="60" cy="60" r="31" stroke-width="1.1"/>
+      <text font-family="GG Sans, Arial, sans-serif" font-size="9.4" font-weight="700" letter-spacing="1.9" fill="currentColor" stroke="none"><textPath href="#ring${id}" startOffset="0">GEO GENESIS LLC ★ TBILISI ★ GEORGIA ★</textPath></text>
+      <image href="/geo-genesis-demo/assets/film/logo-clear.png" x="36" y="49" width="48" height="22"/>
+    </g></svg>`;
+  // each section is a page of its episode's document: short sheets, numbered, stamped on the last page
   docs.forEach((d, di) => {
     const secs = [...d.querySelectorAll(':scope > section')];
-    const sheet = document.createElement('div'); sheet.className = 'sheet'; d.prepend(sheet);
-    const bar = document.createElement('div'); bar.className = 'docbar';
-    bar.innerHTML = `<div class="t"><span class="code">${d.dataset.code}</span><span class="name">${d.dataset.name}</span><span class="no">GG-${String(di + 1).padStart(4, '0')}</span></div>${bars(di + 1)}`;
-    sheet.append(bar);
-    secs.forEach((sec, i) => { if (secs.length > 1) { const pn = document.createElement('span'); pn.className = 'pageno'; pn.textContent = `${i + 1} / ${secs.length}`; sec.prepend(pn); } sheet.append(sec); });
-    const stamp = document.createElement('div'); stamp.className = 'docstamp'; stamp.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sheet.append(stamp);
-    if (d.dataset.code === 'MANIFEST') buildMap(sheet);
+    secs.forEach((sec, i) => {
+      const sheet = document.createElement('div'); sheet.className = 'sheet'; d.insertBefore(sheet, sec);
+      const bar = document.createElement('div'); bar.className = 'docbar';
+      const page = secs.length > 1 ? ` · ${i + 1}/${secs.length}` : '';
+      bar.innerHTML = `<div class="t"><span class="code">${d.dataset.code}</span><span class="name">${d.dataset.name}</span><span class="no">GG-${String(di + 1).padStart(4, '0')}${page}</span></div>${bars(di + 1)}`;
+      sheet.append(bar, sec);
+      if (i === secs.length - 1) { const st = document.createElement('div'); st.className = 'docstamp'; st.innerHTML = STAMP(di + 1); sheet.append(st); }
+      if (d.dataset.code === 'MANIFEST' && i === 0) buildMap(sheet);
+    });
   });
   const sheets = [...document.querySelectorAll('.docs > .sheet')];
   function settle() {
