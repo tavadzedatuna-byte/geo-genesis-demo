@@ -44,7 +44,7 @@
     sheet.querySelector('.docbar').after(box);
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/geo-genesis-demo/assets/vendor/maplibre/maplibre-gl.css'; document.head.append(css);
-      import('/geo-genesis-demo/assets/office-map.js?v=2').then(m => m.mount(box)).catch(err => { console.warn('office map', err); box.remove(); }); } }, {rootMargin: '600px'});
+      import('/geo-genesis-demo/assets/office-map.js?v=5').then(m => m.mount(box)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
     io.observe(box);
   }
   function drawMap() {}

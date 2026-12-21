@@ -14,7 +14,8 @@ const CITIES = [
   {k: 'almaty', name: 'ალმათი', country: 'ყაზახეთი', ll: [76.886, 43.238]},
   {k: 'beijing', name: 'პეკინი', country: 'ჩინეთი', ll: [116.407, 39.904]}
 ];
-const OVERVIEW = {center: [62, 47], zoom: 2.6, pitch: 0, bearing: 0};
+const BOUNDS = [[25, 37.5], [118, 57.5]];
+const fitAll = (map, opts = {}) => map.fitBounds(BOUNDS, {padding: {top: 40, bottom: 30, left: 24, right: 24}, pitch: 0, bearing: 0, ...opts});
 
 // great-circle arc between two points, as a list of [lon, lat]
 function arc(a, b, n = 96) {
@@ -64,7 +65,7 @@ export function mount(box) {
         {id: 'routes', type: 'line', source: 'routes', layout: {'line-cap': 'round'}, paint: {'line-color': '#ffd08a', 'line-width': 1.8, 'line-dasharray': [2, 1.6]}}
       ]
     },
-    ...OVERVIEW, attributionControl: {compact: true}, cooperativeGestures: true, maxPitch: 70,
+    bounds: BOUNDS, fitBoundsOptions: {padding: 24}, attributionControl: {compact: true}, cooperativeGestures: true, maxPitch: 70,
     locale: {
       'CooperativeGesturesHandler.WindowsHelpText': 'რუკის გასადიდებლად გამოიყენეთ Ctrl + სქროლი',
       'CooperativeGesturesHandler.MacHelpText': 'რუკის გასადიდებლად გამოიყენეთ ⌘ + სქროლი',
@@ -72,6 +73,8 @@ export function mount(box) {
     }
   });
   map.addControl(new maplibregl.NavigationControl({showCompass: true, visualizePitch: true}), 'top-right');
+  // keep the credits folded into the small (i) button until someone opens them
+  map.once('load', () => { const a = box.querySelector('.maplibregl-ctrl-attrib'); if (a) a.classList.remove('maplibregl-compact-show'); });
 
   // city markers: hover or tap shows "city · country", click flies into the streets
   const show = (txt, x, y) => { tip.textContent = txt; tip.hidden = false; tip.style.left = `${x}px`; tip.style.top = `${y}px`; };
@@ -88,7 +91,11 @@ export function mount(box) {
       map.flyTo({center: c.ll, zoom: 14.6, pitch: 58, bearing: -20, speed: 0.9, curve: 1.5, essential: true}); });
     c.marker = m;
   });
-  back.addEventListener('click', () => { inCity = false; back.hidden = true; box.classList.remove('in-city'); map.flyTo({...OVERVIEW, speed: 1.1, essential: true}); });
+  // around the Caucasus the names crowd together: show them only once zoomed in (the dots stay; hover shows names)
+  const crowded = new Set(['yerevan', 'baku', 'minsk', 'kyiv']);
+  const declutter = () => { const z = map.getZoom(); [HOME, ...CITIES].forEach(c => { if (crowded.has(c.k)) c.marker.getElement().classList.toggle('quiet', z < 4.6); }); };
+  map.on('zoom', declutter); map.once('load', declutter);
+  back.addEventListener('click', () => { inCity = false; back.hidden = true; box.classList.remove('in-city'); fitAll(map, {duration: 2200}); });
 
   // countries: soft gold highlight and name on hover
   let hovered = null;
