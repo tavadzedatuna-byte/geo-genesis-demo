@@ -94,13 +94,13 @@
  .sheet .service-title strong{font:500 30px/1 "GG Serif",serif;color:#9a6b2f}
  .sheet .service-title h3{margin:0}
  .docstamp{transition:none}
- /* shipment tracker in the top bar */
- .track{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:6;width:min(46vw,360px);height:24px;pointer-events:none}
- .track .line{position:absolute;left:10px;right:10px;top:11px;height:2px;background:rgba(255,255,255,.45);border-radius:2px;overflow:hidden;box-shadow:0 0 6px rgba(0,0,0,.25)}
- .track .line i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:#ffd08a}
- .track b{position:absolute;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:rgba(10,26,47,.78);display:grid;place-items:center;transition:background .3s}
- .track b svg{width:13px;height:13px;fill:#fff}
- .track b.on{background:#ffd08a} .track b.on svg{fill:#0a1a2f}
+ /* shipment tracker: a faint, small route line under the top bar */
+ .track{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:6;width:min(26vw,150px);height:12px;pointer-events:none;opacity:.42}
+ .track .line{position:absolute;left:4px;right:4px;top:5.5px;height:1px;background:rgba(255,255,255,.55);overflow:hidden}
+ .track .line i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:#fff}
+ .track b{position:absolute;top:2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);box-sizing:border-box}
+ .track b svg{display:none}
+ .track b.on{background:#fff}
  @media (max-width:420px){.chrome .logo{width:96px}.chrome .cta{padding:8px 11px;font-size:12px}.track{width:40vw}}
 </style>
 </head>
