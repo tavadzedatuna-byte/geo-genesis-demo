@@ -7,42 +7,76 @@
 <title>Geo Genesis · ფილმის სატესტო გვერდი</title>
 <link rel="icon" href="/geo-genesis-demo/assets/geo-genesis-icon.png" type="image/png">
 <style>
- html,body{margin:0;background:#e9e6df;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
- .film{position:relative;height:calc(100lvh + 2600px)}
- .film canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;object-fit:cover}
- .bar{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;z-index:2;pointer-events:none}
- .bar img{width:132px;height:auto;mix-blend-mode:multiply}
- .bar span{color:#0b2f7a;font-size:13px;opacity:.8}
- .after{background:#fff;color:#0f2c45;padding:80px 20px 400px;font-size:18px;line-height:1.6}
+ html,body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+ .film{position:relative;height:calc(100lvh + 9600px)}
+ .film canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh}
+ .bar{position:fixed;inset:0 0 auto;display:flex;align-items:center;padding:14px 18px;pointer-events:none;mix-blend-mode:multiply}
+ .bar img{width:128px;height:auto}
+ .after{background:#fff;color:#0f2c45;padding:72px 22px 420px;font-size:18px;line-height:1.6}
  .after h2{font-weight:500;font-size:28px;margin:0 0 12px}
 </style>
 </head>
 <body>
-<div class="bar"><img src="/geo-genesis-demo/assets/logo.webp" alt="Geo Genesis"><span>სატესტო გვერდი · ფილმის სცენები</span></div>
-<section class="film" data-scene="truck" data-frames="96"><canvas></canvas></section>
-<section class="film" data-scene="ship" data-frames="96"><canvas></canvas></section>
-<section class="film" data-scene="train" data-frames="96"><canvas></canvas></section>
-<section class="film" data-scene="plane" data-frames="96"><canvas></canvas></section>
-<section class="after"><h2>ჩვენს შესახებ</h2><p>ეს გვერდი მხოლოდ ფოტორეალისტური სცენების შესამოწმებლადაა. მთავარი საიტი არ შეცვლილა.</p></section>
+<div class="bar"><img src="/geo-genesis-demo/assets/logo.webp" alt="Geo Genesis"></div>
+<section class="film"><canvas></canvas></section>
+<section class="after"><h2>ჩვენს შესახებ</h2><p>სატესტო გვერდი: ერთი უწყვეტი ფილმი (სატვირთო → გემი → მატარებელი → თვითფრინავი). მთავარი საიტი არ შეცვლილა.</p></section>
 <script>
 (() => {
- // Only the phone (portrait) frames exist so far; wide screens show them contained.
- const kindOf=()=>'p';
- const films=[...document.querySelectorAll('.film')].map(film=>{
-  const canvas=film.querySelector('canvas'),ctx=canvas.getContext('2d'),count=+film.dataset.frames,scene=film.dataset.scene;
-  const f={film,canvas,ctx,count,scene,frames:[],shown:-1,kind:''};
-  f.current=()=>{const r=film.getBoundingClientRect(),span=Math.max(1,film.offsetHeight-innerHeight);return Math.round(Math.max(0,Math.min(1,-r.top/span))*(count-1))};
-  f.load=()=>{f.kind=kindOf();f.shown=-1;f.frames=Array.from({length:count},(_,i)=>{const im=new Image();im.decoding='async';
-   im.src=`/geo-genesis-demo/assets/film/${scene}-${f.kind}/${String(i+1).padStart(3,'0')}.webp`;im.onload=()=>{if(i===0||i===f.current())f.draw(true)};return im})};
-  f.draw=force=>{let i=f.current();while(i>0&&!(f.frames[i]&&f.frames[i].complete&&f.frames[i].naturalWidth))i--;
-   const im=f.frames[i];if(!im||!im.naturalWidth||(!force&&i===f.shown))return;f.shown=i;
-   const dpr=Math.min(2,devicePixelRatio||1),w=canvas.clientWidth*dpr,h=canvas.clientHeight*dpr;
-   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   const wide=w/h>im.naturalWidth/im.naturalHeight*1.25,s=(wide?Math.min:Math.max)(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;if(wide){ctx.fillStyle=({ship:'#0a2f78',plane:'#5f86b5'})[f.scene]||'#e9e6df';ctx.fillRect(0,0,w,h)}ctx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)};
-  f.load();return f;});
- let raf=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;films.forEach(f=>f.draw(false))})};
- addEventListener('scroll',queue,{passive:true});
- addEventListener('resize',()=>films.forEach(f=>{if(kindOf()!==f.kind)f.load();f.draw(true)}));
+ // One continuous film: four pre-rendered scenes played by scroll, joined by cloud wipes, ending in white.
+ const ROOT = '/geo-genesis-demo/assets/film/';
+ const SCENES = [
+  {name: 'truck', frames: 96, fill: '#dcd8d1'},
+  {name: 'ship', frames: 96, fill: '#0a3a78'},
+  {name: 'train', frames: 96, fill: '#dcd8d1'},
+  {name: 'plane', frames: 96, fill: '#6f93c0'}
+ ];
+ const WIPE = 0.13;           // half width of a cloud wipe, in scene units
+ const END = 0.2;             // last part of the film fades into white
+ const film = document.querySelector('.film'), canvas = film.querySelector('canvas'), ctx = canvas.getContext('2d');
+ const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
+ const pad = n => String(n).padStart(3, '0');
+ SCENES.forEach(s => { s.img = new Array(s.frames); });
+ const load = (s, i) => { if (s.img[i]) return s.img[i]; const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}${s.name}-p/${pad(i + 1)}.webp`; im.onload = queue; return s.img[i] = im; };
+ // load the first scene first, then the rest in story order
+ let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
+ const pump = () => { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); }; pump();
+
+ const progress = () => { const r = film.getBoundingClientRect(), span = Math.max(1, film.offsetHeight - innerHeight); return Math.max(0, Math.min(1, -r.top / span)) * SCENES.length; };
+ const ready = im => im && im.complete && im.naturalWidth;
+ const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
+ // cloud puffs: fixed layout so the wipe looks the same scrolling down and up
+ const puffs = Array.from({length: 16}, (_, k) => ({x: ((k * 37) % 100) / 100, y: ((k * 61) % 100) / 100, s: 0.9 + ((k * 13) % 7) / 6, r: (k * 0.7) % 6.28}));
+
+ function draw() {
+  const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const p = progress(), n = SCENES.length;
+  const k = Math.min(n - 1, Math.floor(p)), s = SCENES[k], im = frameOf(s, p - k);
+  ctx.fillStyle = s.fill; ctx.fillRect(0, 0, w, h);
+  if (ready(im)) {
+   const wide = w / h > im.naturalWidth / im.naturalHeight * 1.25;
+   const sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+   ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
+  // cloud cover: peaks exactly at each scene boundary and at the end of the film
+  let c = 0, dir = 1;
+  for (let b = 1; b < n; b++) { const d = (p - b) / WIPE; if (Math.abs(d) < 1) { c = Math.max(c, Math.cos(d * Math.PI / 2) ** 2); dir = Math.sign(d) || 1; } }
+  const e = Math.max(0, (p - (n - END)) / END); c = Math.max(c, e);
+  if (c > 0.001 && ready(cloud)) {
+   const size = Math.max(w, h) * 0.75;
+   ctx.save();
+   for (const q of puffs) {
+    const grow = 0.6 + c * 1.1, sz = size * q.s * grow;
+    const x = (q.x * 1.4 - 0.2) * w + (dir * (1 - c) * 0.25 * w), y = (q.y * 1.4 - 0.2) * h;
+    ctx.globalAlpha = Math.min(1, c * 1.3);
+    ctx.translate(x, y); ctx.rotate(q.r); ctx.drawImage(cloud, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(1, 0, 0, 1, 0, 0);
+   }
+   ctx.restore();
+   ctx.globalAlpha = Math.max(0, (c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+  }
+ }
+ let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
+ addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
 })();
 </script>
 </body>

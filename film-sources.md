@@ -20,3 +20,11 @@ All seven sequences are illustrative stock footage, not a record of one shipment
 | Container ship, trailer, train (rendered into assets/film/ship-*, truck-*, train-*) | Modelled procedurally for Geo Genesis in Blender | Own work | — |
 | Aircraft in assets/film/plane-* | Same Boeing 747-8 as above | GPL-2.0 | Rendered in Blender with Geo Genesis titles |
 | Truck tractor (rendered into assets/film/truck-*) | "Volvo FH16" by liebherr996litronic, Sketchfab | CC-BY-4.0 | Repainted navy, rendered in Blender with a modelled Geo Genesis trailer |
+
+## Film textures and lighting
+
+| Asset | Source | License |
+| --- | --- | --- |
+| Sky and studio lighting (kloofendal_48d_partly_cloudy_puresky, studio_small_09) | polyhaven.com | CC0 |
+| Surface textures (asphalt_02, aerial_grass_rock, leafy_grass, rocky_trail, concrete_floor_02, rusty_painted_metal) | polyhaven.com | CC0 |
+| Cloud sprite (assets/film/cloud.webp) and fallback studio light | npm @pmndrs/assets | CC0 |
