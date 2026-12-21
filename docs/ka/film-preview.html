@@ -63,8 +63,25 @@
  let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
  const pump = () => { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); }; pump();
 
- // the film follows the page: top of the page = first frame, bottom of the page = the aircraft climbing into white
- const progress = () => { const span = Math.max(1, document.documentElement.scrollHeight - innerHeight); return Math.max(0, Math.min(1, scrollY / span)) * SCENES.length; };
+ // The film follows the page in steps: it moves briefly when a new section arrives, then holds still while it is read.
+ const secs = [...document.querySelectorAll('.pagesflow > section')];
+ const MOVE = 0.32;                       // share of each section's scroll used for movement; the rest is a still frame
+ const ease = t => t * t * (3 - 2 * t);
+ const holds = m => { const out = [0.05]; for (let k = 1; k < m - 1; k++) { const v = 0.05 + (SCENES.length - 0.55) * k / (m - 2); const f = v - Math.floor(v); out.push(f > 1 - WIPE - 0.04 ? Math.floor(v) + 1 - WIPE - 0.04 : f < WIPE + 0.04 ? Math.floor(v) + WIPE + 0.04 : v); } out.push(SCENES.length); return out; };
+ const progress = () => {
+  const end = Math.max(1, document.documentElement.scrollHeight - innerHeight), y = scrollY;
+  const line = innerHeight * 0.55;        // a section "arrives" when its top reaches the reading area
+  const tops = secs.map(s => s.getBoundingClientRect().top + y - line).map(v => Math.max(0, Math.min(end, v)));
+  tops[0] = 0; tops.push(end);
+  let i = 0; while (i < tops.length - 2 && y >= tops[i + 1]) i++;
+  const local = (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
+  // still frames sit inside scenes, never on a cloud wipe; the last step lifts the aircraft into white
+  const H = holds(tops.length);
+  return H[i] + (H[i + 1] - H[i]) * ease(Math.min(1, local / MOVE));
+ };
+ // the film band shrinks from half the screen to about a third once reading starts
+ const shrink = () => { if (innerWidth >= 900) return; const k = Math.min(1, scrollY / (innerHeight * 0.6)); document.querySelector('.filmtop').style.height = `${50 - 16 * ease(k)}svh`; };
+ addEventListener('scroll', shrink, {passive: true}); shrink();
  const ready = im => im && im.complete && im.naturalWidth;
  const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
  // cloud puffs: fixed layout so the wipe looks the same scrolling down and up
