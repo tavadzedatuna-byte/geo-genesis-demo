@@ -17,3 +17,5 @@ All seven sequences are illustrative stock footage, not a record of one shipment
 | Model | Source | License | Changes |
 | --- | --- | --- | --- |
 | Cargo aircraft (assets/models/cargo-747.glb) | Boeing 747-8 from github.com/kalmykov/fr24-3d-models (models/b748.glb) | GPL-2.0, full text in assets/models/cargo-747.LICENSE.txt | Converted to glTF 2.0, baked to the scene's scale and axis, landing gear and duplicate faces removed, forward cargo-door opening cut, textures to WebP |
+| Container ship (rendered into assets/film/ship-*) | "Container Ship" by RM02, Sketchfab | CC-BY-4.0 | Rendered in Blender on a simulated ocean; Geo Genesis container added |
+| Truck tractor (rendered into assets/film/truck-*) | "Volvo FH16" by liebherr996litronic, Sketchfab | CC-BY-4.0 | Repainted navy, rendered in Blender with a modelled Geo Genesis trailer |
