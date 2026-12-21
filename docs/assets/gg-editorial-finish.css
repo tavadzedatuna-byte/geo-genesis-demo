@@ -337,4 +337,7 @@ html[lang=ka] .gg-home-page .gg-route-content .section-heading h2{letter-spacing
 /* v59: iPhone Safari. The film fills the large viewport (toolbar hidden), so no pale
    band or floating menu is left under it; the toolbar simply covers its lower edge. */
 .gg-home-page .gg-terminal [data-reel-window]{height:100vh;height:100lvh}
-@media(prefers-reduced-motion:no-preference){.gg-home-page #home.gg-terminal:not([data-no3d]){height:calc(100lvh + clamp(4300px,565svh,6000px))}}
+@media(prefers-reduced-motion:no-preference){.gg-home-page #home.gg-terminal:not([data-no3d]){height:calc(100lvh + clamp(4300px,565svh,6000px) + var(--gg-air-extra,1400px))}}
+
+/* Takeoff and climb get their own scroll length (matched in terminal-reel.js). */
+:root{--gg-air-extra:1400px}@media(max-width:680px){:root{--gg-air-extra:1200px}}

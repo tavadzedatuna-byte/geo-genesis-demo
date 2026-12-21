@@ -32,8 +32,22 @@ export function bindHeader(){
   if(button?.getAttribute('aria-expanded')==='true')button.click();
   document.body.toggleAttribute('data-gg-reading',inside);
  }
+ // Cross-dissolve the last part of the film into the page: About rises from
+ // below while the sky fades, instead of a hard cut on the release frame.
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ let fadeFrame=0;
+ function fade(){
+  fadeFrame=0;
+  const h=film.getBoundingClientRect().height,left=home.getBoundingClientRect().bottom-h;
+  const span=Math.max(240,h*.72),t=reduced.matches?1:Math.max(0,Math.min(1,left/span));
+  const o=t*t*(3-2*t);
+  if(o>=.999){film.style.removeProperty('opacity');home.style.removeProperty('background-color');}
+  else{film.style.opacity=o.toFixed(3);home.style.backgroundColor='transparent';}
+ }
+ const queueFade=()=>{if(!fadeFrame)fadeFrame=requestAnimationFrame(fade);};
  addEventListener('scroll',position,{passive:true});addEventListener('resize',position);
  addEventListener('pageshow',position);
+ addEventListener('scroll',queueFade,{passive:true});addEventListener('resize',queueFade);addEventListener('pageshow',queueFade);queueFade();
  // An in-page link to a section after the film must not stop while the
  // pinned film still covers it: land no earlier than the release boundary.
  let landing=0,timers=[];
