@@ -7,138 +7,73 @@
 <title>Geo Genesis · ფილმის სატესტო გვერდი</title>
 <link rel="icon" href="/geo-genesis-demo/assets/geo-genesis-icon.png" type="image/png">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="/geo-genesis-demo/assets/film-split.css?v=2">
 <style>
- /* full-screen film; the site's own pages ride over it as frosted cargo documents, with open film between them */
+@font-face{font-family:"GG Sans";src:url(/geo-genesis-demo/assets/fonts/noto-sans-georgian-georgian-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:"GG Sans";src:url(/geo-genesis-demo/assets/fonts/noto-sans-georgian-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"GG Serif";src:url(/geo-genesis-demo/assets/fonts/noto-serif-georgian-georgian-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"GG Serif";src:url(/geo-genesis-demo/assets/fonts/noto-serif-georgian-georgian-500-normal.woff2) format("woff2");font-weight:500}
+ .pagesflow{font-family:"GG Sans",Arial,sans-serif;counter-reset:sec}
+ .pagesflow .container{max-width:none;width:auto;margin:0;padding-left:22px;padding-right:22px}
+ .pagesflow .gg-route-content{all:unset;display:block}
+ .pagesflow .gg-availability{display:none}
+ .pagesflow .section-heading h2{font:500 28px/1.15 "GG Serif",Georgia,serif;margin:0 0 14px}
+ .pagesflow h3{font:500 19px/1.35 "GG Serif",Georgia,serif}
+ .pagesflow p{line-height:1.65}
+ .pagesflow .tinted{background:none}
+ /* episodes: the film plays full screen and uncovered; at the end of each episode it holds and the cargo documents rise over it */
  body{margin:0;background:#0a1a2f}
  .filmtop{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;background:#dcd8d1;overflow:hidden}
  .filmtop canvas{display:block;width:100%;height:100%}
  .chrome{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;pointer-events:none}
  .chrome .logo{width:118px;height:auto;filter:drop-shadow(0 1px 8px rgba(255,255,255,.6))}
- .chrome .cta{pointer-events:auto;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#0b2f7a;font:600 13px/1 "GG Sans",system-ui,sans-serif;text-decoration:none}
- .pagesflow{position:relative;z-index:2;padding:100lvh 12px 0}
- .pagesflow>section,.pagesflow>footer{position:relative;margin:0 auto 70lvh;max-width:560px;border-radius:22px;
-   background:rgba(250,248,243,.74);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
-   box-shadow:0 18px 50px rgba(8,22,40,.22);overflow:hidden}
- .pagesflow>section::before{content:"";position:absolute;left:22px;right:22px;top:16px;border-top:1px dashed rgba(19,40,63,.25)}
- .pagesflow>section::after{content:"GG-0" counter(sec);position:absolute;right:18px;top:24px;font:700 10px/1 "GG Sans",sans-serif;letter-spacing:.2em;color:#9a6b2f;border:1.5px solid #9a6b2f;border-radius:4px;padding:5px 6px;transform:rotate(-6deg);opacity:.8}
- .pagesflow>section .section{padding-top:30px!important}
- .pagesflow>section>.gg-route-content>.section-heading,.pagesflow>section>.section-heading{padding-top:30px}
- .pagesflow>footer{margin-bottom:0;border-radius:22px 22px 0 0}
- body[data-theme=b] .pagesflow>section,body[data-theme=b] .pagesflow>footer{background:rgba(8,24,44,.66)}
- body[data-theme=c] .pagesflow>section,body[data-theme=c] .pagesflow>footer{background:rgba(255,255,255,.8)}
- body[data-theme] .pagesflow{background:none!important}
- @media (min-width:900px){.pagesflow{padding-left:52%;padding-right:4%}.pagesflow>section,.pagesflow>footer{margin-left:0}}
- /* cargo documents: paper, perforated top edge, document number, barcode, stamp; each one drops onto the film */
- .pagesflow>section,.pagesflow>footer{background:
-   radial-gradient(circle at 50% 0,transparent 5px,rgba(250,247,240,.93) 5.5px) 0 0/16px 12px repeat-x,
-   linear-gradient(rgba(250,247,240,.93),rgba(246,242,233,.93)) 0 12px/100% calc(100% - 12px) no-repeat;
-   border-radius:4px 4px 10px 10px;transform-origin:50% 100%;will-change:transform;transition:none}
- .pagesflow>section::before{top:24px;border-top:1px dashed rgba(19,40,63,.22)}
- .pagesflow>section::after{display:none}
- .docbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 0;font:700 11px/1 "GG Sans",sans-serif;letter-spacing:.18em;color:#9a6b2f}
- .docbar svg{height:22px;width:auto;opacity:.75}
- .docstamp{position:absolute;right:16px;bottom:16px;width:86px;height:86px;border:2px solid rgba(154,107,47,.5);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);opacity:.55;pointer-events:none}
- .docstamp::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(154,107,47,.5);border-radius:50%}
- .docstamp img{width:58px;height:auto;filter:sepia(1) saturate(2) hue-rotate(-12deg) brightness(.85);opacity:.8}
- body[data-theme=b] .pagesflow>section,body[data-theme=b] .pagesflow>footer{background:
-   radial-gradient(circle at 50% 0,transparent 5px,rgba(8,24,44,.72) 5.5px) 0 0/16px 12px repeat-x,
-   linear-gradient(rgba(8,24,44,.72),rgba(8,24,44,.72)) 0 12px/100% calc(100% - 12px) no-repeat}
- body[data-theme=c] .pagesflow>section,body[data-theme=c] .pagesflow>footer{background:
-   radial-gradient(circle at 50% 0,transparent 5px,rgba(255,255,255,.86) 5.5px) 0 0/16px 12px repeat-x,
-   linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)) 0 12px/100% calc(100% - 12px) no-repeat}
- body[data-theme=b] .docbar{color:#6fb0ff} body[data-theme=c] .docbar{color:#1f5fd6}
+ .chrome .cta{pointer-events:auto;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#0b2f7a;font:600 13px/1 "GG Sans",system-ui,sans-serif;text-decoration:none}
+ .pagesflow{position:relative;z-index:2;padding:0 12px;background:none!important}
+ .ep{height:260lvh}
+ .docs{padding:18lvh 0 40lvh}
+ .docs>section{position:relative;margin:0 auto 9lvh;max-width:560px;border-radius:4px 4px 10px 10px;color:#13283f;
+   background:radial-gradient(circle at 50% 0,transparent 5px,#faf7f0 5.5px) 0 0/16px 12px repeat-x,linear-gradient(#faf7f0,#f5f0e6) 0 12px/100% calc(100% - 12px) no-repeat;
+   box-shadow:0 24px 60px rgba(4,12,24,.45);transform-origin:50% 100%;will-change:transform}
+ .docs>section:last-child{margin-bottom:0}
+ .docbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 12px;margin:0 22px;border-bottom:1px dashed rgba(19,40,63,.25)}
+ .docbar .t{display:flex;flex-direction:column;gap:6px}
+ .docbar .code{font:800 18px/1 "GG Sans",sans-serif;letter-spacing:.06em;color:#13283f}
+ .docbar .name{font:600 11.5px/1.3 "GG Sans",sans-serif;letter-spacing:.04em;color:#7b6a52}
+ .docbar .no{font:700 10.5px/1 "GG Sans",sans-serif;letter-spacing:.18em;color:#9a6b2f;margin-top:4px}
+ .docbar svg{height:26px;width:auto;color:#13283f;opacity:.8;flex:none}
+ .docstamp{position:absolute;right:18px;bottom:18px;width:92px;height:92px;border:2.5px solid rgba(154,60,47,.55);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);opacity:.7;pointer-events:none}
+ .docstamp::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(154,60,47,.55);border-radius:50%}
+ .docstamp img{width:60px;height:auto;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-28deg) brightness(.7);opacity:.85}
+ .docs>section .section,.docs>section.section{padding-top:18px!important}
+ footer{position:relative;z-index:2;background:#faf7f0;margin:0 -12px}
+ @media (min-width:900px){.docs>section{margin-left:auto;margin-right:6%}}
 </style>
 </head>
 <body data-theme="a">
-<nav class="themebar" aria-label="დიზაინის ვარიანტები"><a href="?t=a">A</a><a href="?t=b">B</a><a href="?t=c">C</a></nav>
 <div class="filmtop"><canvas></canvas></div>
 <div class="chrome"><img class="logo" src="/geo-genesis-demo/assets/film/logo-clear.png" alt="Geo Genesis"><a class="cta" href="#quote">მიიღე ფასი</a></div>
 <main class="pagesflow">
+<div class="ep" data-k="0" aria-hidden="true"></div>
+<div class="docs" data-code="CMR" data-name="საერთაშორისო სატრანსპორტო ზედნადები">
 <section class="container section about-section" id="about"><div class="gg-route-content"><div class="section-heading"><h2>ჩვენს შესახებ</h2></div><div class="about-copy"><h3>ჩვენ ვაკავშირებთ თქვენს ბიზნესს მსოფლიოსთან ხმელეთით, ზღვით, რკინიგზითა და ცით.</h3><div><p>ჯეო ჯენეზისი თბილისიდან მუშაობს და ადგილობრივ თუ საერთაშორისო გადაზიდვებს ერთ სივრცეში აერთიანებს. თითოეული ტვირთისთვის ვარჩევთ შესაბამის მარშრუტს — სისწრაფის, უსაფრთხოებისა და ფასის გათვალისწინებით.</p><p>ჩვენთვის გადაზიდვა მხოლოდ A წერტილიდან B წერტილამდე ტვირთის მიტანა არ არის. ვაკონტროლებთ პროცესის თითოეულ ეტაპს და გაწვდით ინფორმაციას, რათა თქვენ საკუთარ ბიზნესზე კონცენტრირდეთ.</p></div></div></div></section>
+</div>
+<div class="ep" data-k="1" aria-hidden="true"></div>
+<div class="docs" data-code="B/L" data-name="კონოსამენტი · Bill of Lading">
 <section class="tinted" id="services"><div class="gg-route-content"><div class="container section"><a class="gg-availability" href="/geo-genesis-demo/ka/contact.html" aria-label="მუშაობა და კონსულტაცია 24/7" title="მუშაობა და კონსულტაცია 24/7"><span aria-hidden="true">24/7</span></a><div class="section-heading"><h2>მომსახურება</h2></div><div class="service-cards"><article class="brand-frame"><div class="service-title"><strong>FTL</strong><h3>სრული დატვირთვა</h3></div><p>ტრანსპორტი მთლიანად ეთმობა ერთი კლიენტის ტვირთს. პირდაპირი მარშრუტი და დატვირთვა-გადმოტვირთვის ნაკლები ეტაპი — ხელსაყრელი გადაწყვეტა დიდი მოცულობის ტვირთისთვის.</p></article><article class="brand-frame"><div class="service-title"><strong>LTL</strong><h3>ნაწილობრივი დატვირთვა</h3></div><p>ერთ ავტომობილში რამდენიმე მომხმარებლის ტვირთი გადაიზიდება. იხდით მხოლოდ დაკავებული სივრცისთვის — ეკონომიური არჩევანი მცირე და საშუალო პარტიებისთვის.</p></article></div><div class="specialized"><h3>სპეციალური მომსახურებები</h3><ul><li class="brand-frame">არაგაბარიტული ტვირთი</li><li class="brand-frame">ტანკერი / ცისტერნა</li><li class="brand-frame">სახიფათო ტვირთი (ADR)</li><li class="brand-frame">მალფუჭებადი ტვირთი</li><li class="brand-frame">ტემპერატურის კონტროლი</li></ul><p>მოგვწერეთ ტვირთის სპეციალური მოთხოვნები, რათა შევარჩიოთ შესაბამისი ტრანსპორტი.</p></div></div></div></section>
 <section class="container section" id="cargo-types"><div class="gg-route-content"><div class="section-heading"><h2>ტვირთის სახეები</h2></div><div class="cargo-grid"><article><h3>მანქანა-დანადგარები</h3></article><article><h3>ავტონაწილები</h3></article><article><h3>სამშენებლო მასალები</h3></article><article><h3>ქსოვილი</h3></article><article><h3>ტექნიკა</h3></article><article><h3>სასოფლო-სამეურნეო პროდუქცია</h3></article><article><h3>ხის მასალები</h3></article><article><h3>ლითონის მასალები</h3></article><article><h3>ალკოჰოლური / უალკოჰოლო სასმელები</h3></article><article><h3>საკვები პროდუქტები</h3></article><article><h3>მედიკამენტები</h3></article><article><h3>საკონდიტრო ნაწარმი</h3></article></div><p class="cargo-more">და სხვა კომერციული ტვირთები</p></div></section>
+</div>
+<div class="ep" data-k="2" aria-hidden="true"></div>
+<div class="docs" data-code="СМГС / CIM" data-name="სარკინიგზო ზედნადები">
 <section class="tinted" id="advantages"><div class="gg-route-content"><div class="container section"><div class="section-heading"><h2>უპირატესობები</h2></div><div class="consultation"><h3>ლოგისტიკური კონსულტაცია <span>24/7</span></h3><p>ჯეო ჯენეზისი არა მხოლოდ გადამზიდი კომპანიაა. ჩვენ მზად ვართ 24/7 გაგიწიოთ ნებისმიერი სახის კონსულტაცია ნებისმიერ ლოგისტიკურ საკითხზე.</p></div><div class="benefits-grid"><article><h3>სანდოობა და უსაფრთხოება</h3><p>ტვირთის დაცულობა და გამჭვირვალე პროცესი ყველა ეტაპზე.</p></article><article><h3>მოქნილობა და პერსონალიზაცია</h3><p>გადაწყვეტა თითოეული ტვირთისა და მიზნის მიხედვით.</p></article><article><h3>ეფექტურობა და ვადები</h3><p>ოპტიმალური მარშრუტი და მიწოდების კოორდინაცია.</p></article><article><h3>კონკურენტული ფასები</h3><p>ხელსაყრელი ტარიფები მომსახურების ხარისხზე კომპრომისის გარეშე.</p></article><article><h3>ტექნოლოგიები და კონტროლი</h3><p>ინსტრუმენტები და ინფორმაცია თქვენი ტვირთის გადაადგილების შესახებ.</p></article><article><h3>პერსონალური მხარდაჭერა</h3><p>ერთი საკონტაქტო პირი გადაზიდვის ყველა ეტაპზე.</p></article></div></div></div></section>
 <section class="container section" id="offices"><div class="gg-route-content"><div class="section-heading"><h2>კონტრაქტორი ოფისები</h2></div><div class="office-grid"><article><template data-atlas-photo><img class="office-photo show-whole-photo" src="/geo-genesis-demo/assets/photo-1785608149688-71208d6a586d.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ბაქო, აზერბაიჯანი, Flame Towers and the Caspian Sea" title="Flame Towers and the Caspian Sea — Photo by Zulfugar Karimov on Unsplash" loading="lazy" decoding="async"></template><div><h3>ბაქო</h3><p>აზერბაიჯანი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1658109751022-a460d050478a.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ერევანი, სომხეთი, Cascade Complex" title="Cascade Complex — Photo by Alexander Popovkin on Unsplash" loading="lazy" decoding="async"></template><div><h3>ერევანი</h3><p>სომხეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1772517915406-e28ed8b6387c.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="მოსკოვი, რუსეთი, Red Square and Saint Basil’s Cathedral" title="Red Square and Saint Basil’s Cathedral — Photo by Murat Ts. on Unsplash" loading="lazy" decoding="async"></template><div><h3>მოსკოვი</h3><p>რუსეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1770112080102-4d2952f32481.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="კიევი, უკრაინა, Saint Sophia Cathedral" title="Saint Sophia Cathedral — Photo by Eugenia Pan&#x27;kiv on Unsplash" loading="lazy" decoding="async"></template><div><h3>კიევი</h3><p>უკრაინა</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1765394945627-3a29d0dc5c2c.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="სტამბოლი, თურქეთი, Hagia Sophia" title="Hagia Sophia — Photo by Silviya Nenova on Unsplash" loading="lazy" decoding="async"></template><div><h3>სტამბოლი</h3><p>თურქეთი</p></div></article><article><template data-atlas-photo><img class="office-photo show-whole-photo" src="/geo-genesis-demo/assets/photo-1644010086309-a2f02fcfe27d.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="პეკინი, ჩინეთი, Temple of Heaven" title="Temple of Heaven — Photo by Alexander Schimmeck on Unsplash" loading="lazy" decoding="async"></template><div><h3>პეკინი</h3><p>ჩინეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/photo-1686833828874-ab2a0ab22dfb.jpg" sizes="(max-width: 680px) 50vw, (max-width: 950px) 25vw, 14vw" alt="ალმათი, ყაზახეთი, Ascension Cathedral" title="Ascension Cathedral — Photo by ezz sharaby on Unsplash" loading="lazy" decoding="async"></template><div><h3>ალმათი</h3><p>ყაზახეთი</p></div></article><article><template data-atlas-photo><img class="office-photo" src="/geo-genesis-demo/assets/minsk-red-church.webp" loading="lazy" decoding="async" alt="Minsk Red Church — Church of Saints Simon and Helena"/></template><div><h3>მინსკი</h3><p>ბელარუსი</p></div></article></div></div></section>
+</div>
+<div class="ep" data-k="3" aria-hidden="true"></div>
+<div class="docs" data-code="AWB" data-name="საჰაერო ზედნადები · Air Waybill">
 <section class="tinted" id="quote"><div class="gg-route-content"><div class="container section simple-quote"><div class="section-heading"><h2>მიიღე ფასი</h2><p>მიუთითეთ მარშრუტი და საკონტაქტო ინფორმაცია.</p></div><form id="quote-form" data-preview-form="" method="post"><input type="hidden" name="language" value="ka"><div class="honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-grid"><div class="field"><label for="origin">საიდან *</label><input id="origin" name="origin" type="text" required maxlength="200" placeholder="ქალაქი, ქვეყანა" autocomplete="off"></div><div class="field"><label for="destination">სად *</label><input id="destination" name="destination" type="text" required maxlength="200" placeholder="ქალაქი, ქვეყანა" autocomplete="off"></div><div class="field wide"><label for="temperature">ტემპერატურული რეჟიმი *</label><select id="temperature" name="temperature" required><option value="">აირჩიეთ</option><option value="standard">ურეჟიმო</option><option value="controlled">რეჟიმიანი</option></select></div><div class="field"><label for="name">სახელი *</label><input id="name" name="name" type="text" required maxlength="200" placeholder="" autocomplete="name"></div><div class="field"><label for="phone">ტელეფონის ნომერი *</label><input id="phone" name="phone" type="tel" required minlength="7" maxlength="30" placeholder="+995 ..." autocomplete="tel"></div></div><p class="privacy"><a href="#privacy">მონაცემების გამოყენება</a></p><button class="button" type="submit">მოთხოვნის გაგზავნა</button><div id="form-status" role="status" aria-live="polite"></div><button class="email-fallback" id="email-fallback" type="button">მოთხოვნის გახსნა ელფოსტის აპში</button><p class="privacy fallback-note">გაიხსნება წერილის მონახაზი; გასაგზავნად დააჭირეთ გაგზავნის ღილაკს თქვენს ელფოსტაში.</p></form></div></div></section>
 <section class="container section contact-section" id="contact"><div class="gg-route-content"><div class="section-heading"><h2>დაგვიკავშირდით</h2></div><dl class="contact-list"><div><dt>ტელეფონი</dt><dd><a href="tel:+995599883340">+995 599 88 33 40</a></dd></div><div><dt>ელფოსტა</dt><dd><a href="mailto:info@geogenesis.ge">info@geogenesis.ge</a></dd></div><div><dt>მდებარეობა</dt><dd>თბილისი, საქართველო</dd></div></dl></div></section>
 <section class="container privacy-section" id="privacy"><details><summary>მონაცემების გამოყენება</summary><p>GeoGenesis იყენებს თქვენ მიერ მითითებულ სახელს, საკონტაქტო ინფორმაციასა და ტვირთის დეტალებს მოთხოვნაზე საპასუხოდ და შეთავაზების მოსამზადებლად. ინფორმაცია იგზავნება info@geogenesis.ge-ზე, კონფიგურირებული ელფოსტის სერვისით. საიტი არ იყენებს ანალიტიკურ ან სარეკლამო ქუქი-ფაილებს. მონაცემების შესახებ კითხვით ან წაშლის მოთხოვნით მოგვწერეთ info@geogenesis.ge-ზე.</p></details></section>
+</div>
 <footer><div class="container footer-inner"><span>© <span class="year">2026</span> GeoGenesis. ყველა უფლება დაცულია.</span><a href="#home">↑ მთავარი</a></div><nav class="footer-resource-links" aria-label="Company information"><a href="/geo-genesis-demo/ka/about.html">ჩვენ შესახებ</a> · <a href="/geo-genesis-demo/ka/contact.html">კონტაქტი</a> · <a href="/geo-genesis-demo/ka/privacy.html">კონფიდენციალურობა</a> · <a href="/geo-genesis-demo/ka/terms.html">პირობები</a></nav></footer>
 </main>
-<script>
-(() => {
- const t = (new URLSearchParams(location.search).get('t') || 'a').toLowerCase();
- if ('abc'.includes(t)) document.body.dataset.theme = t;
- document.querySelectorAll('.themebar a').forEach(a => { if (a.getAttribute('href') === '?t=' + document.body.dataset.theme) a.setAttribute('aria-current', 'true'); });
- // One continuous film: four pre-rendered scenes played by scroll, joined by cloud wipes, ending in white.
- const ROOT = '/geo-genesis-demo/assets/film/';
- const SCENES = [
-  {name: 'truck', frames: 96, fill: '#dcd8d1'},
-  {name: 'ship', frames: 96, fill: '#0a3a78'},
-  {name: 'train', frames: 96, fill: '#dcd8d1'},
-  {name: 'plane', frames: 96, fill: '#6f93c0'}
- ];
- const WIPE = 0.13;           // half width of a cloud wipe, in scene units
- const END = 0.2;             // last part of the film fades into white
- const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
- const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
- const pad = n => String(n).padStart(3, '0');
- SCENES.forEach(s => { s.img = new Array(s.frames); });
- const load = (s, i) => { if (s.img[i]) return s.img[i]; const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}${s.name}-p/${pad(i + 1)}.webp`; im.onload = queue; return s.img[i] = im; };
- // load the first scene first, then the rest in story order
- let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
- const pump = () => { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); }; pump();
-
- // the film follows the whole page continuously: top = first frame, bottom = the aircraft climbing into white
- const progress = () => { const end = Math.max(1, document.documentElement.scrollHeight - innerHeight); return Math.max(0, Math.min(1, scrollY / end)) * SCENES.length; };
- const ready = im => im && im.complete && im.naturalWidth;
- const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
- // cloud puffs: fixed layout so the wipe looks the same scrolling down and up
- const puffs = Array.from({length: 16}, (_, k) => ({x: ((k * 37) % 100) / 100, y: ((k * 61) % 100) / 100, s: 0.9 + ((k * 13) % 7) / 6, r: (k * 0.7) % 6.28}));
-
- function draw() {
-  const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  const p = progress(), n = SCENES.length;
-
-  const k = Math.min(n - 1, Math.floor(p)), s = SCENES[k], im = frameOf(s, p - k);
-  ctx.fillStyle = s.fill; ctx.fillRect(0, 0, w, h);
-  if (ready(im)) {
-   const wide = w / h > 1.6;
-   const sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
-   ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
-  }
-  // cloud cover: peaks exactly at each scene boundary and at the end of the film
-  let c = 0, dir = 1;
-  for (let b = 1; b < n; b++) { const d = (p - b) / WIPE; if (Math.abs(d) < 1) { c = Math.max(c, Math.cos(d * Math.PI / 2) ** 2); dir = Math.sign(d) || 1; } }
-  const e = Math.max(0, (p - (n - END)) / END); c = Math.max(c, e);
-  if (c > 0.001 && ready(cloud)) {
-   const size = Math.max(w, h) * 0.75;
-   ctx.save();
-   for (const q of puffs) {
-    const grow = 0.6 + c * 1.1, sz = size * q.s * grow;
-    const x = (q.x * 1.4 - 0.2) * w + (dir * (1 - c) * 0.25 * w), y = (q.y * 1.4 - 0.2) * h;
-    ctx.globalAlpha = Math.min(1, c * 1.3);
-    ctx.translate(x, y); ctx.rotate(q.r); ctx.drawImage(cloud, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(1, 0, 0, 1, 0, 0);
-   }
-   ctx.restore();
-   ctx.globalAlpha = Math.max(0, (c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
-  }
- }
-
- // dress each page as a cargo document and let it settle onto the film as it scrolls in
- const bars = n => { let x = 0, out = ''; for (let k = 0; k < 34; k++) { const w = 1 + ((n * 7 + k * 13) % 3); if ((n + k * 5) % 4) out += `<rect x="${x}" y="0" width="${w}" height="22"/>`; x += w + 1.5; } return `<svg viewBox="0 0 ${x} 22" fill="currentColor" aria-hidden="true">${out}</svg>`; };
- document.querySelectorAll('.pagesflow > section').forEach((sec, i) => {
-  const bar = document.createElement('div'); bar.className = 'docbar'; bar.innerHTML = `<span>GG-${String(i + 1).padStart(2, '0')}</span>${bars(i + 1)}`; sec.prepend(bar);
-  const st = document.createElement('div'); st.className = 'docstamp'; st.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sec.append(st);
- });
- const docs = [...document.querySelectorAll('.pagesflow > section, .pagesflow > footer')];
- const settle = () => { const vh = innerHeight; docs.forEach((d, i) => { const r = d.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.55)));
-   const e = 1 - (1 - t) ** 3, side = i % 2 ? 1 : -1; d.style.transform = `translate3d(${side * (1 - e) * 26}px, ${(1 - e) * 60}px, 0) rotate(${side * (1 - e) * 5}deg)`; d.style.opacity = String(0.35 + 0.65 * e); }); };
- addEventListener('scroll', settle, {passive: true}); addEventListener('resize', settle); settle();
- let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
- addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
-})();
-</script>
+<script src="/geo-genesis-demo/assets/film-episodes.js?v=1"></script>
 </body>
 </html>

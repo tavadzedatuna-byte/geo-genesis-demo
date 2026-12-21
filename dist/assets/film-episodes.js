@@ -1,0 +1,79 @@
+// Episode film: each scene plays full screen while its spacer scrolls past, then holds on its last frame,
+// darkened, while that episode's cargo documents scroll over it. A cloud wipe opens the next episode.
+(() => {
+  const ROOT = '/geo-genesis-demo/assets/film/';
+  const SCENES = [
+    {name: 'truck', frames: 96}, {name: 'ship', frames: 96},
+    {name: 'train', frames: 96}, {name: 'plane', frames: 96}
+  ];
+  const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
+  const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
+  const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
+  const pad = n => String(n).padStart(3, '0');
+  const ready = im => im && im.complete && im.naturalWidth;
+  SCENES.forEach(s => { s.img = new Array(s.frames); });
+  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp`, onload: queue}));
+  let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
+  (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
+  const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
+  const puffs = Array.from({length: 16}, (_, k) => ({x: ((k * 37) % 100) / 100, y: ((k * 61) % 100) / 100, s: 0.9 + ((k * 13) % 7) / 6, r: (k * 0.7) % 6.28}));
+  const ease = t => t * t * (3 - 2 * t);
+
+  // where are we? returns the scene, its local time, the cloud cover and how dark the film should be
+  function state() {
+    const vh = innerHeight;
+    let k = 0, t = 0;
+    for (let i = 0; i < eps.length; i++) {
+      const r = eps[i].getBoundingClientRect();
+      if (r.top < vh) { k = i; t = Math.max(0, Math.min(1, (vh - r.top) / r.height)); }
+    }
+    // cloud wipe at the start of every episode after the first, and the last climb into white
+    let c = 0;
+    if (k > 0 && t < 0.16) c = Math.cos((t / 0.16) * Math.PI / 2) ** 2;
+    const film = k > 0 && t < 0.08 ? {k: k - 1, t: 1} : {k, t};
+    // documents: the film darkens while a document set covers it
+    let dim = 0;
+    docs.forEach(d => { const r = d.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) dim = Math.max(dim, Math.min(1, (vh - r.top) / (vh * 0.5), r.bottom / (vh * 0.5))); });
+    if (k === eps.length - 1 && t >= 1) c = Math.max(c, dim * 0.9);
+    return {...film, c, dim};
+  }
+
+  function draw() {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const st = state(), s = SCENES[st.k], im = frameOf(s, st.t);
+    if (ready(im)) {
+      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    if (st.dim > 0) { ctx.fillStyle = `rgba(6,14,26,${0.62 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
+    if (st.c > 0.001 && ready(cloud)) {
+      const size = Math.max(w, h) * 0.75;
+      for (const q of puffs) {
+        const sz = size * q.s * (0.6 + st.c * 1.1);
+        ctx.globalAlpha = Math.min(1, st.c * 1.3);
+        ctx.translate((q.x * 1.4 - 0.2) * w, (q.y * 1.4 - 0.2) * h); ctx.rotate(q.r); ctx.drawImage(cloud, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
+      ctx.globalAlpha = Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+    }
+  }
+
+  // dress each document: name of the real transport document for its episode, number, barcode, company stamp
+  const bars = n => { let x = 0, out = ''; for (let k = 0; k < 34; k++) { const bw = 1 + ((n * 7 + k * 13) % 3); if ((n + k * 5) % 4) out += `<rect x="${x}" y="0" width="${bw}" height="26"/>`; x += bw + 1.5; } return `<svg viewBox="0 0 ${x} 26" fill="currentColor" aria-hidden="true">${out}</svg>`; };
+  let no = 0;
+  docs.forEach(d => d.querySelectorAll(':scope > section').forEach(sec => {
+    no++;
+    const bar = document.createElement('div'); bar.className = 'docbar';
+    bar.innerHTML = `<div class="t"><span class="code">${d.dataset.code}</span><span class="name">${d.dataset.name}</span><span class="no">GG-${String(no).padStart(4, '0')}</span></div>${bars(no)}`;
+    sec.prepend(bar);
+    const stamp = document.createElement('div'); stamp.className = 'docstamp'; stamp.innerHTML = '<img src="/geo-genesis-demo/assets/film/logo-clear.png" alt="">'; sec.append(stamp);
+  }));
+  const sheets = [...document.querySelectorAll('.docs > section')];
+  function settle() {
+    const vh = innerHeight;
+    sheets.forEach((d, i) => { const r = d.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.5)));
+      const e = 1 - (1 - t) ** 3, side = i % 2 ? 1 : -1; d.style.transform = `translate3d(${side * (1 - e) * 24}px, ${(1 - e) * 70}px, 0) rotate(${side * (1 - e) * 5}deg)`; });
+  }
+  let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); }); }
+  addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
+})();
