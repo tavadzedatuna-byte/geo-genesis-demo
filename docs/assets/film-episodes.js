@@ -64,7 +64,9 @@
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const st = state(), s = SCENES[st.k], im = frameOf(s, st.t);
+    // vehicles never drive backwards: scrolling up holds the furthest point already reached in each episode
+    const st = state(), s = SCENES[st.k]; s.seen = Math.max(s.seen || 0, st.t);
+    const im = frameOf(s, s.seen);
     if (ready(im)) {
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
