@@ -61,12 +61,16 @@
     io.observe(box);
   }
   function drawMap() {}
+  let curK = null;
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    // vehicles never drive backwards: scrolling up holds the furthest point already reached in each episode
-    const st = state(), s = SCENES[st.k]; s.seen = Math.max(s.seen || 0, st.t);
-    const im = frameOf(s, s.seen);
+    // vehicles never drive backwards: every bit of scroll, down or up, moves the film forward.
+    // Entering an episode from below (scrolling up) starts it from its first frame.
+    const st = state(), s = SCENES[st.k];
+    if (st.k !== curK) { s.p = (curK !== null && st.k < curK) ? 0 : st.t; s.last = st.t; curK = st.k; }
+    s.p = Math.min(1, s.p + Math.abs(st.t - s.last)); s.last = st.t;
+    const im = frameOf(s, s.p);
     if (ready(im)) {
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
