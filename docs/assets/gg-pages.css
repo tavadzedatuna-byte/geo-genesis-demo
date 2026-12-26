@@ -1,0 +1,88 @@
+/* Geo Genesis document pages: one calm, premium system for About, Contact, Privacy and Terms.
+   Navy carries trust and stability; warm white paper keeps reading easy; a single clear blue marks
+   everything you can tap. One focal point per screen, generous space, short lines (about 60 characters). */
+@font-face{font-family:"GG Sans";src:url(fonts/noto-sans-georgian-georgian-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:"GG Sans";src:url(fonts/noto-sans-georgian-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"GG Stencil";src:url(fonts/allerta-stencil-latin-400-normal.woff2) format("woff2");font-weight:400}
+
+:root{
+  --navy:#0c1f38; --navy-2:#13294a; --ink:#13283f; --ink-soft:#43546a; --muted:#6b7a8c;
+  --paper:#f7f6f2; --paper-2:#ecebe6; --line:rgba(19,40,63,.14); --accent:#1f5fa8; --accent-soft:#dbe8f8;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.75 "GG Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid #8fc0ff;outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:8px 12px}
+
+/* top bar: same quiet chrome as the film page */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px clamp(16px,4vw,40px);background:linear-gradient(180deg,rgba(6,14,28,.72),rgba(6,14,28,0));transition:background .4s var(--ease)}
+.bar.solid{background:rgba(9,22,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .logo{height:30px;width:auto;display:block;filter:brightness(0) invert(1)}
+.bar .right{display:flex;align-items:center;gap:12px}
+.langs{display:flex;gap:2px}
+.langs a{font:600 12px/1 "GG Sans",sans-serif;letter-spacing:.08em;color:rgba(230,238,250,.72);text-decoration:none;padding:8px 7px;border-radius:3px}
+.langs a[aria-current="true"]{color:#fff;box-shadow:inset 0 -1.5px 0 #fff}
+.cta{font:600 14px/1 "GG Sans",sans-serif;color:var(--navy);background:#f3f6fb;text-decoration:none;padding:11px 16px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+
+/* hero: a still from the film, breathing very slowly */
+.hero{position:relative;height:min(68vh,640px);min-height:420px;overflow:hidden;background:#0b1a30}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:breathe 22s var(--ease) infinite alternate}
+@keyframes breathe{to{transform:scale(1.12) translate3d(0,-1.5%,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,34,.35) 0%,rgba(8,18,34,.05) 35%,rgba(8,18,34,.55) 72%,var(--navy) 100%)}
+.hero .title{position:absolute;left:0;right:0;bottom:clamp(86px,14vh,130px);z-index:2;padding:0 clamp(20px,6vw,64px);max-width:980px;margin:0 auto}
+.kicker{font:400 12px/1 "GG Stencil",sans-serif;letter-spacing:.32em;color:rgba(214,228,246,.86);margin:0 0 14px}
+.hero h1{margin:0;color:#fff;font-weight:600;font-size:clamp(30px,6.4vw,52px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance;
+  text-shadow:0 2px 24px rgba(0,0,0,.35)}
+
+/* the document: one sheet of brand paper, clipped on, overlapping the film */
+.sheetwrap{position:relative;z-index:3;margin:-64px auto 0;padding:0 clamp(12px,4vw,32px) 80px;max-width:860px}
+.sheet{position:relative;isolation:isolate;padding-bottom:150px!important;background:linear-gradient(175deg,var(--paper),var(--paper-2) 80%);border-radius:3px;
+  padding:clamp(26px,5vw,56px) clamp(22px,6vw,64px) clamp(40px,6vw,64px);
+  box-shadow:0 40px 80px rgba(2,8,18,.5),0 10px 22px rgba(2,8,18,.3);
+  opacity:0;transform:translate3d(0,26px,0);animation:settle .9s .15s var(--ease) forwards}
+@keyframes settle{to{opacity:1;transform:none}}
+.sheet::before{content:"";position:absolute;left:50%;top:-16px;width:74px;height:30px;transform:translateX(-50%);z-index:3;border-radius:4px 4px 3px 3px;
+  background:linear-gradient(180deg,#3a3d44,#15171b 55%,#0c0d10);box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.sheet::after{content:"";position:absolute;left:50%;top:-30px;width:46px;height:22px;transform:translateX(-50%);z-index:2;border:3px solid #70747d;border-bottom:0;border-radius:14px 14px 0 0}
+.crease{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;mix-blend-mode:multiply;opacity:.3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") center/600px}
+.docbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:clamp(22px,4vw,34px);border-bottom:1px solid var(--line)}
+.docbar .code{font:400 14px/1 "GG Stencil",sans-serif;letter-spacing:.24em;color:var(--ink);opacity:.72}
+.docbar .no{font:400 12px/1 "GG Stencil",sans-serif;letter-spacing:.14em;color:#5b6b80;margin-left:auto}
+.docbar svg{height:18px;width:auto;color:var(--ink);opacity:.5}
+.lead{font-size:clamp(18px,2.2vw,20px);line-height:1.8;color:var(--ink);max-width:62ch;margin:0}
+.lead a{font-weight:600;white-space:nowrap}
+
+/* contact: the three ways to reach us as large, calm tap targets */
+.reach{display:grid;gap:12px;margin:30px 0 0;padding:0;list-style:none}
+@media(min-width:640px){.reach{grid-template-columns:repeat(3,1fr)}}
+.reach a,.reach span{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.55);
+  text-decoration:none;color:var(--ink);transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.reach a:hover{background:#fff;border-color:rgba(31,95,168,.35);transform:translateY(-2px)}
+.reach small{font:500 12px/1.2 "GG Sans",sans-serif;letter-spacing:.04em;color:var(--muted)}
+.reach b{font-weight:600;font-size:16px;color:var(--accent);word-break:break-word}
+.reach span b{color:var(--ink)}
+.badge247{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+  font:600 13px/1 "GG Sans",sans-serif;letter-spacing:.04em}
+.badge247::before{content:"";width:8px;height:8px;border-radius:50%;background:#2e9b5f;box-shadow:0 0 0 4px rgba(46,155,95,.18)}
+
+.stamp{position:absolute;right:clamp(14px,4vw,40px);bottom:clamp(14px,3vw,30px);width:clamp(96px,16vw,124px);color:#1f3f96;opacity:.68;transform:rotate(-14deg);pointer-events:none}
+
+/* the other documents, as quiet paper tabs */
+.others{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px 0 0;padding:0}
+.others a{font:500 14px/1 "GG Sans",sans-serif;color:rgba(226,235,248,.82);text-decoration:none;padding:11px 15px;border-radius:999px;border:1px solid rgba(226,235,248,.22)}
+.others a:hover{color:#fff;border-color:rgba(226,235,248,.5)}
+.others a[aria-current="page"]{color:var(--navy);background:#f3f6fb;border-color:#f3f6fb}
+
+/* footer: clean navy, high contrast, nothing to decode */
+.foot{color:#c9d6e8;padding:34px clamp(20px,6vw,64px) 44px;max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14px}
+.foot a{color:#fff;text-decoration:none}
+.foot .home{font-weight:600}
+@media(prefers-reduced-motion:reduce){.hero img,.sheet{animation:none;opacity:1;transform:none}}

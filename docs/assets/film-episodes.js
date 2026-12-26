@@ -34,7 +34,7 @@
     // documents: the film darkens while a document set covers it
     let dim = 0;
     docs.forEach(d => { const r = d.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) dim = Math.max(dim, Math.min(1, (vh - r.top) / (vh * 0.5), r.bottom / (vh * 0.5))); });
-    if (k === eps.length - 1 && t >= 1) c = Math.max(c, dim * 0.9);
+    if (k === eps.length - 1 && t >= 1) { c = Math.max(c, dim * 0.9); const ld = docs[docs.length - 1].getBoundingClientRect(); if (ld.bottom < vh * 0.6) { c = 1; dim = 0; } }   // after the last document the sky stays white for the closing frame
     return {...film, c, dim};
   }
 
