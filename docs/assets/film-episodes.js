@@ -10,12 +10,23 @@
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
   const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
   const pad = n => String(n).padStart(3, '0');
-  const ready = im => im && im.complete && im.naturalWidth;
+  const ready = im => im && (im.close ? im.width : (im.complete && im.naturalWidth));
+  const W_ = im => im.naturalWidth || im.width, H_ = im => im.naturalHeight || im.height;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
   const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
-  const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
+  // a small window of frames around the playhead is kept fully decoded (ImageBitmap): the phone never has to
+  // re-decode a frame mid-scroll, which is what made scrolling back up stutter
+  const bm = new Map(), pend = new Set(), hasBM = typeof createImageBitmap === 'function';
+  const want = (s, i) => { if (!hasBM || i < 0 || i >= s.frames) return; const key = s.name + ':' + i; if (bm.has(key) || pend.has(key)) return; const im = load(s, i); if (!ready(im)) return; pend.add(key); createImageBitmap(im).then(b => { pend.delete(key); bm.set(key, {b, s, i}); }).catch(() => pend.delete(key)); };
+  const trim = (s, c) => { if (bm.size <= 70) return; [...bm.entries()].map(([k, v]) => [k, v, v.s !== s ? 1e9 : (v.i < c ? (c - v.i) * 3 : v.i - c)]).sort((a, b) => b[2] - a[2]).slice(0, bm.size - 60).forEach(([k, v]) => { v.b.close(); bm.delete(k); }); };
+  const frameOf = (s, t) => {
+    let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i);
+    for (let j = i - 4; j <= i + 36; j++) want(s, j); for (let j = 0; j < 8; j++) want(s, j); trim(s, i);
+    for (let j = i; j >= 0; j--) { const e = bm.get(s.name + ':' + j); if (e) return e.b; if (ready(s.img[j])) return s.img[j]; }
+    return s.img[0];
+  };
   const puffs = Array.from({length: 16}, (_, k) => ({x: ((k * 37) % 100) / 100, y: ((k * 61) % 100) / 100, s: 0.9 + ((k * 13) % 7) / 6, r: (k * 0.7) % 6.28}));
   const ease = t => t * t * (3 - 2 * t);
 
@@ -61,7 +72,7 @@
     io.observe(box);
   }
   function drawMap() {}
-  let curK = null;
+  let curK = null, fade = null;
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -74,15 +85,26 @@
     const d = st.t - s.last;
     if (d) {
       const dir = d > 0 ? 1 : -1;
-      if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.p; }
+      if (dir !== s.dir) {
+        s.dir = dir; s.at = s.last; s.ap = s.p;
+        // turning back near the end: the episode starts again from its first frame (a soft dissolve, no frozen frame)
+        if (s.p > 0.6 && (dir > 0 ? 1 - s.at : s.at) > 0.05) { fade = {im: load(s, Math.round(s.p * (s.frames - 1))), t0: performance.now()}; s.p = 0; s.ap = 0; }
+      }
       const span = dir > 0 ? 1 - s.at : s.at, prog = span > 1e-4 ? Math.abs(st.t - s.at) / span : 1;
       s.p = Math.max(s.p, Math.min(1, s.ap + (1 - s.ap) * prog));
     }
     s.last = st.t;
     const im = frameOf(s, s.p);
     if (ready(im)) {
-      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    if (fade) {
+      const a = 1 - (performance.now() - fade.t0) / 450;
+      if (a > 0 && ready(fade.im)) {
+        const fi = fade.im, fsc = ((w / h > 1.6) ? Math.min : Math.max)(w / W_(fi), h / H_(fi)), fw = W_(fi) * fsc, fh = H_(fi) * fsc;
+        ctx.globalAlpha = ease(a); ctx.drawImage(fi, (w - fw) / 2, (h - fh) / 2, fw, fh); ctx.globalAlpha = 1; queue();
+      } else fade = null;
     }
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {
