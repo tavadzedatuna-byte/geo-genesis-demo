@@ -82,7 +82,7 @@
     const st = state(), s = SCENES[st.k], now = performance.now();
     if (st.k !== curK) {
       const fromBelow = curK !== null && st.k < curK;
-      s.tp = fromBelow ? 1 : st.t; s.p = s.tp; s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0;
+      s.tp = fromBelow ? 1 : (curK === null ? 0 : st.t); s.p = s.tp;   // the page opens on the first frame s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0;
       s.rate = s.rate || 1; s.pull = s.pull || 0; s.pu0 = s.pull; s.r0 = s.tp; curK = st.k;
     }
     const d = st.t - s.last, COAST = 0.06;                          // how far up the film still rolls before resting
@@ -110,7 +110,7 @@
     if (Math.abs(s.tp - s.p) > 2e-4 || Math.abs((s.pull || 0) - s.pv) > 2e-3) queue();
     const im = frameOf(s, s.p);
     if (ready(im)) {
-      const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.2 - 0.2 * pl;       // close in when playing, wide when pulled back
+      const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.06 - 0.06 * pl;       // close in when playing, wide when pulled back
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
       const oy = (dh - h) / 2 * (0.25 * pl);                       // and rises a little as it pulls away
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2 + oy, dw, dh);
