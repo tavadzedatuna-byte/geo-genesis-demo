@@ -72,39 +72,40 @@
     io.observe(box);
   }
   function drawMap() {}
-  let curK = null, fade = null;
+  let curK = null;
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    // vehicles never drive backwards: every bit of scroll, down or up, moves the film forward.
-    // Entering an episode from below (scrolling up) starts it from its first frame.
+    // scrolling down plays the film: the vehicles move on and the camera comes closer.
+    // Scrolling up never plays it backwards and never restarts it: the vehicles hold where they are
+    // and the camera slowly pulls back from them; scrolling down again brings it back in and the film goes on.
     const st = state(), s = SCENES[st.k];
-    if (st.k !== curK) { s.p = (curK !== null && st.k < curK) ? 0 : st.t; s.last = st.t; s.at = st.t; s.ap = s.p; s.dir = 0; curK = st.k; }
-    // the film always plays forward, and the scroll still left in this direction is spread over the frames still left,
-    // so scrolling up never stalls on a frozen last frame halfway through the spacer
+    if (st.k !== curK) {
+      const fromBelow = curK !== null && st.k < curK;
+      s.p = fromBelow ? Math.max(s.p || 0, 1) : st.t; s.last = st.t; s.at = st.t; s.ap = s.p; s.dir = 0;
+      s.pull = s.pull || 0; s.pu0 = s.pull; curK = st.k;
+    }
     const d = st.t - s.last;
     if (d) {
       const dir = d > 0 ? 1 : -1;
-      if (dir !== s.dir) {
-        s.dir = dir; s.at = s.last; s.ap = s.p;
-        // turning back near the end: the episode starts again from its first frame (a soft dissolve, no frozen frame)
-        if (s.p > 0.6 && (dir > 0 ? 1 - s.at : s.at) > 0.05) { fade = {im: load(s, Math.round(s.p * (s.frames - 1))), t0: performance.now()}; s.p = 0; s.ap = 0; }
+      if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.p; s.pu0 = s.pull || 0; }
+      if (dir > 0) {
+        // the scroll left below is spread over the frames still to play, so the film never stalls
+        const span = 1 - s.at, prog = span > 1e-4 ? (st.t - s.at) / span : 1;
+        s.p = Math.max(s.p, Math.min(1, s.ap + (1 - s.ap) * prog));
+        s.pull = Math.max(0, s.pu0 - (st.t - s.at) * 5);          // camera returns over the first part of the way down
+      } else {
+        const span = s.at, prog = span > 1e-4 ? (s.at - st.t) / span : 1;
+        s.pull = Math.min(1, s.pu0 + (1 - s.pu0) * prog);          // camera pulls back over the whole way up
       }
-      const span = dir > 0 ? 1 - s.at : s.at, prog = span > 1e-4 ? Math.abs(st.t - s.at) / span : 1;
-      s.p = Math.max(s.p, Math.min(1, s.ap + (1 - s.ap) * prog));
     }
     s.last = st.t;
     const im = frameOf(s, s.p);
     if (ready(im)) {
-      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
-      ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    }
-    if (fade) {
-      const a = 1 - (performance.now() - fade.t0) / 450;
-      if (a > 0 && ready(fade.im)) {
-        const fi = fade.im, fsc = ((w / h > 1.6) ? Math.min : Math.max)(w / W_(fi), h / H_(fi)), fw = W_(fi) * fsc, fh = H_(fi) * fsc;
-        ctx.globalAlpha = ease(a); ctx.drawImage(fi, (w - fw) / 2, (h - fh) / 2, fw, fh); ctx.globalAlpha = 1; queue();
-      } else fade = null;
+      const pl = ease(s.pull || 0), zoom = 1.2 - 0.2 * pl;       // close in when playing, wide when pulled back
+      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
+      const oy = (dh - h) / 2 * (0.25 * pl);                       // and rises a little as it pulls away
+      ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2 + oy, dw, dh);
     }
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {
