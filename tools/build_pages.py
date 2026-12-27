@@ -65,11 +65,11 @@ for lang, t in L.items():
         html = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1f38">
 <link rel="icon" href="{B}/assets/geo-genesis-icon.png" type="image/png"><link rel="preload" as="image" href="{B}/assets/pages/{p}.webp">
-<link rel="stylesheet" href="{B}/assets/gg-pages.css?v=1"></head>
+<link rel="stylesheet" href="{B}/assets/gg-pages.css?v=2"></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="bar" id="bar"><a href="{home}" aria-label="Geo Genesis"><img class="logo" src="{B}/assets/film/logo-clear.png" alt="Geo Genesis"></a>
 <div class="right"><nav class="langs" aria-label="Language">{langs}</nav><a class="cta" href="{home}#quote">{t["cta"]}</a></div></header>
-<div class="hero"><img src="{B}/assets/pages/{p}.webp" alt="" decoding="async"><div class="title"><h1>{nb(h1)}</h1></div></div>
+<div class="hero hero-{p}"><picture><source media="(min-width: 700px)" srcset="{B}/assets/pages/{p}-wide.webp"><img src="{B}/assets/pages/{p}.webp" alt="" decoding="async"></picture><div class="title"><h1>{nb(h1)}</h1></div></div>
 <main class="sheetwrap" id="main"><article class="sheet"><i class="crease" aria-hidden="true"></i>
 <div class="docbar"><span class="code">{code}</span><span class="no">{no}</span>{bars(11 + i)}</div>
 {badge}<p class="lead">{nb(para)}</p>{extra}{STAMP}</article>
