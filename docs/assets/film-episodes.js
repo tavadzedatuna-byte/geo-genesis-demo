@@ -12,7 +12,7 @@
   const pad = n => String(n).padStart(3, '0');
   const ready = im => im && im.complete && im.naturalWidth;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
-  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp?v=${s.v || 1}`, onload: queue}));
+  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
   const frameOf = (s, t) => { let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i); while (i > 0 && !ready(s.img[i])) i--; return s.img[i]; };
@@ -68,8 +68,17 @@
     // vehicles never drive backwards: every bit of scroll, down or up, moves the film forward.
     // Entering an episode from below (scrolling up) starts it from its first frame.
     const st = state(), s = SCENES[st.k];
-    if (st.k !== curK) { s.p = (curK !== null && st.k < curK) ? 0 : st.t; s.last = st.t; curK = st.k; }
-    s.p = Math.min(1, s.p + Math.abs(st.t - s.last)); s.last = st.t;
+    if (st.k !== curK) { s.p = (curK !== null && st.k < curK) ? 0 : st.t; s.last = st.t; s.at = st.t; s.ap = s.p; s.dir = 0; curK = st.k; }
+    // the film always plays forward, and the scroll still left in this direction is spread over the frames still left,
+    // so scrolling up never stalls on a frozen last frame halfway through the spacer
+    const d = st.t - s.last;
+    if (d) {
+      const dir = d > 0 ? 1 : -1;
+      if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.p; }
+      const span = dir > 0 ? 1 - s.at : s.at, prog = span > 1e-4 ? Math.abs(st.t - s.at) / span : 1;
+      s.p = Math.max(s.p, Math.min(1, s.ap + (1 - s.ap) * prog));
+    }
+    s.last = st.t;
     const im = frameOf(s, s.p);
     if (ready(im)) {
       const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
