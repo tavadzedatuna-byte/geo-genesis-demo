@@ -17,6 +17,10 @@
   const ori = s => (s.l && innerWidth / innerHeight > 1.15) ? 'l' : 'p';
   const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${ori(s)}/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
   SCENES.forEach(s => { s.o = ori(s); });
+  // camera-back frames (scroll-up): a short set per episode, loaded with the film
+  const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-r${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`}));
+  const retreatOf = (s, t) => loadR(s, Math.round(Math.max(0, Math.min(1, t)) * ((s.r || 1) - 1)));
+  setTimeout(() => SCENES.forEach(s => { for (let i = 0; i < (s.r || 0); i++) loadR(s, i); }), 1500);
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
   // a small window of frames around the playhead is kept fully decoded (ImageBitmap): the phone never has to
@@ -79,58 +83,61 @@
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    // scrolling down plays the film: the vehicles move on and the camera comes closer.
-    // Scrolling up never plays it backwards or restarts it: the vehicles roll on but slow down gently until they
-    // come to rest, so the stop is never felt, while the camera slowly pulls back; scrolling down again picks up speed.
+    // scrolling down plays the film: the vehicles move on with the camera.
+    // Scrolling up never plays the vehicles backwards: they slow down gently and come to rest, then the picture
+    // dissolves into a second set of frames (s.r) in which everything stays where the story left it and only the
+    // camera travels back along its own path. Scrolling down again dissolves back and the film plays on.
     const st = state(), s = SCENES[st.k], now = performance.now();
+    const R = s.r || 0;
     if (st.k !== curK) {
       const fromBelow = curK !== null && st.k < curK;
-      s.tp = fromBelow ? 1 : (curK === null ? 0 : st.t); s.p = s.tp;   // the page opens on the first frame s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0;
-      s.rate = s.rate || 1; s.pull = s.pull || 0; s.pu0 = s.pull; s.r0 = s.tp; curK = st.k;
+      s.tp = fromBelow ? 1 : (curK === null ? 0 : st.t); s.p = s.tp;   // the page opens on the first frame
+      s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0; s.rate = s.rate || 1; s.r0 = s.tp;
+      s.mode = (fromBelow && R) ? 'r' : 'f'; s.rv = st.t; curK = st.k;     // coming up from below: the story has already happened
     }
-    const d = st.t - s.last, COAST = 0.06;                          // how far up the film still rolls before resting
+    const d = st.t - s.last, COAST = 0.05;                          // how far up the vehicles still roll before resting
     if (d) {
       const dir = d > 0 ? 1 : -1;
-      if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.tp; s.pu0 = s.pull || 0; s.r0 = s.tp; }
+      if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.tp; s.r0 = s.tp; }
       if (dir > 0) {
+        if (s.mode === 'r') {                                       // back into the film where the camera now is
+          fade = {im: retreatOf(s, s.rv), t0: now, w: 650}; s.mode = 'f';
+          s.tp = s.p = Math.max(0, Math.min(1, st.t)); s.at = st.t; s.ap = s.tp;
+        }
         // the scroll left below is spread over the frames still to play, so the film never stalls
         const span = Math.max(1e-4, 1 - s.at), prog = (st.t - s.at) / span;
         s.rate = (1 - s.ap) / span;
         s.tp = Math.max(s.tp, Math.min(1, s.ap + (1 - s.ap) * prog));
-        s.pull = Math.max(0, s.pu0 - (st.t - s.at) * 5);            // camera returns over the first part of the way down
-      } else {
+      } else if (s.mode === 'f') {
         const u = s.at - st.t;
         s.tp = Math.max(s.tp, Math.min(1, s.r0 + s.rate * COAST * (1 - Math.exp(-u / COAST))));   // speed fades away smoothly
-        // once at rest, a long way up would leave one frozen picture: instead the story steps back to where this
-        // part of the page belongs, through a slow dissolve, never by driving backwards
-        if (now - (s.lastJump || 0) > 900 && s.p - st.t > 0.22 && Math.abs(s.tp - s.p) < 0.01) {
-          const np = Math.max(0, st.t - 0.04);
-          fade = {im: frameOf(s, s.p), t0: now, w: 700}; s.tp = s.p = np; s.r0 = np; s.at = st.t; s.ap = np; s.pu0 = s.pull || 0; s.lastJump = now;
+        if (R && u > COAST * 0.9 && Math.abs(s.tp - s.p) < 0.01) {  // at rest: hand over to the camera-back frames
+          fade = {im: frameOf(s, s.p), t0: now, w: 800}; s.mode = 'r'; s.rv = st.t;
         }
-        const span = Math.max(1e-4, s.at);
-        s.pull = Math.min(1, s.pu0 + (1 - s.pu0) * (u / span));    // camera pulls back over the whole way up
       }
     }
     s.last = st.t;
     // the picture glides after the scroll instead of jumping with it: no hard starts or stops
     const dt = Math.min(0.1, (now - (lastT || now)) / 1000); lastT = now;
     s.p += (s.tp - s.p) * (1 - Math.exp(-dt / 0.16));
-    s.pv = (s.pv || 0) + ((s.pull || 0) - (s.pv || 0)) * (1 - Math.exp(-dt / 0.25));
-    if (Math.abs(s.tp - s.p) > 2e-4 || Math.abs((s.pull || 0) - s.pv) > 2e-3) queue();
-    const im = frameOf(s, s.p);
-    if (ready(im)) {
-      const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.06 - 0.06 * pl;       // close in when playing, wide when pulled back
-      const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
-      const oy = (dh - h) / 2 * (0.25 * pl);                       // and rises a little as it pulls away
-      ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2 + oy, dw, dh);
-    }
+    s.rv = (s.rv == null ? st.t : s.rv) + (st.t - (s.rv == null ? st.t : s.rv)) * (1 - Math.exp(-dt / 0.16));
+    if (Math.abs(s.tp - s.p) > 2e-4 || (s.mode === 'r' && Math.abs(st.t - s.rv) > 2e-4)) queue();
+    const put = (im, alpha) => {
+      if (!ready(im)) return;
+      const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
+      ctx.globalAlpha = alpha; ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); ctx.globalAlpha = 1;
+    };
+    ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h);
+    if (s.mode === 'r') {
+      // between two camera-back frames the picture blends, so the camera glides instead of stepping
+      const x = Math.max(0, Math.min(1, s.rv)) * (R - 1), i0 = Math.floor(x), fr = x - i0;
+      const a0 = loadR(s, i0), a1 = loadR(s, Math.min(R - 1, i0 + 1));
+      if (ready(a0)) { put(a0, 1); if (fr > 0.01 && ready(a1)) put(a1, fr); }
+      else put(frameOf(s, s.p), 1);
+    } else put(frameOf(s, s.p), 1);
     if (fade) {
-      const a = 1 - (now - fade.t0) / fade.w, fi = fade.im;
-      if (a > 0 && ready(fi)) {
-        const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.06 - 0.06 * pl;
-        const fsc = ((w / h > 1.6 && H_(fi) > W_(fi)) ? Math.min : Math.max)(w / W_(fi), h / H_(fi)) * zoom, fw = W_(fi) * fsc, fh = H_(fi) * fsc;
-        ctx.globalAlpha = ease(a); ctx.drawImage(fi, (w - fw) / 2, (h - fh) / 2 + (fh - h) / 2 * 0.25 * pl, fw, fh); ctx.globalAlpha = 1; queue();
-      } else fade = null;
+      const a = 1 - (now - fade.t0) / fade.w;
+      if (a > 0 && ready(fade.im)) { put(fade.im, ease(a)); queue(); } else fade = null;
     }
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {
@@ -193,7 +200,7 @@
   let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); drawMap(); }); }
   addEventListener('scroll', queue, {passive: true}); addEventListener('resize', () => {
     // turning the phone or resizing the window across the landscape line swaps the frame set
-    SCENES.forEach(sc_ => { const o = ori(sc_); if (sc_.o !== o) { sc_.img = []; [...bm.keys()].filter(k => k.startsWith(sc_.name + ':')).forEach(k => { bm.get(k).b.close(); bm.delete(k); }); } sc_.o = o; });
+    SCENES.forEach(sc_ => { const o = ori(sc_); if (sc_.o !== o) { sc_.img = []; sc_.rimg = []; [...bm.keys()].filter(k => k.startsWith(sc_.name + ':')).forEach(k => { bm.get(k).b.close(); bm.delete(k); }); } sc_.o = o; });
     queue();
   }); cloud.onload = queue; queue();
 })();
