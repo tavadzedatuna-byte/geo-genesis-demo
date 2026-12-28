@@ -65,7 +65,7 @@ for lang, t in L.items():
         html = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1f38">
 <link rel="icon" href="{B}/assets/geo-genesis-icon.png" type="image/png"><link rel="preload" as="image" href="{B}/assets/pages/{p}.webp">
-<link rel="stylesheet" href="{B}/assets/gg-pages.css?v=2"></head>
+<link rel="stylesheet" href="{B}/assets/gg-pages.css?v=7"></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="bar" id="bar"><a href="{home}" aria-label="Geo Genesis"><img class="logo" src="{B}/assets/film/logo-clear.png" alt="Geo Genesis"></a>
 <div class="right"><nav class="langs" aria-label="Language">{langs}</nav><a class="cta" href="{home}#quote">{t["cta"]}</a></div></header>

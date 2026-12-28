@@ -38,7 +38,7 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,34,.35) 0%,rgba(8,18,34,.05) 35%,rgba(8,18,34,.55) 72%,var(--navy) 100%)}
 .hero .title{position:absolute;left:0;right:0;bottom:clamp(86px,14vh,130px);z-index:2;padding:0 clamp(20px,6vw,64px);max-width:980px;margin:0 auto}
 .kicker{font:400 12px/1 "GG Stencil",sans-serif;letter-spacing:.32em;color:rgba(214,228,246,.86);margin:0 0 14px}
-.hero h1{margin:0;color:#fff;font-weight:600;font-size:clamp(30px,6.4vw,52px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance;
+.hero h1{margin:0;color:#fff;font-weight:600;font-size:clamp(26px,6.4vw,52px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance;
   text-shadow:0 2px 24px rgba(0,0,0,.35)}
 
 /* the document: one sheet of brand paper, clipped on, overlapping the film */
@@ -88,3 +88,6 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hero img,.sheet{animation:none;opacity:1;transform:none}}
 
 @media(min-width:700px){.hero-about img{object-position:50% 8%}}
+/* long Georgian titles (one word can be wider than a phone) step down so nothing is clipped */
+@media (max-width:420px){.hero h1{font-size:clamp(24px,7.2vw,30px)}}
+@media (max-width:400px){.cta{white-space:normal;text-align:center;line-height:1.15;max-width:104px;flex-shrink:0;padding:8px 12px;font-size:12.5px}}
