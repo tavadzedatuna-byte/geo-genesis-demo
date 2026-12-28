@@ -4,7 +4,7 @@
   const ROOT = '/geo-genesis-demo/assets/film/';
   const SCENES = [
     {name: 'ep1', frames: 96, v: 16}, {name: 'ep2', frames: 90, v: 15},
-    {name: 'ep3', frames: 36, v: 8}, {name: 'ep4', frames: 146, v: 12}
+    {name: 'ep3', frames: 36, v: 8, l: true}, {name: 'ep4', frames: 146, v: 12}
   ];
   const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
