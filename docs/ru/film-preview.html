@@ -117,6 +117,8 @@
  /* the email fallback is a quiet text link under the main button, not a second dark button tucked beneath it */
  .sheet button.email-fallback{display:block;margin:14px auto 0;padding:4px 0;cursor:pointer;font:600 13.5px/1.4 "GG Sans",sans-serif;color:#1f5fa8!important;text-decoration:underline;text-underline-offset:3px;text-align:center;background:none!important;border:0!important;box-shadow:none!important}
  .sheet .email-fallback:focus-visible{outline:2px solid #1f5fa8;outline-offset:3px;border-radius:2px}
+ /* a phone number or address is never split across lines */
+ .sheet .contact-list a[href^="tel:"],.sheet .contact-list a[href^="mailto:"]{white-space:nowrap}
  .track{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:6;width:min(26vw,150px);height:12px;pointer-events:none;opacity:.42}
  .track .line{position:absolute;left:4px;right:4px;top:5.5px;height:1px;background:rgba(255,255,255,.55);overflow:hidden}
  .track .line i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:#fff}
