@@ -71,11 +71,11 @@
     select(Object.keys(offices)[0]);
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/geo-genesis-demo/assets/vendor/maplibre/maplibre-gl.css'; document.head.append(css);
-      import('/geo-genesis-demo/assets/office-map.js?v=7').then(m => m.mount(box, select)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
+      import('/geo-genesis-demo/assets/office-map.js?v=8').then(m => m.mount(box, select)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
     io.observe(box);
   }
   function drawMap() {}
-  let curK = null, lastT = 0;
+  let curK = null, lastT = 0, fade = null;
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -101,6 +101,12 @@
       } else {
         const u = s.at - st.t;
         s.tp = Math.max(s.tp, Math.min(1, s.r0 + s.rate * COAST * (1 - Math.exp(-u / COAST))));   // speed fades away smoothly
+        // once at rest, a long way up would leave one frozen picture: instead the story steps back to where this
+        // part of the page belongs, through a slow dissolve, never by driving backwards
+        if (now - (s.lastJump || 0) > 900 && s.p - st.t > 0.22 && Math.abs(s.tp - s.p) < 0.01) {
+          const np = Math.max(0, st.t - 0.04);
+          fade = {im: frameOf(s, s.p), t0: now, w: 700}; s.tp = s.p = np; s.r0 = np; s.at = st.t; s.ap = np; s.pu0 = s.pull || 0; s.lastJump = now;
+        }
         const span = Math.max(1e-4, s.at);
         s.pull = Math.min(1, s.pu0 + (1 - s.pu0) * (u / span));    // camera pulls back over the whole way up
       }
@@ -117,6 +123,14 @@
       const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
       const oy = (dh - h) / 2 * (0.25 * pl);                       // and rises a little as it pulls away
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2 + oy, dw, dh);
+    }
+    if (fade) {
+      const a = 1 - (now - fade.t0) / fade.w, fi = fade.im;
+      if (a > 0 && ready(fi)) {
+        const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.06 - 0.06 * pl;
+        const fsc = ((w / h > 1.6 && H_(fi) > W_(fi)) ? Math.min : Math.max)(w / W_(fi), h / H_(fi)) * zoom, fw = W_(fi) * fsc, fh = H_(fi) * fsc;
+        ctx.globalAlpha = ease(a); ctx.drawImage(fi, (w - fw) / 2, (h - fh) / 2 + (fh - h) / 2 * 0.25 * pl, fw, fh); ctx.globalAlpha = 1; queue();
+      } else fade = null;
     }
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     if (st.c > 0.001 && ready(cloud)) {

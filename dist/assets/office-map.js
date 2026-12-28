@@ -3,16 +3,26 @@
 import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
 
 const ROOT = '/geo-genesis-demo/assets/';
-const HOME = {k: 'tbilisi', name: 'თბილისი', country: 'საქართველო', ll: [44.793, 41.715]};
+// the page language decides the names: Georgian, English or Russian (the same names the page itself uses)
+const LANG = (document.documentElement.lang || 'ka').slice(0, 2);
+const NAMES = {
+  en: {'თბილისი': 'Tbilisi', 'საქართველო': 'Georgia', 'ბაქო': 'Baku', 'აზერბაიჯანი': 'Azerbaijan', 'ერევანი': 'Yerevan', 'სომხეთი': 'Armenia', 'სტამბოლი': 'Istanbul', 'თურქეთი': 'Turkey', 'მოსკოვი': 'Moscow', 'რუსეთი': 'Russia', 'კიევი': 'Kyiv', 'უკრაინა': 'Ukraine', 'მინსკი': 'Minsk', 'ბელარუსი': 'Belarus', 'ალმათი': 'Almaty', 'ყაზახეთი': 'Kazakhstan', 'პეკინი': 'Beijing', 'ჩინეთი': 'China',
+       'უკან': 'Back', '← ყველა ოფისი': '← All offices', 'win': 'Use Ctrl + scroll to zoom the map', 'mac': 'Use ⌘ + scroll to zoom the map', 'mob': 'Use two fingers to move the map'},
+  ru: {'თბილისი': 'Тбилиси', 'საქართველო': 'Грузия', 'ბაქო': 'Баку', 'აზერბაიჯანი': 'Азербайджан', 'ერევანი': 'Ереван', 'სომხეთი': 'Армения', 'სტამბოლი': 'Стамбул', 'თურქეთი': 'Турция', 'მოსკოვი': 'Москва', 'რუსეთი': 'Россия', 'კიევი': 'Киев', 'უკრაინა': 'Украина', 'მინსკი': 'Минск', 'ბელარუსი': 'Беларусь', 'ალმათი': 'Алматы', 'ყაზახეთი': 'Казахстан', 'პეკინი': 'Пекин', 'ჩინეთი': 'Китай',
+       'უკან': 'Назад', '← ყველა ოფისი': '← Все офисы', 'win': 'Используйте Ctrl + прокрутку для масштабирования карты', 'mac': 'Используйте ⌘ + прокрутку для масштабирования карты', 'mob': 'Используйте два пальца для перемещения карты'}
+};
+const T = s => (NAMES[LANG] && NAMES[LANG][s]) || s;
+
+const HOME = {k: 'tbilisi', name: T('თბილისი'), country: T('საქართველო'), ll: [44.793, 41.715]};
 const CITIES = [
-  {k: 'baku', name: 'ბაქო', country: 'აზერბაიჯანი', ll: [49.867, 40.409]},
-  {k: 'yerevan', name: 'ერევანი', country: 'სომხეთი', ll: [44.513, 40.177]},
-  {k: 'istanbul', name: 'სტამბოლი', country: 'თურქეთი', ll: [28.979, 41.008]},
-  {k: 'moscow', name: 'მოსკოვი', country: 'რუსეთი', ll: [37.618, 55.751]},
-  {k: 'kyiv', name: 'კიევი', country: 'უკრაინა', ll: [30.524, 50.450]},
-  {k: 'minsk', name: 'მინსკი', country: 'ბელარუსი', ll: [27.559, 53.900]},
-  {k: 'almaty', name: 'ალმათი', country: 'ყაზახეთი', ll: [76.886, 43.238]},
-  {k: 'beijing', name: 'პეკინი', country: 'ჩინეთი', ll: [116.407, 39.904]}
+  {k: 'baku', name: T('ბაქო'), country: T('აზერბაიჯანი'), ll: [49.867, 40.409]},
+  {k: 'yerevan', name: T('ერევანი'), country: T('სომხეთი'), ll: [44.513, 40.177]},
+  {k: 'istanbul', name: T('სტამბოლი'), country: T('თურქეთი'), ll: [28.979, 41.008]},
+  {k: 'moscow', name: T('მოსკოვი'), country: T('რუსეთი'), ll: [37.618, 55.751]},
+  {k: 'kyiv', name: T('კიევი'), country: T('უკრაინა'), ll: [30.524, 50.450]},
+  {k: 'minsk', name: T('მინსკი'), country: T('ბელარუსი'), ll: [27.559, 53.900]},
+  {k: 'almaty', name: T('ალმათი'), country: T('ყაზახეთი'), ll: [76.886, 43.238]},
+  {k: 'beijing', name: T('პეკინი'), country: T('ჩინეთი'), ll: [116.407, 39.904]}
 ];
 const BOUNDS = [[25, 37.5], [118, 57.5]];
 const fitAll = (map, opts = {}) => map.fitBounds(BOUNDS, {padding: {top: 40, bottom: 30, left: 24, right: 24}, pitch: 0, bearing: 0, ...opts});
@@ -31,7 +41,7 @@ function arc(a, b, n = 96) {
 }
 
 export function mount(box, onSelect = () => {}) {
-  box.innerHTML = '<div class="om-map"></div><div class="om-tip" hidden></div><button class="om-back" type="button" hidden aria-label="უკან">← ყველა ოფისი</button>';
+  box.innerHTML = `<div class="om-map"></div><div class="om-tip" hidden></div><button class="om-back" type="button" hidden aria-label="${T('უკან')}">${T('← ყველა ოფისი')}</button>`;
   const tip = box.querySelector('.om-tip'), back = box.querySelector('.om-back');
   const map = new maplibregl.Map({
     container: box.querySelector('.om-map'),
@@ -67,9 +77,9 @@ export function mount(box, onSelect = () => {}) {
     },
     bounds: BOUNDS, fitBoundsOptions: {padding: 24}, attributionControl: {compact: true}, cooperativeGestures: false, maxPitch: 70,
     locale: {
-      'CooperativeGesturesHandler.WindowsHelpText': 'რუკის გასადიდებლად გამოიყენეთ Ctrl + სქროლი',
-      'CooperativeGesturesHandler.MacHelpText': 'რუკის გასადიდებლად გამოიყენეთ ⌘ + სქროლი',
-      'CooperativeGesturesHandler.MobileHelpText': 'რუკის გადასაადგილებლად გამოიყენეთ ორი თითი'
+      'CooperativeGesturesHandler.WindowsHelpText': LANG === 'ka' ? 'რუკის გასადიდებლად გამოიყენეთ Ctrl + სქროლი' : T('win'),
+      'CooperativeGesturesHandler.MacHelpText': LANG === 'ka' ? 'რუკის გასადიდებლად გამოიყენეთ ⌘ + სქროლი' : T('mac'),
+      'CooperativeGesturesHandler.MobileHelpText': LANG === 'ka' ? 'რუკის გადასაადგილებლად გამოიყენეთ ორი თითი' : T('mob')
     }
   });
   map.addControl(new maplibregl.NavigationControl({showCompass: true, visualizePitch: true}), 'top-right');
@@ -102,10 +112,10 @@ export function mount(box, onSelect = () => {}) {
   map.on('mousemove', 'country-fill', e => {
     const f = e.features && e.features[0]; if (!f) return;
     if (hovered !== f.id) { if (hovered !== null) map.setFeatureState({source: 'countries', id: hovered}, {hover: false}); hovered = f.id; map.setFeatureState({source: 'countries', id: hovered}, {hover: true}); }
-    if (!inCity) show(f.properties.name, e.point.x, e.point.y - 18);
+    if (!inCity) show(T(f.properties.name), e.point.x, e.point.y - 18);
   });
   map.on('mouseleave', 'country-fill', () => { if (hovered !== null) map.setFeatureState({source: 'countries', id: hovered}, {hover: false}); hovered = null; hide(); });
-  map.on('click', 'country-fill', e => { const f = e.features && e.features[0]; if (f && !inCity) show(f.properties.name, e.point.x, e.point.y - 18); });
+  map.on('click', 'country-fill', e => { const f = e.features && e.features[0]; if (f && !inCity) show(T(f.properties.name), e.point.x, e.point.y - 18); });
 
   // the routes march gently outward from Tbilisi
   let t0 = performance.now();
