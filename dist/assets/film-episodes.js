@@ -13,7 +13,10 @@
   const ready = im => im && (im.close ? im.width : (im.complete && im.naturalWidth));
   const W_ = im => im.naturalWidth || im.width, H_ = im => im.naturalHeight || im.height;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
-  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-p/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
+  // wide screens get the landscape cut of an episode once it exists (s.l), phones and tall windows the portrait one
+  const ori = s => (s.l && innerWidth / innerHeight > 1.15) ? 'l' : 'p';
+  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${ori(s)}/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
+  SCENES.forEach(s => { s.o = ori(s); });
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
   // a small window of frames around the playhead is kept fully decoded (ImageBitmap): the phone never has to
@@ -111,7 +114,7 @@
     const im = frameOf(s, s.p);
     if (ready(im)) {
       const pl = ease(Math.min(1, s.pv || 0)), zoom = 1.06 - 0.06 * pl;       // close in when playing, wide when pulled back
-      const wide = w / h > 1.6, sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
+      const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)) * zoom, dw = W_(im) * sc, dh = H_(im) * sc;
       const oy = (dh - h) / 2 * (0.25 * pl);                       // and rises a little as it pulls away
       ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2 + oy, dw, dh);
     }
@@ -174,5 +177,9 @@
       stops.forEach((b, i) => b.classList.toggle('on', eps[i] && eps[i].getBoundingClientRect().top < innerHeight)); }
   }
   let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); drawMap(); }); }
-  addEventListener('scroll', queue, {passive: true}); addEventListener('resize', queue); cloud.onload = queue; queue();
+  addEventListener('scroll', queue, {passive: true}); addEventListener('resize', () => {
+    // turning the phone or resizing the window across the landscape line swaps the frame set
+    SCENES.forEach(sc_ => { const o = ori(sc_); if (sc_.o !== o) { sc_.img = []; [...bm.keys()].filter(k => k.startsWith(sc_.name + ':')).forEach(k => { bm.get(k).b.close(); bm.delete(k); }); } sc_.o = o; });
+    queue();
+  }); cloud.onload = queue; queue();
 })();
