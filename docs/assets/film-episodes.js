@@ -93,7 +93,7 @@
       const fromBelow = curK !== null && st.k < curK;
       s.tp = fromBelow ? 1 : (curK === null ? 0 : st.t); s.p = s.tp;   // the page opens on the first frame
       s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0; s.rate = s.rate || 1; s.r0 = s.tp;
-      s.mode = (fromBelow && R) ? 'r' : 'f'; s.rv = st.t; curK = st.k;     // coming up from below: the story has already happened
+      s.mode = (fromBelow && R) ? 'r' : 'f'; s.rv = st.t; s.off = 0; s.tsw = 1; curK = st.k;     // coming up from below: the story has already happened
     }
     const d = st.t - s.last, COAST = 0.05;                          // how far up the vehicles still roll before resting
     if (d) {
@@ -101,8 +101,8 @@
       if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.tp; s.r0 = s.tp; }
       if (dir > 0) {
         if (s.mode === 'r') {                                       // back into the film where the camera now is
-          fade = {im: retreatOf(s, s.rv), t0: now, w: 650}; s.mode = 'f';
-          s.tp = s.p = Math.max(0, Math.min(1, st.t)); s.at = st.t; s.ap = s.tp;
+          fade = {im: retreatOf(s, s.rv), t0: now, w: 500}; s.mode = 'f';
+          s.tp = s.p = Math.max(0, Math.min(1, s.rv)); s.at = st.t; s.ap = s.tp;   // the film picks up where the camera now is
         }
         // the scroll left below is spread over the frames still to play, so the film never stalls
         const span = Math.max(1e-4, 1 - s.at), prog = (st.t - s.at) / span;
@@ -112,7 +112,7 @@
         const u = s.at - st.t;
         s.tp = Math.max(s.tp, Math.min(1, s.r0 + s.rate * COAST * (1 - Math.exp(-u / COAST))));   // speed fades away smoothly
         if (R && u > COAST * 0.9 && Math.abs(s.tp - s.p) < 0.01) {  // at rest: hand over to the camera-back frames
-          fade = {im: frameOf(s, s.p), t0: now, w: 800}; s.mode = 'r'; s.rv = st.t;
+          fade = {im: frameOf(s, s.p), t0: now, w: 500}; s.mode = 'r'; s.rv = s.p; s.off = s.p - st.t; s.tsw = Math.max(0.02, st.t);   // start where the film's camera is
         }
       }
     }
@@ -120,8 +120,10 @@
     // the picture glides after the scroll instead of jumping with it: no hard starts or stops
     const dt = Math.min(0.1, (now - (lastT || now)) / 1000); lastT = now;
     s.p += (s.tp - s.p) * (1 - Math.exp(-dt / 0.16));
-    s.rv = (s.rv == null ? st.t : s.rv) + (st.t - (s.rv == null ? st.t : s.rv)) * (1 - Math.exp(-dt / 0.16));
-    if (Math.abs(s.tp - s.p) > 2e-4 || (s.mode === 'r' && Math.abs(st.t - s.rv) > 2e-4)) queue();
+    // camera-back target: the scroll position, plus whatever lead the film had when it came to rest, melting away on the way up
+    const rt = s.mode === 'r' ? Math.min(1, st.t + (s.off || 0) * Math.min(1, st.t / (s.tsw || 1))) : st.t;
+    s.rv = (s.rv == null ? rt : s.rv) + (rt - (s.rv == null ? rt : s.rv)) * (1 - Math.exp(-dt / 0.16));
+    if (Math.abs(s.tp - s.p) > 2e-4 || (s.mode === 'r' && Math.abs(rt - s.rv) > 2e-4)) queue();
     const put = (im, alpha) => {
       if (!ready(im)) return;
       const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
