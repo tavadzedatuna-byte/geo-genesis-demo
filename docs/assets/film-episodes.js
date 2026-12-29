@@ -10,6 +10,7 @@
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
   const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
   const pad = n => String(n).padStart(3, '0');
+  let drawn = false;
   const ready = im => im && (im.close ? im.width : (im.complete && im.naturalWidth));
   const W_ = im => im.naturalWidth || im.width, H_ = im => im.naturalHeight || im.height;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
@@ -129,6 +130,10 @@
       const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
       ctx.globalAlpha = alpha; ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); ctx.globalAlpha = 1;
     };
+    if (!drawn) {                                   // until the first picture is decoded the poster under the canvas shows: never an empty screen
+      if (!ready(frameOf(s, s.p)) && !(s.mode === 'r' && ready(loadR(s, 0)))) return;
+      drawn = true;
+    }
     ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h);
     if (s.mode === 'r') {
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
@@ -144,6 +149,7 @@
       if (a > 0 && ready(fade.im)) { put(fade.im, ease(a)); queue(); } else fade = null;
     }
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
+    const last = st.k === eps.length - 1 && st.t >= 1;   // only the closing climb ends in pure white
     if (st.c > 0.001 && ready(cloud)) {
       const size = Math.max(w, h) * 0.75;
       for (const q of puffs) {
@@ -151,7 +157,7 @@
         ctx.globalAlpha = Math.min(1, st.c * 1.3);
         ctx.translate((q.x * 1.4 - 0.2) * w, (q.y * 1.4 - 0.2) * h); ctx.rotate(q.r); ctx.drawImage(cloud, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(1, 0, 0, 1, 0, 0);
       }
-      ctx.globalAlpha = Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+      ctx.globalAlpha = (last ? 1 : 0.55) * Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
     }
   }
 
