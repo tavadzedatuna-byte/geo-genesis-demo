@@ -132,7 +132,9 @@
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
       const x = Math.max(0, Math.min(1, s.rv)) * (R - 1), i0 = Math.floor(x), fr = x - i0;
       const a0 = loadR(s, i0), a1 = loadR(s, Math.min(R - 1, i0 + 1));
-      if (ready(a0)) { put(a0, 1); if (fr > 0.01 && ready(a1)) put(a1, fr); }
+      // a short, eased blend in the middle of each step only: one sharp picture most of the time, no double image
+      const bl = Math.max(0, Math.min(1, (fr - 0.3) / 0.4)), bw = bl * bl * (3 - 2 * bl);
+      if (ready(a0)) { put(a0, 1); if (bw > 0.01 && ready(a1)) put(a1, bw); }
       else put(frameOf(s, s.p), 1);
     } else put(frameOf(s, s.p), 1);
     if (fade) {
