@@ -3,7 +3,7 @@
 (() => {
   const ROOT = '/geo-genesis-demo/assets/film/';
   const SCENES = [
-    {name: 'ep1', frames: 96, v: 18, l: true, r: 47, rv_: 2}, {name: 'ep2', frames: 90, v: 17, l: true, r: 46, rv_: 3},
+    {name: 'ep1', frames: 96, v: 18, l: true, r: 47, rv_: 2}, {name: 'ep2', frames: 90, v: 17, l: true, r: 46, rv_: 4, tb: true, kn: [[0, 0], [0.528, 0.489], [0.562, 0.511], [1, 1]]},
     {name: 'ep3', frames: 36, v: 9, l: true, r: 31, rv_: 4, tb: true}, {name: 'ep4', frames: 146, v: 13, l: true, r: 54, rv_: 4, tb: true}
   ];
   const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
@@ -21,7 +21,10 @@
   SCENES.forEach(s => { s.o = ori(s); });
   // camera-back frames (scroll-up): a short set per episode, loaded with the film
   const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${s.tb ? 't' : 'r'}${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`}));
-  const retreatOf = (s, t) => loadR(s, Math.round(Math.max(0, Math.min(1, t)) * ((s.r || 1) - 1)));
+  // film time -> scroll-up frame time; episodes built from two places line their seams up (s.kn: [[film t, return t], ...])
+  const rmap = (s, t) => { t = Math.max(0, Math.min(1, t)); const k = s.kn; if (!k) return t;
+    for (let j = 1; j < k.length; j++) if (t <= k[j][0]) { const [a0, b0] = k[j - 1], [a1, b1] = k[j]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); } return 1; };
+  const retreatOf = (s, t) => loadR(s, Math.round(rmap(s, t) * ((s.r || 1) - 1)));
   setTimeout(() => SCENES.forEach(s => { for (let i = 0; i < (s.r || 0); i++) loadR(s, i); }), 1500);
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
   (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
@@ -150,7 +153,7 @@
     ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h);
     if (s.mode === 'r') {
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
-      const x = Math.max(0, Math.min(1, s.rv)) * (R - 1), i0 = Math.floor(x), fr = x - i0;
+      const x = rmap(s, s.rv) * (R - 1), i0 = Math.floor(x), fr = x - i0;
       const a0 = loadR(s, i0), a1 = loadR(s, Math.min(R - 1, i0 + 1));
       // a short, eased blend in the middle of each step only: one sharp picture most of the time, no double image
       const bl = Math.max(0, Math.min(1, (fr - 0.3) / 0.4)), bw = bl * bl * (3 - 2 * bl);
