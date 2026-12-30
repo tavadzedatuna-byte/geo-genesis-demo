@@ -170,10 +170,10 @@
       const size = Math.max(w, h) * 0.75;
       for (const q of puffs) {
         const sz = size * q.s * (0.6 + st.c * 1.1);
-        ctx.globalAlpha = Math.min(1, st.c * 1.3);
+        ctx.globalAlpha = (last ? 1 : 0.16) * Math.min(1, st.c * 1.3);     // between episodes the clouds only veil the picture: never a blank white screen
         ctx.translate((q.x * 1.4 - 0.2) * w, (q.y * 1.4 - 0.2) * h); ctx.rotate(q.r); ctx.drawImage(cloud, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(1, 0, 0, 1, 0, 0);
       }
-      ctx.globalAlpha = (last ? 1 : 0.55) * Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+      ctx.globalAlpha = (last ? 1 : 0.12) * Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
     }
   }
 
