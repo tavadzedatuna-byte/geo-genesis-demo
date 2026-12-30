@@ -4,7 +4,7 @@
   const ROOT = '/geo-genesis-demo/assets/film/';
   const SCENES = [
     {name: 'ep1', frames: 96, v: 18, l: true, r: 47, rv_: 2}, {name: 'ep2', frames: 90, v: 17, l: true, r: 46, rv_: 3},
-    {name: 'ep3', frames: 36, v: 9, l: true, r: 31, rv_: 3}, {name: 'ep4', frames: 146, v: 13, l: true, r: 54, rv_: 3}
+    {name: 'ep3', frames: 36, v: 9, l: true, r: 31, rv_: 4, tb: true}, {name: 'ep4', frames: 146, v: 13, l: true, r: 54, rv_: 3}
   ];
   const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
@@ -20,7 +20,7 @@
   const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${ori(s)}/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
   SCENES.forEach(s => { s.o = ori(s); });
   // camera-back frames (scroll-up): a short set per episode, loaded with the film
-  const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-r${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`}));
+  const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${s.tb ? 't' : 'r'}${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`}));
   const retreatOf = (s, t) => loadR(s, Math.round(Math.max(0, Math.min(1, t)) * ((s.r || 1) - 1)));
   setTimeout(() => SCENES.forEach(s => { for (let i = 0; i < (s.r || 0); i++) loadR(s, i); }), 1500);
   let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
@@ -98,7 +98,18 @@
       s.mode = (fromBelow && R) ? 'r' : 'f'; s.rv = st.t; s.off = 0; s.tsw = 1; curK = st.k;     // coming up from below: the story has already happened
     }
     if (REV) { s.mode = 'f'; s.tp = st.t; s.last = st.t; }          // comparison mode: the film simply follows the scroll, both ways
-    const d = REV ? 0 : st.t - s.last, COAST = 0.05;                // how far up the vehicles still roll before resting
+    if (s.tb && !REV) {
+      // the film follows the scroll both ways; scrolling up swaps to frames in which every vehicle has turned round
+      // and drives nose-first back to where it came from (never in reverse gear). A short dissolve covers the turn.
+      const dd = st.t - s.last; s.tp = st.t;
+      if (dd) {
+        s.acc = (Math.sign(dd) === Math.sign(s.acc || 0) ? s.acc : 0) + dd;          // a small wobble of the finger does not flip the picture
+        if (s.mode === 'f' && s.acc < -0.004) { fade = {im: frameOf(s, s.p), t0: now, w: 450}; s.mode = 'r'; s.rv = s.p; }
+        else if (s.mode === 'r' && s.acc > 0.004) { fade = {im: retreatOf(s, s.rv), t0: now, w: 450}; s.mode = 'f'; s.p = s.rv; }
+      }
+      s.off = 0; s.tsw = 1;
+    }
+    const d = (REV || s.tb) ? 0 : st.t - s.last, COAST = 0.05;                // how far up the vehicles still roll before resting
     if (d) {
       const dir = d > 0 ? 1 : -1;
       if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.tp; s.r0 = s.tp; }
