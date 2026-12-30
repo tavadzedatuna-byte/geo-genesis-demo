@@ -11,6 +11,7 @@
   const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
   const pad = n => String(n).padStart(3, '0');
   let drawn = false;
+  const REV = /[?&]up=rev\b/.test(location.search);
   const ready = im => im && (im.close ? im.width : (im.complete && im.naturalWidth));
   const W_ = im => im.naturalWidth || im.width, H_ = im => im.naturalHeight || im.height;
   SCENES.forEach(s => { s.img = new Array(s.frames); });
@@ -96,7 +97,8 @@
       s.last = st.t; s.at = st.t; s.ap = s.tp; s.dir = 0; s.rate = s.rate || 1; s.r0 = s.tp;
       s.mode = (fromBelow && R) ? 'r' : 'f'; s.rv = st.t; s.off = 0; s.tsw = 1; curK = st.k;     // coming up from below: the story has already happened
     }
-    const d = st.t - s.last, COAST = 0.05;                          // how far up the vehicles still roll before resting
+    if (REV) { s.mode = 'f'; s.tp = st.t; s.last = st.t; }          // comparison mode: the film simply follows the scroll, both ways
+    const d = REV ? 0 : st.t - s.last, COAST = 0.05;                // how far up the vehicles still roll before resting
     if (d) {
       const dir = d > 0 ? 1 : -1;
       if (dir !== s.dir) { s.dir = dir; s.at = s.last; s.ap = s.tp; s.r0 = s.tp; }
