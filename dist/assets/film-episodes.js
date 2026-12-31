@@ -25,17 +25,40 @@
   const rmap = (s, t) => { t = Math.max(0, Math.min(1, t)); const k = s.kn; if (!k) return t;
     for (let j = 1; j < k.length; j++) if (t <= k[j][0]) { const [a0, b0] = k[j - 1], [a1, b1] = k[j]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); } return 1; };
   const retreatOf = (s, t) => loadR(s, Math.round(rmap(s, t) * ((s.r || 1) - 1)));
-  setTimeout(() => SCENES.forEach(s => { for (let i = 0; i < (s.r || 0); i++) loadR(s, i); }), 1500);
-  let li = 0; const all = SCENES.flatMap(s => Array.from({length: s.frames}, (_, i) => [s, i]));
-  (function pump() { for (let k = 0; k < 8 && li < all.length; k++, li++) load(...all[li]); if (li < all.length) setTimeout(pump, 40); })();
+  // memory: only a moving window of frames is kept (iPhone Safari drops every decoded picture once a page holds
+  // several hundred, and the film went blue and froze). Pictures far from the playhead are released.
+  const free = im => { if (im) { im.onload = null; im.src = ''; } };
+  function gc(cur, ci, ri) {
+    SCENES.forEach((s, k) => {
+      const near = k === cur, prevNext = Math.abs(k - cur) === 1;
+      for (let i = 0; i < s.frames; i++) {
+        const keep = near ? (i >= ci - 14 && i <= ci + 34) || i < 3 : prevNext ? (k < cur ? i >= s.frames - 4 : i < 6) : false;
+        if (!keep && s.img[i]) { free(s.img[i]); s.img[i] = undefined; }
+      }
+      if (s.rimg) for (let i = 0; i < s.rimg.length; i++) {
+        const keep = near ? (i >= ri - 34 && i <= ri + 10) : (k === cur - 1 && i >= (s.r || 0) - 4);
+        if (!keep && s.rimg[i]) { free(s.rimg[i]); s.rimg[i] = undefined; }
+      }
+    });
+  }
+  function prefetch(cur, ci, ri) {
+    const s = SCENES[cur];
+    for (let j = ci - 6; j <= ci + 30; j++) if (j >= 0 && j < s.frames) load(s, j);
+    if (s.r) for (let j = ri - 30; j <= ri + 6; j++) if (j >= 0 && j < s.r) loadR(s, j);   // ready for a turn of the finger at any moment
+    const nx = SCENES[cur + 1]; if (nx) for (let j = 0; j < 6; j++) load(nx, j);
+    const pv = SCENES[cur - 1]; if (pv) { for (let j = pv.frames - 4; j < pv.frames; j++) load(pv, j); if (pv.r) for (let j = pv.r - 4; j < pv.r; j++) loadR(pv, j); }
+  }
+  let gcAt = 0;
+  for (let j = 0; j < 12; j++) load(SCENES[0], j);
   // a small window of frames around the playhead is kept fully decoded (ImageBitmap): the phone never has to
   // re-decode a frame mid-scroll, which is what made scrolling back up stutter
   const bm = new Map(), pend = new Set(), hasBM = typeof createImageBitmap === 'function';
   const want = (s, i) => { if (!hasBM || i < 0 || i >= s.frames) return; const key = s.name + ':' + i; if (bm.has(key) || pend.has(key)) return; const im = load(s, i); if (!ready(im)) return; pend.add(key); createImageBitmap(im).then(b => { pend.delete(key); bm.set(key, {b, s, i}); }).catch(() => pend.delete(key)); };
-  const trim = (s, c) => { if (bm.size <= 70) return; [...bm.entries()].map(([k, v]) => [k, v, v.s !== s ? 1e9 : (v.i < c ? (c - v.i) * 3 : v.i - c)]).sort((a, b) => b[2] - a[2]).slice(0, bm.size - 60).forEach(([k, v]) => { v.b.close(); bm.delete(k); }); };
+  const trim = (s, c) => { if (bm.size <= 34) return; [...bm.entries()].map(([k, v]) => [k, v, v.s !== s ? 1e9 : (v.i < c ? (c - v.i) * 3 : v.i - c)]).sort((a, b) => b[2] - a[2]).slice(0, bm.size - 28).forEach(([k, v]) => { if (v.b === shown) return; v.b.close(); bm.delete(k); }); };
+  let shown = null;
   const frameOf = (s, t) => {
     let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i);
-    for (let j = i - 4; j <= i + 36; j++) want(s, j); for (let j = 0; j < 8; j++) want(s, j); trim(s, i);
+    for (let j = i - 3; j <= i + 14; j++) want(s, j); trim(s, i);
     for (let j = i; j >= 0; j--) { const e = bm.get(s.name + ':' + j); if (e) return e.b; if (ready(s.img[j])) return s.img[j]; }
     return s.img[0];
   };
@@ -152,6 +175,11 @@
       if (!ready(frameOf(s, s.p)) && !(s.mode === 'r' && ready(loadR(s, 0)))) return;
       drawn = true;
     }
+    { const ci = Math.round(Math.max(0, Math.min(1, s.p)) * (s.frames - 1)), ri = Math.round(rmap(s, s.rv == null ? s.p : s.rv) * ((s.r || 1) - 1));
+      prefetch(st.k, ci, ri); if (now - gcAt > 700) { gcAt = now; gc(st.k, ci, ri); } }
+    const main = s.mode === 'r' ? (ready(loadR(s, Math.floor(rmap(s, s.rv) * (R - 1)))) ? loadR(s, Math.floor(rmap(s, s.rv) * (R - 1))) : frameOf(s, s.p)) : frameOf(s, s.p);
+    if (!ready(main)) { queue(); return; }          // picture not decoded yet: leave the last one on screen, no blue flash
+    shown = main;
     ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h);
     if (s.mode === 'r') {
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
