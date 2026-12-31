@@ -3,8 +3,8 @@
 (() => {
   const ROOT = '/geo-genesis-demo/assets/film/';
   const SCENES = [
-    {name: 'ep1', frames: 96, v: 19, l: true, r: 47, rv_: 3, tb: true}, {name: 'ep2', frames: 90, v: 17, l: true, r: 46, rv_: 4, tb: true, kn: [[0, 0], [0.528, 0.489], [0.562, 0.511], [1, 1]]},
-    {name: 'ep3', frames: 36, v: 10, l: true, r: 31, rv_: 5, tb: true}, {name: 'ep4', frames: 146, v: 14, l: true, r: 54, rv_: 5, tb: true}
+    {name: 'ep1', frames: 96, v: 19, l: true, r: 93, rv_: 4, tb: true}, {name: 'ep2', frames: 90, v: 17, l: true, r: 90, rv_: 5, tb: true, kn: [[0, 0], [0.528, 0.494], [0.562, 0.506], [1, 1]]},
+    {name: 'ep3', frames: 36, v: 10, l: true, r: 61, rv_: 6, tb: true}, {name: 'ep4', frames: 146, v: 14, l: true, r: 107, rv_: 6, tb: true}
   ];
   const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
@@ -107,7 +107,8 @@
       const dd = st.t - s.last; s.tp = st.t;
       if (dd) {
         s.acc = (Math.sign(dd) === Math.sign(s.acc || 0) ? s.acc : 0) + dd;          // a small wobble of the finger does not flip the picture
-        if (s.mode === 'f' && s.acc < -0.004) { fade = {im: frameOf(s, s.p), t0: now, w: 450}; s.mode = 'r'; s.rv = s.p; }
+        // (at the very top of the page there is nowhere to go back to)
+        if (s.mode === 'f' && s.acc < -0.004 && !(st.k === 0 && st.t < 0.03)) { fade = {im: frameOf(s, s.p), t0: now, w: 450}; s.mode = 'r'; s.rv = s.p; }
         else if (s.mode === 'r' && s.acc > 0.004) { fade = {im: retreatOf(s, s.rv), t0: now, w: 450}; s.mode = 'f'; s.p = s.rv; }
       }
       s.off = 0; s.tsw = 1;
