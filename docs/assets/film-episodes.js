@@ -52,13 +52,14 @@
     }
     // cloud wipe at the start of every episode after the first, and the last climb into white
     let c = 0;
-    if (k > 0 && t < 0.16) c = Math.cos((t / 0.16) * Math.PI / 2) ** 2;
-    const film = k > 0 && t < 0.08 ? {k: k - 1, t: 1} : {k, t};
+    // between two episodes: a clean cross-dissolve from the last picture of one into the first of the next (no clouds)
+    const xf = k > 0 && t < 0.12 ? {k: k - 1, a: 1 - ease(t / 0.12)} : null;
+    const film = {k, t};
     // documents: the film darkens while a document set covers it
     let dim = 0;
     docs.forEach(d => { const r = d.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) dim = Math.max(dim, Math.min(1, (vh - r.top) / (vh * 0.5), r.bottom / (vh * 0.5))); });
     if (k === eps.length - 1 && t >= 1) { c = Math.max(c, dim * 0.9); const ld = docs[docs.length - 1].getBoundingClientRect(); if (ld.bottom < vh * 0.6) { c = 1; dim = 0; } }   // after the last document the sky stays white for the closing frame
-    return {...film, c, dim};
+    return {...film, c, dim, xf};
   }
 
   // offices: a live, interactive map sits on the manifest (loaded only when the document comes near)
@@ -165,6 +166,7 @@
       const a = 1 - (now - fade.t0) / fade.w;
       if (a > 0 && ready(fade.im)) { put(fade.im, ease(a)); queue(); } else fade = null;
     }
+    if (st.xf && st.xf.a > 0.003) { const ps = SCENES[st.xf.k]; put(s.mode === 'r' && ps.r ? retreatOf(ps, 1) : frameOf(ps, 1), st.xf.a); }   // going up: the previous episode's own return picture
     if (st.dim > 0) { ctx.fillStyle = `rgba(4,10,22,${0.64 * ease(st.dim)})`; ctx.fillRect(0, 0, w, h); }
     const last = st.k === eps.length - 1 && st.t >= 1;   // only the closing climb ends in pure white
     if (st.c > 0.001 && ready(cloud)) {
