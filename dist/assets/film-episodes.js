@@ -71,7 +71,9 @@
     let k = 0, t = 0;
     for (let i = 0; i < eps.length; i++) {
       const r = eps[i].getBoundingClientRect();
-      if (r.top < vh) { k = i; t = Math.max(0, Math.min(1, (vh - r.top) / r.height)); }
+      // the first episode is already on screen when the page opens: it starts at its first frame at the very top
+      // (the poster), instead of jumping a quarter into the film on load
+      if (r.top < vh) { k = i; t = Math.max(0, Math.min(1, i === 0 ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / r.height)); }
     }
     // cloud wipe at the start of every episode after the first, and the last climb into white
     let c = 0;
