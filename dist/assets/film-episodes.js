@@ -32,33 +32,34 @@
     SCENES.forEach((s, k) => {
       const near = k === cur, prevNext = Math.abs(k - cur) === 1;
       for (let i = 0; i < s.frames; i++) {
-        const keep = near ? (i >= ci - 14 && i <= ci + 34) || i < 3 : prevNext ? (k < cur ? i >= s.frames - 4 : i < 6) : false;
-        if (!keep && s.img[i]) { free(s.img[i]); s.img[i] = undefined; }
+        const keep = near ? (i >= ci - 8 && i <= ci + 20) || i < 2 : prevNext ? (k < cur ? i >= s.frames - 3 : i < 4) : false;
+        if (!keep && s.img[i] && s.img[i] !== lastGood) { free(s.img[i]); s.img[i] = undefined; }
       }
       if (s.rimg) for (let i = 0; i < s.rimg.length; i++) {
-        const keep = near ? (i >= ri - 34 && i <= ri + 10) : (k === cur - 1 && i >= (s.r || 0) - 4);
-        if (!keep && s.rimg[i]) { free(s.rimg[i]); s.rimg[i] = undefined; }
+        const keep = near ? (i >= ri - 20 && i <= ri + 6) : (k === cur - 1 && i >= (s.r || 0) - 3);
+        if (!keep && s.rimg[i] && s.rimg[i] !== lastGood) { free(s.rimg[i]); s.rimg[i] = undefined; }
       }
     });
   }
   function prefetch(cur, ci, ri) {
     const s = SCENES[cur];
-    for (let j = ci - 6; j <= ci + 30; j++) if (j >= 0 && j < s.frames) load(s, j);
-    if (s.r) for (let j = ri - 30; j <= ri + 6; j++) if (j >= 0 && j < s.r) loadR(s, j);   // ready for a turn of the finger at any moment
-    const nx = SCENES[cur + 1]; if (nx) for (let j = 0; j < 6; j++) load(nx, j);
-    const pv = SCENES[cur - 1]; if (pv) { for (let j = pv.frames - 4; j < pv.frames; j++) load(pv, j); if (pv.r) for (let j = pv.r - 4; j < pv.r; j++) loadR(pv, j); }
+    for (let j = ci - 4; j <= ci + 16; j++) if (j >= 0 && j < s.frames) load(s, j);
+    if (s.r) for (let j = ri - 16; j <= ri + 4; j++) if (j >= 0 && j < s.r) loadR(s, j);   // ready for a turn of the finger at any moment
+    const nx = SCENES[cur + 1]; if (nx && ci > s.frames * 0.6) for (let j = 0; j < 4; j++) load(nx, j);
+    const pv = SCENES[cur - 1]; if (pv) { for (let j = pv.frames - 3; j < pv.frames; j++) load(pv, j); if (pv.r) for (let j = pv.r - 3; j < pv.r; j++) loadR(pv, j); }
   }
   let gcAt = 0;
   for (let j = 0; j < 12; j++) load(SCENES[0], j);
+  let lastGood = null;   // the last picture that really reached the screen: kept alive, redrawn after any canvas resize
   // a small window of frames around the playhead is kept fully decoded (ImageBitmap): the phone never has to
   // re-decode a frame mid-scroll, which is what made scrolling back up stutter
   const bm = new Map(), pend = new Set(), hasBM = typeof createImageBitmap === 'function';
   const want = (s, i) => { if (!hasBM || i < 0 || i >= s.frames) return; const key = s.name + ':' + i; if (bm.has(key) || pend.has(key)) return; const im = load(s, i); if (!ready(im)) return; pend.add(key); createImageBitmap(im).then(b => { pend.delete(key); bm.set(key, {b, s, i}); }).catch(() => pend.delete(key)); };
-  const trim = (s, c) => { if (bm.size <= 34) return; [...bm.entries()].map(([k, v]) => [k, v, v.s !== s ? 1e9 : (v.i < c ? (c - v.i) * 3 : v.i - c)]).sort((a, b) => b[2] - a[2]).slice(0, bm.size - 28).forEach(([k, v]) => { if (v.b === shown) return; v.b.close(); bm.delete(k); }); };
+  const trim = (s, c) => { if (bm.size <= 10) return; [...bm.entries()].map(([k, v]) => [k, v, v.s !== s ? 1e9 : (v.i < c ? (c - v.i) * 3 : v.i - c)]).sort((a, b) => b[2] - a[2]).slice(0, bm.size - 8).forEach(([k, v]) => { if (v.b === shown) return; v.b.close(); bm.delete(k); }); };
   let shown = null;
   const frameOf = (s, t) => {
     let i = Math.round(Math.max(0, Math.min(1, t)) * (s.frames - 1)); load(s, i);
-    for (let j = i - 3; j <= i + 14; j++) want(s, j); trim(s, i);
+    for (let j = i - 1; j <= i + 6; j++) want(s, j); trim(s, i);
     for (let j = i; j >= 0; j--) { const e = bm.get(s.name + ':' + j); if (e) return e.b; if (ready(s.img[j])) return s.img[j]; }
     return s.img[0];
   };
@@ -112,8 +113,11 @@
   function drawMap() {}
   let curK = null, lastT = 0, fade = null;
   function draw() {
-    const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    // canvas no larger than the frames themselves (1280 px on the long side): less memory on the phone
+    const cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1280 / Math.max(1, cw, ch), 2);
+    const w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+    let resized = false;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; resized = true; }   // a resize wipes the canvas (Safari's toolbar does this on every scroll)
     // scrolling down plays the film: the vehicles move on with the camera.
     // Scrolling up never plays the vehicles backwards: they slow down gently and come to rest, then the picture
     // dissolves into a second set of frames (s.r) in which everything stays where the story left it and only the
@@ -171,7 +175,8 @@
     const put = (im, alpha) => {
       if (!ready(im)) return;
       const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
-      ctx.globalAlpha = alpha; ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); ctx.globalAlpha = 1;
+      ctx.globalAlpha = alpha; try { ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); } catch (e) { ctx.globalAlpha = 1; return; } ctx.globalAlpha = 1;
+      if (alpha >= 1 && im instanceof HTMLImageElement) lastGood = im;
     };
     if (!drawn) {                                   // until the first picture is decoded the poster under the canvas shows: never an empty screen
       if (!ready(frameOf(s, s.p)) && !(s.mode === 'r' && ready(loadR(s, 0)))) return;
@@ -180,9 +185,10 @@
     { const ci = Math.round(Math.max(0, Math.min(1, s.p)) * (s.frames - 1)), ri = Math.round(rmap(s, s.rv == null ? s.p : s.rv) * ((s.r || 1) - 1));
       prefetch(st.k, ci, ri); if (now - gcAt > 700) { gcAt = now; gc(st.k, ci, ri); } }
     const main = s.mode === 'r' ? (ready(loadR(s, Math.floor(rmap(s, s.rv) * (R - 1)))) ? loadR(s, Math.floor(rmap(s, s.rv) * (R - 1))) : frameOf(s, s.p)) : frameOf(s, s.p);
-    if (!ready(main)) { queue(); return; }          // picture not decoded yet: leave the last one on screen, no blue flash
+    if (!ready(main)) { if (resized && ready(lastGood)) put(lastGood, 1); queue(); return; }   // not decoded yet: the last picture stays on screen, never an empty one
     shown = main;
-    ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h);
+    if (w / h > 1.6) { ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); }   // only very wide windows show bars beside the picture
+    if (!(main instanceof HTMLImageElement) && ready(lastGood)) put(lastGood, 1);   // a base under everything, so a dropped picture can never leave a hole
     if (s.mode === 'r') {
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
       const x = rmap(s, s.rv) * (R - 1), i0 = Math.floor(x), fr = x - i0;
