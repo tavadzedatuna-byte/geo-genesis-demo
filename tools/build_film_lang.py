@@ -42,7 +42,7 @@ for L in ('en', 'ru'):
         p = re.sub(r'\b(%s)="([^"]*)"' % '|'.join(ATTRS), att, p)
         parts[i] = p
     h = ''.join(parts)
-    h = h.replace('<html lang="ka"', '<html lang="%s"' % L).replace('/ka/about-preview', '/%s/about-preview' % L).replace('/ka/contact-preview', '/%s/contact-preview' % L).replace('/ka/privacy-preview', '/%s/privacy-preview' % L).replace('/ka/terms-preview', '/%s/terms-preview' % L)
+    h = h.replace('name="language" value="ka"', 'name="language" value="%s"' % L).replace('<html lang="ka"', '<html lang="%s"' % L).replace('/ka/about-preview', '/%s/about-preview' % L).replace('/ka/contact-preview', '/%s/contact-preview' % L).replace('/ka/privacy-preview', '/%s/privacy-preview' % L).replace('/ka/terms-preview', '/%s/terms-preview' % L)
     left = sorted(set(re.findall(r'[^<>"]*[\u10a0-\u10ff][^<>"]*', re.sub(r'<style[\s\S]*?</style>|<script[\s\S]*?</script>', '', h))))
     open(D + L + '/film-preview.html', 'w', encoding='utf8').write(h)
     print(L, 'untranslated:', len(miss), list(miss)[:8], '| georgian left:', left[:8])

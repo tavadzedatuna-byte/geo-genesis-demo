@@ -6,7 +6,10 @@
     {name: 'ep1', frames: 96, v: 20, l: true, r: 93, rv_: 6, tb: true}, {name: 'ep2', frames: 90, v: 18, l: true, r: 90, rv_: 6, tb: true, kn: [[0, 0], [0.528, 0.494], [0.562, 0.506], [1, 1]]},
     {name: 'ep3', frames: 36, v: 11, l: true, r: 61, rv_: 7, tb: true}, {name: 'ep4', frames: 146, v: 15, l: true, r: 107, rv_: 8, tb: true}
   ];
-  const canvas = document.querySelector('.filmtop canvas'), ctx = canvas.getContext('2d');
+  // double buffer: every picture is composed off screen and only a finished one is copied to the visible canvas,
+  // so a frame that fails to draw can never leave the screen empty
+  const canvas = document.querySelector('.filmtop canvas'), vctx = canvas.getContext('2d');
+  const buf = document.createElement('canvas'), ctx = buf.getContext('2d');
   const eps = [...document.querySelectorAll('.ep')], docs = [...document.querySelectorAll('.docs')];
   const cloud = new Image(); cloud.src = ROOT + 'cloud.webp';
   const pad = n => String(n).padStart(3, '0');
@@ -17,17 +20,22 @@
   SCENES.forEach(s => { s.img = new Array(s.frames); });
   // wide screens get the landscape cut of an episode once it exists (s.l), phones and tall windows the portrait one
   const ori = s => (s.l && innerWidth / innerHeight > 1.15) ? 'l' : 'p';
-  const load = (s, i) => s.img[i] || (s.img[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${ori(s)}/${pad(i + 1)}.webp?v=${s.v || 1}`, onload() { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); }}));   // decoded off the scroll path: no hitch when a frame first shows
+  // every frame: decoded off the scroll path, redrawn the moment it is ready, retried twice if the network drops it
+  const mk = (url) => { const im = new Image(); im.decoding = 'async'; im.tries = 0;
+    im.onload = function () { (this.decode ? this.decode().catch(() => {}) : Promise.resolve()).then(queue); };
+    im.onerror = function () { if (this.tries++ < 2) setTimeout(() => { if (this.onerror) this.src = url + '&r=' + this.tries; }, 500 * this.tries); };
+    im.src = url; return im; };
+  const load = (s, i) => s.img[i] || (s.img[i] = mk(`${ROOT}${s.name}-${ori(s)}/${pad(i + 1)}.webp?v=${s.v || 1}`));
   SCENES.forEach(s => { s.o = ori(s); });
-  // camera-back frames (scroll-up): a short set per episode, loaded with the film
-  const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = Object.assign(new Image(), {decoding: 'async', src: `${ROOT}${s.name}-${s.tb ? 't' : 'r'}${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`}));
+  // scroll-up frames: every vehicle turned round, driving back nose-first
+  const loadR = (s, i) => (s.rimg || (s.rimg = []))[i] || (s.rimg[i] = mk(`${ROOT}${s.name}-${s.tb ? 't' : 'r'}${ori(s)}/${pad(i + 1)}.webp?v=${s.rv_ || 1}`));
   // film time -> scroll-up frame time; episodes built from two places line their seams up (s.kn: [[film t, return t], ...])
   const rmap = (s, t) => { t = Math.max(0, Math.min(1, t)); const k = s.kn; if (!k) return t;
     for (let j = 1; j < k.length; j++) if (t <= k[j][0]) { const [a0, b0] = k[j - 1], [a1, b1] = k[j]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); } return 1; };
   const retreatOf = (s, t) => loadR(s, Math.round(rmap(s, t) * ((s.r || 1) - 1)));
   // memory: only a moving window of frames is kept (iPhone Safari drops every decoded picture once a page holds
   // several hundred, and the film went blue and froze). Pictures far from the playhead are released.
-  const free = im => { if (im) { im.onload = null; im.src = ''; } };
+  const free = im => { if (im) { im.onload = im.onerror = null; im.src = ''; } };
   function gc(cur, ci, ri) {
     SCENES.forEach((s, k) => {
       const near = k === cur, prevNext = Math.abs(k - cur) === 1;
@@ -67,8 +75,13 @@
   const ease = t => t * t * (3 - 2 * t);
 
   // where are we? returns the scene, its local time, the cloud cover and how dark the film should be
+  // the page is laid out in lvh (the tallest viewport): the film is measured the same way, so Safari's toolbar
+  // showing or hiding never nudges the picture
+  let VH = 0, VW = 0;
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none'; document.body.append(probe);
+  const stableVH = () => { if (innerWidth !== VW) { VW = innerWidth; VH = 0; } if (!VH) VH = probe.offsetHeight || innerHeight; return VH; };
   function state() {
-    const vh = innerHeight;
+    const vh = stableVH();
     let k = 0, t = 0;
     for (let i = 0; i < eps.length; i++) {
       const r = eps[i].getBoundingClientRect();
@@ -107,7 +120,7 @@
     select(Object.keys(offices)[0]);
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/geo-genesis-demo/assets/vendor/maplibre/maplibre-gl.css'; document.head.append(css);
-      import('/geo-genesis-demo/assets/office-map.js?v=8').then(m => m.mount(box, select)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); }); } }, {rootMargin: '600px'});
+      import('/geo-genesis-demo/assets/office-map.js?v=8').then(m => m.mount(box, select)).catch(err => { console.warn('office map', err); box.classList.add('nomap'); sheet.classList.remove('has-map'); }); } }, {rootMargin: '600px'});   // no map: the full office list shows instead
     io.observe(box);
   }
   function drawMap() {}
@@ -117,7 +130,7 @@
     const cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1280 / Math.max(1, cw, ch), 2);
     const w = Math.round(cw * dpr), h = Math.round(ch * dpr);
     let resized = false;
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; resized = true; }   // a resize wipes the canvas (Safari's toolbar does this on every scroll)
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; resized = true; if (buf.width) vctx.drawImage(buf, 0, 0, w, h); }   // a resize wipes the canvas (Safari's toolbar does this on every scroll)
     // scrolling down plays the film: the vehicles move on with the camera.
     // Scrolling up never plays the vehicles backwards: they slow down gently and come to rest, then the picture
     // dissolves into a second set of frames (s.r) in which everything stays where the story left it and only the
@@ -173,10 +186,11 @@
     s.rv = (s.rv == null ? rt : s.rv) + (rt - (s.rv == null ? rt : s.rv)) * (1 - Math.exp(-dt / 0.16));
     if (Math.abs(s.tp - s.p) > 2e-4 || (s.mode === 'r' && Math.abs(rt - s.rv) > 2e-4)) queue();
     const put = (im, alpha) => {
-      if (!ready(im)) return;
+      if (!ready(im)) return false;
       const wide = w / h > 1.6 && H_(im) > W_(im), sc = (wide ? Math.min : Math.max)(w / W_(im), h / H_(im)), dw = W_(im) * sc, dh = H_(im) * sc;
-      ctx.globalAlpha = alpha; try { ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); } catch (e) { ctx.globalAlpha = 1; return; } ctx.globalAlpha = 1;
+      ctx.globalAlpha = alpha; try { ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); } catch (e) { ctx.globalAlpha = 1; return false; } ctx.globalAlpha = 1;
       if (alpha >= 1 && im instanceof HTMLImageElement) lastGood = im;
+      return true;
     };
     if (!drawn) {                                   // until the first picture is decoded the poster under the canvas shows: never an empty screen
       if (!ready(frameOf(s, s.p)) && !(s.mode === 'r' && ready(loadR(s, 0)))) return;
@@ -185,19 +199,21 @@
     { const ci = Math.round(Math.max(0, Math.min(1, s.p)) * (s.frames - 1)), ri = Math.round(rmap(s, s.rv == null ? s.p : s.rv) * ((s.r || 1) - 1));
       prefetch(st.k, ci, ri); if (now - gcAt > 700) { gcAt = now; gc(st.k, ci, ri); } }
     const main = s.mode === 'r' ? (ready(loadR(s, Math.floor(rmap(s, s.rv) * (R - 1)))) ? loadR(s, Math.floor(rmap(s, s.rv) * (R - 1))) : frameOf(s, s.p)) : frameOf(s, s.p);
-    if (!ready(main)) { if (resized && ready(lastGood)) put(lastGood, 1); queue(); return; }   // not decoded yet: the last picture stays on screen, never an empty one
+    if (!ready(main)) { queue(); return; }   // not decoded yet: the last picture stays on screen, never an empty one
     shown = main;
+    if (buf.width !== w || buf.height !== h) { buf.width = w; buf.height = h; }
+    let ok = false;
     if (w / h > 1.6) { ctx.fillStyle = '#0a1a2f'; ctx.fillRect(0, 0, w, h); }   // only very wide windows show bars beside the picture
-    if (!(main instanceof HTMLImageElement) && ready(lastGood)) put(lastGood, 1);   // a base under everything, so a dropped picture can never leave a hole
     if (s.mode === 'r') {
       // between two camera-back frames the picture blends, so the camera glides instead of stepping
       const x = rmap(s, s.rv) * (R - 1), i0 = Math.floor(x), fr = x - i0;
       const a0 = loadR(s, i0), a1 = loadR(s, Math.min(R - 1, i0 + 1));
       // a short, eased blend in the middle of each step only: one sharp picture most of the time, no double image
       const bl = Math.max(0, Math.min(1, (fr - 0.3) / 0.4)), bw = bl * bl * (3 - 2 * bl);
-      if (ready(a0)) { put(a0, 1); if (bw > 0.01 && ready(a1)) put(a1, bw); }
-      else put(frameOf(s, s.p), 1);
-    } else put(frameOf(s, s.p), 1);
+      if (ready(a0)) { ok = put(a0, 1); if (ok && bw > 0.01 && ready(a1)) put(a1, bw); }
+      else ok = put(frameOf(s, s.p), 1);
+    } else ok = put(frameOf(s, s.p), 1);
+    if (!ok) { queue(); return; }   // the new picture did not draw: the visible canvas keeps the last good one
     if (fade) {
       const a = 1 - (now - fade.t0) / fade.w;
       if (a > 0 && ready(fade.im)) { put(fade.im, ease(a)); queue(); } else fade = null;
@@ -214,6 +230,7 @@
       }
       ctx.globalAlpha = (last ? 1 : 0.12) * Math.max(0, (st.c - 0.55) / 0.45); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
     }
+    vctx.drawImage(buf, 0, 0);   // the finished picture goes on screen in one step
   }
 
   // dress each document: name of the real transport document for its episode, number, barcode, company stamp
@@ -259,13 +276,13 @@
       const st = d.querySelector('.docstamp'); if (st) { const k = Math.max(0, Math.min(1, (t - 0.85) / 0.15)); st.style.opacity = String(0.7 * k); st.style.transform = `rotate(-14deg) scale(${1.6 - 0.6 * k})`; } });
     // shipment tracker: fills along the route; each stop lights up when its episode starts
     const bars_ = document.querySelector('.track .line i'), stops = [...document.querySelectorAll('.track b')];
-    if (bars_) { const end = Math.max(1, document.documentElement.scrollHeight - innerHeight); const g = Math.min(1, scrollY / end); bars_.style.transform = `scaleX(${g})`;
+    if (bars_) { const fs = state(), g = Math.min(1, (fs.k + Math.min(1, fs.t)) / eps.length); bars_.style.transform = `scaleX(${g})`;
       stops.forEach((b, i) => b.classList.toggle('on', eps[i] && eps[i].getBoundingClientRect().top < innerHeight)); }
   }
   let raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); settle(); drawMap(); }); }
   addEventListener('scroll', queue, {passive: true}); addEventListener('resize', () => {
     // turning the phone or resizing the window across the landscape line swaps the frame set
-    SCENES.forEach(sc_ => { const o = ori(sc_); if (sc_.o !== o) { sc_.img = []; sc_.rimg = []; [...bm.keys()].filter(k => k.startsWith(sc_.name + ':')).forEach(k => { bm.get(k).b.close(); bm.delete(k); }); } sc_.o = o; });
+    SCENES.forEach(sc_ => { const o = ori(sc_); if (sc_.o !== o) { (sc_.img || []).forEach(im => im !== lastGood && free(im)); (sc_.rimg || []).forEach(im => im !== lastGood && free(im)); sc_.img = []; sc_.rimg = []; [...bm.keys()].filter(k => k.startsWith(sc_.name + ':')).forEach(k => { bm.get(k).b.close(); bm.delete(k); }); } sc_.o = o; });
     queue();
   }); cloud.onload = queue; queue();
 })();
